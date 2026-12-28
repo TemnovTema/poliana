@@ -24,19 +24,6 @@
   font-display: swap;
   unicode-range: U+0400-045F, U+0490-0491, U+2116, U+20BD;
 }
-@font-face {
-  font-family: Roboto-Mono;
-  src: url(assets/roboto-mono-latin.woff2) format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: Roboto-Mono;
-  src: url(assets/roboto-mono-cyrillic.woff2) format("woff2");
-  font-weight: 500;
-  font-display: swap;
-  unicode-range: U+0400-045F, U+0490-0491, U+2116, U+20BD;
-}
 :root {
   --ink: #102d1a;
   --grass: #327620;
@@ -44,7 +31,6 @@
   --lime: #c4ee9c;
   --sun: #ffe100;
   --display: Unbounded, sans-serif;
-  --mono: Roboto-Mono, monospace;
   font-size: min(1vw, 15px);
   scroll-behavior: smooth;
 }
@@ -76,8 +62,10 @@ h3 { font-size:2.44rem }
 .dark { background:var(--ink); color:var(--paper) }
 .yellow { background:var(--sun); color:var(--ink) }
 #tickets,#posters { background:var(--lime) }
-.date, time, small { font-family:var(--mono) }
-.date { text-transform:uppercase; font-size:1.74rem }
+.date, time, small { font-variant-numeric: tabular-nums }
+.date { display:flex; align-items:center; gap:.68em; font-size:1.74rem }
+.intro .date { justify-content:center }
+.date img { width:.85em }
 header {
   background:linear-gradient(#102d1a63,#102d1a63),url(assets/meadow.webp) center/cover;
   color:var(--paper); text-align:center;
@@ -149,7 +137,7 @@ ul { list-style:none; padding:0 }
 #tickets .wrap { padding-block:3.45rem }
 .fare-head { display:flex; align-items:flex-start }
 .fare-head > div { flex:1; padding-top:3.5rem }
-.fare-head img { width:51rem; margin-right:-2rem }
+.fare-head > img { width:51rem; margin-right:-2rem }
 .fare-head h2 { font-size:4.5rem; margin:2.4rem 0 3.8rem }
 .fare-head p:not(.date) { max-width:36rem; font-size:1.95rem }
 #tickets .wrap > h2 { margin:-10.5rem 0 5rem; font-size:5.15rem }
@@ -242,7 +230,7 @@ footer .pill { background:var(--lime) }
   .fare-head { display:block }
   .fare-head h2 { font-size:9vw; margin:1.7rem 0 2rem }
   .fare-head p:not(.date) { max-width:none }
-  .fare-head img { width:100%; margin:1rem auto 0 }
+  .fare-head > img { width:100%; margin:1rem auto 0 }
   #tickets .wrap > h2 { margin:2rem 0; font-size:4rem }
   #tickets .grid { gap:1.6rem }
   .ticket { padding:2.3rem }

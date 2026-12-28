@@ -71,12 +71,12 @@ header {
   color:var(--paper); text-align:center;
 }
 header .wrap { min-height:62.5rem }
-.bar,nav,.heading,footer .wrap,.location {
+.bar,nav,.heading,.footer-links,.location {
   display:flex; align-items:center; justify-content:space-between;
 }
 .bar { height:8.6rem; position:relative }
 .logo { width:10.9rem }
-nav { gap:3.9rem; font-size:1.48rem }
+nav { gap:3rem; font-size:1.48rem }
 .bar .pill { min-width:15.6rem }
 #menu { display:none }
 .intro { padding:2.85rem 0 5rem }
@@ -210,13 +210,50 @@ ul { list-style:none; padding:0 }
 #venue button[aria-pressed=true] { background:var(--ink); color:var(--paper) }
 #venue time { display:block; margin-bottom:.45rem; color:var(--grass); font-size:1.4rem }
 #venue [aria-pressed=true] time { color:var(--sun) }
-.location { margin:7rem 0 4.7rem }
+.location { margin-bottom:3.2rem }
 .location p { max-width:48rem; font-size:1.94rem; text-wrap:balance }
 .location div p { font-size:2.3rem; color:var(--grass); margin-top:.8rem }
 .location:last-child { margin:5rem 0 1rem }
 .location:last-child p { max-width:59rem; font-size:1.75rem }
-.map { display:block; cursor:zoom-in }
+.map-tools {
+  display:flex; align-items:center; justify-content:space-between; gap:1.2rem;
+  margin-bottom:1.4rem; color:var(--grass); font-size:max(15px,1.42rem);
+}
+.download {
+  display:inline-flex; align-items:center; gap:.55em; white-space:nowrap;
+  padding:.6em 1.1em; border:1px solid; border-radius:3em; min-height:44px;
+}
+.download:hover { background:var(--lime); color:var(--ink) }
+.map { position:relative }
 .map img { width:100%; border-radius:2rem }
+.zone {
+  position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);
+  width:var(--w); min-width:44px; min-height:44px; aspect-ratio:1.4;
+  border-radius:50%;
+}
+.zone::after {
+  content:""; position:absolute; inset:-9%; pointer-events:none;
+  background:url(assets/zone.svg) center/100% 100% no-repeat;
+  transform:scale(.92); opacity:0;
+  transition:transform .2s,opacity .2s;
+}
+.zone[aria-expanded=true]::after { opacity:1; transform:scale(1) }
+.map-tip {
+  --size:min(92%,clamp(265px,25vw,370px));
+  --offset:calc(var(--w) * .40 + 10px);
+  width:var(--size); position:absolute; z-index:1; pointer-events:none;
+  left:clamp(4%,calc(var(--x) - var(--size) / 2),96% - var(--size));
+  top:calc(var(--y) + var(--offset));
+  padding:1.15em; border-radius:1.2em; color:var(--paper); background:var(--ink);
+  box-shadow:0 6px 24px #102d1a38; font-size:clamp(14px,1.28vw,19px);
+}
+.map-tip.above { top:auto; bottom:calc(100% - var(--y) + var(--offset)) }
+.map-tip strong { font:900 1.22em/1.2 var(--display); letter-spacing:-.04em }
+.map-tip time { display:block; margin:.6em 0; color:var(--sun) }
+.map-tip p { text-wrap:pretty }
+@media(hover:none) {
+  .map-tip { pointer-events:auto }
+}
 #tickets .wrap { padding-block:3.45rem }
 .fare-head { display:flex; align-items:flex-start }
 .fare-head > div { flex:1; padding-top:3.5rem }
@@ -255,8 +292,42 @@ dialog li { margin-block:.9em; padding-left:1.8em; background:url(assets/green.s
 .ticket dialog p { font-size:1em; margin:1.4em 0 }
 dialog .pill { height:3em; font-size:1em }
 body:has(dialog[open]) { overflow:hidden }
-footer .wrap { min-height:12.5rem }
-footer .pill { background:var(--lime) }
+footer { overflow:hidden }
+.footer-links { padding-block:3.5rem 4rem; gap:3rem; font-size:1.45rem }
+.footer-links .date { margin-right:auto }
+footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-inline:1.8rem }
+.footer-links a:not(.pill):hover { color:var(--sun) }
+.wordmark {
+  display:flex; align-items:center; justify-content:center; gap:.12em;
+  font:900 13.35rem/1 var(--display); letter-spacing:-.055em;
+}
+.wordmark span { color:var(--sun) }
+.wordmark img { width:.76em; transition:transform .6s }
+.wordmark:hover img { transform:rotate(120deg) }
+.meadow { position:relative; height:17vw; margin-top:1.3rem }
+.meadow svg { display:block; width:100%; height:100% }
+.meadow i {
+  position:absolute; left:var(--left); top:var(--top);
+  width:var(--width); aspect-ratio:1; color:var(--sun);
+  transform:rotate(var(--tilt)); transform-origin:50% 140%;
+  transition:transform .4s ease-out;
+}
+.meadow i::before {
+  content:""; position:absolute; left:48%; top:45%; height:90%; width:5%;
+  background:currentColor; border-radius:1vw;
+}
+.meadow i::after {
+  content:""; position:absolute; inset:0; background:currentColor;
+  mask:url(assets/flower.svg) center/contain no-repeat;
+}
+.meadow i:nth-of-type(1) { --left:9%; --top:13%; --width:7vw; --tilt:-12deg }
+.meadow i:nth-of-type(2) { --left:18%; --top:32%; --width:4vw; --tilt:18deg; color:var(--paper) }
+.meadow i:nth-of-type(3) { --left:44%; --top:25%; --width:6vw; --tilt:10deg }
+.meadow i:nth-of-type(4) { --left:71%; --top:5%; --width:4vw; --tilt:-14deg; color:var(--paper) }
+.meadow i:nth-of-type(5) { --left:83%; --top:10%; --width:8vw; --tilt:12deg }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .meadow i:hover { transform:rotate(0) }
+}
 @media(hover:hover) {
   nav a:hover { color:var(--sun) }
   .pill:hover { transform:translateY(-4px) }
@@ -293,7 +364,6 @@ footer .pill { background:var(--lime) }
   .grid p,#posters .grid p { font-size:1.83rem; max-width:100% }
   .grid h3,#posters h3 { font-size:2.6rem; margin:1.6rem 0 .7rem }
   #people article,#posters article { max-width:470px; margin:auto }
-  #posters .heading .pill { padding-inline:1.35rem; font-size:1.4rem; height:4.4rem }
   .switch { gap:.6rem }
   #schedule button { flex-direction:column; justify-content:center; padding:0; font-size:1.57rem; height:6rem; border-width:1px; border-radius:1.6rem }
   #schedule button span { font-size:1.25rem; margin-top:.4rem }
@@ -305,11 +375,13 @@ footer .pill { background:var(--lime) }
   #venue button { flex-direction:column; align-items:start; padding:.6rem; gap:.7rem; border-radius:1rem; font-size:1.4rem }
   #venue button img { width:100%; height:12vw; border-radius:.6rem }
   #venue button span { padding:.3rem; overflow-wrap:anywhere }
-  .location { display:block; margin:4rem 0 2.6rem }
+  .location { display:block; margin:0 0 2.6rem }
   .location p,.location:last-child p { margin-top:1.5rem; font-size:1.8rem; text-wrap:pretty }
   .location:last-child { margin:3rem 0 0 }
   .map img { border-radius:1rem }
-  .map::after { content:"Открыть карту"; display:block; font-size:1.6rem; text-align:center; margin-top:1rem }
+  .map-tools { flex-wrap:wrap; margin-bottom:1.6rem }
+  .map-tools p { max-width:32ch }
+  .map-tip { padding:.95em }
   .fare-head { display:block }
   .fare-head h2 { font-size:9vw; margin:1.7rem 0 2rem }
   .fare-head p:not(.date) { max-width:none }
@@ -319,8 +391,11 @@ footer .pill { background:var(--lime) }
   .ticket { padding:2.3rem }
   .ticket small,.note { font-size:1.6rem }
   .ticket::before,.ticket::after { bottom:8.45rem }
-  footer .wrap { min-height:11rem }
-  footer p { display:none }
+  .footer-links { flex-wrap:wrap; gap:2.4rem 0; font-size:1.5rem; padding:3rem 0 }
+  .footer-links .date { width:65%; order:-2 }
+  footer .pill { order:-1; padding-inline:1.45rem; font-size:1.5rem }
+  .wordmark { font-size:13vw }
+  .meadow { margin-top:1rem }
 }
 @media(min-width:600px) and (max-width:900px) {
   #people article,#posters article { display:grid; grid-template-columns:38% auto; max-width:none; column-gap:2rem; align-items:end }

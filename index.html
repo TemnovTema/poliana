@@ -18,9 +18,10 @@
         <a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a>
         <nav id="links" aria-label="Разделы сайта">
           <a href="#people">О фестивале</a>
+          <a href="#venue">Площадка</a>
           <a href="#posters">Афиша</a>
           <a href="#schedule">Программа</a>
-          <a href="#venue">Площадка</a>
+          <a href="#map">Карта</a>
         </nav>
         <a class="pill" href="#tickets">К билетам</a>
         <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
@@ -54,9 +55,22 @@
         </article>
       </div>
     </section>
+    <section id="venue" class="wrap">
+      <div class="heading"><h2>На берегу Оки</h2><img src="assets/green.svg" alt=""></div>
+      <div class="gallery">
+        <img id="photo0" loading="lazy" width="1536" height="864" src="assets/morning.webp" alt="Шатры на зелёном склоне у Оки">
+        <img id="photo1" loading="lazy" width="1536" height="864" src="assets/lunch.webp" alt="Команда с ноутбуками за столом в тени сосен" hidden>
+        <img id="photo2" loading="lazy" width="1536" height="864" src="assets/sunset.webp" alt="Вечерний концерт на фоне реки" hidden>
+      </div>
+      <div class="switch" aria-label="Фотографии площадки">
+        <button aria-controls="photo0" aria-pressed="true"><img loading="lazy" src="assets/morning.webp" alt=""><span><time>10:00</time>Утро у реки</span></button>
+        <button aria-controls="photo1" aria-pressed="false"><img loading="lazy" src="assets/lunch.webp" alt=""><span><time>12:30</time>Коворкинг под соснами</span></button>
+        <button aria-controls="photo2" aria-pressed="false"><img loading="lazy" src="assets/sunset.webp" alt=""><span><time>18:00</time>Сцена на закате</span></button>
+      </div>
+    </section>
     <section id="posters">
       <div class="wrap">
-        <div class="heading"><h2>Афиша</h2><a href="#schedule" class="pill dark">Вся программа ↓</a></div>
+        <h2 class="heading">Афиша</h2>
         <div class="grid">
           <article>
             <button type="button" class="poster" aria-expanded="false" aria-controls="details1" aria-label="Подробнее о событии «Вайбкодинг вживую»" aria-describedby="details1">
@@ -167,23 +181,95 @@
         </ul>
       </div>
     </section>
-    <section id="venue" class="wrap">
-      <div class="heading"><h2>На берегу Оки</h2><img src="assets/green.svg" alt=""></div>
-      <div class="gallery">
-        <img id="photo0" loading="lazy" width="1536" height="864" src="assets/morning.webp" alt="Шатры на зелёном склоне у Оки">
-        <img id="photo1" loading="lazy" width="1536" height="864" src="assets/lunch.webp" alt="Команда с ноутбуками за столом в тени сосен" hidden>
-        <img id="photo2" loading="lazy" width="1536" height="864" src="assets/sunset.webp" alt="Вечерний концерт на фоне реки" hidden>
-      </div>
-      <div class="switch" aria-label="Фотографии площадки">
-        <button aria-controls="photo0" aria-pressed="true"><img loading="lazy" src="assets/morning.webp" alt=""><span><time>10:00</time>Утро у реки</span></button>
-        <button aria-controls="photo1" aria-pressed="false"><img loading="lazy" src="assets/lunch.webp" alt=""><span><time>12:30</time>Коворкинг под соснами</span></button>
-        <button aria-controls="photo2" aria-pressed="false"><img loading="lazy" src="assets/sunset.webp" alt=""><span><time>18:00</time>Сцена на закате</span></button>
-      </div>
+    <section id="map" class="wrap">
       <div class="location">
         <div><h2>Таруса</h2><p>Калужская область</p></div>
         <p>От жёлтого входа иди по синему пунктиру к главной сцене. Цветок в скобках — место встречи в центре поляны.</p>
       </div>
-      <a class="map" href="assets/map.webp" aria-label="Открыть карту в полном размере"><img loading="lazy" src="assets/map.webp" width="1920" height="1980" alt="Карта IT Поляны с маршрутами, сервисами, кемпингом и фудкортом"></a>
+      <div class="map-tools">
+        <p>Выбери зону на карте, чтобы узнать, что там будет.</p>
+        <a class="download" href="assets/map.webp" download="it-polyana-map.webp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+          </svg>
+          Скачать карту
+        </a>
+      </div>
+      <div class="map" role="group" aria-label="Зоны фестиваля">
+        <img loading="lazy" src="assets/map.webp" width="1920" height="1980" alt="Карта IT Поляны с маршрутами, сервисами, кемпингом и фудкортом">
+        <div class="point" style="--x:86.72%; --y:47.42%; --w:16.41%">
+          <button type="button" class="zone" aria-label="Вход" aria-describedby="zone0" aria-expanded="false" aria-controls="zone0"></button>
+          <div class="map-tip" id="zone0" hidden>
+            <strong>Вход</strong>
+            <time>25 июля · 10:00</time>
+            <p>Начнём с кофе и знакомств. Отсюда по синему пунктиру можно дойти до главной сцены.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:42.66%; --y:16.82%; --w:18.44%">
+          <button type="button" class="zone" aria-label="Лекторий" aria-describedby="zone1" aria-expanded="false" aria-controls="zone1"></button>
+          <div class="map-tip" id="zone1" hidden>
+            <strong>Лекторий</strong>
+            <time>25 июля · 11:00</time>
+            <p>На демо «Вайбкодинг вживую» посмотрим, как собрать сайт фестиваля вместе с AI.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:18.33%; --y:57.47%; --w:22.50%">
+          <button type="button" class="zone" aria-label="Рабочая поляна" aria-describedby="zone2" aria-expanded="false" aria-controls="zone2"></button>
+          <div class="map-tip" id="zone2" hidden>
+            <strong>Рабочая поляна</strong>
+            <time>25 июля · 12:30</time>
+            <p>Коворкинг под соснами. Бери ноутбук, а если сядет батарея, рядом есть зарядка.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:73.23%; --y:27.63%; --w:20.26%">
+          <button type="button" class="zone" aria-label="Мастерская" aria-describedby="zone3" aria-expanded="false" aria-controls="zone3"></button>
+          <div class="map-tip" id="zone3" hidden>
+            <strong>Мастерская</strong>
+            <time>25 июля · 14:00</time>
+            <p>На воркшопе «Прототип за час» соберём первые экраны и проверим идею в паре.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:30.52%; --y:37.78%; --w:19.06%">
+          <button type="button" class="zone" aria-label="Нетворкинг" aria-describedby="zone4" aria-expanded="false" aria-controls="zone4"></button>
+          <div class="map-tip" id="zone4" hidden>
+            <strong>Нетворкинг</strong>
+            <time>26 июля · 09:00</time>
+            <p>Утром расстелим коврики для йоги, а в 17:30 соберёмся здесь же на турнир по фрисби.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:16.35%; --y:18.28%; --w:22.60%">
+          <button type="button" class="zone" aria-label="Главная сцена" aria-describedby="zone5" aria-expanded="false" aria-controls="zone5"></button>
+          <div class="map-tip" id="zone5" hidden>
+            <strong>Главная сцена</strong>
+            <time>26 июля · 13:00</time>
+            <p>Днём танцуем под DJ-сет, вечером здесь же играем джем. В 21:30 начнётся световое шоу.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:49.43%; --y:58.13%; --w:20.05%">
+          <button type="button" class="zone" aria-label="Фудкорт" aria-describedby="zone6" aria-expanded="false" aria-controls="zone6"></button>
+          <div class="map-tip" id="zone6" hidden>
+            <strong>Фудкорт</strong>
+            <time>25 июля · 19:30</time>
+            <p>На общий ужин садимся за длинный стол. Утром возвращайся на завтрак с соседями.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:77.86%; --y:68.84%; --w:23.33%">
+          <button type="button" class="zone" aria-label="Кемпинг" aria-describedby="zone7" aria-expanded="false" aria-controls="zone7"></button>
+          <div class="map-tip" id="zone7" hidden>
+            <strong>Кемпинг</strong>
+            <time>25 июля · 21:00</time>
+            <p>Встречаемся у костра и поём под гитару. Для ночёвки бери билет с кемпингом и свою палатку.</p>
+          </div>
+        </div>
+        <div class="point" style="--x:50.68%; --y:33.84%; --w:11.46%">
+          <button type="button" class="zone" aria-label="Место встречи" aria-describedby="zone8" aria-expanded="false" aria-controls="zone8"></button>
+          <div class="map-tip" id="zone8" hidden>
+            <strong>Место встречи</strong>
+            <time>26 июля · 14:30</time>
+            <p>У цветка собираемся на прогулку с диктофоном. В воскресенье в 11:00 отсюда же идём на фотопрогулку.</p>
+          </div>
+        </div>
+      </div>
       <div class="location"><h3>Как добраться</h3><p>Точку въезда и расписание трансфера опубликуем ближе к фестивалю.</p></div>
     </section>
     <section id="tickets">
@@ -248,6 +334,28 @@
       </div>
     </section>
   </main>
-  <footer class="dark"><div class="wrap"><a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a><p>Фестиваль IT на природе</p><a class="pill" href="#top">Наверх ↑</a></div></footer>
+  <footer class="dark">
+    <div class="wrap">
+      <div class="footer-links">
+        <p class="date">25–27 июля <img src="assets/flower.svg" alt=""> Таруса</p>
+        <a href="#posters">Афиша</a>
+        <a href="#schedule">Программа</a>
+        <a href="#map">Карта</a>
+        <a href="#tickets">Билеты</a>
+        <a class="pill" href="#top">Наверх ↑</a>
+      </div>
+      <a class="wordmark" href="#top" aria-label="IT Поляна, в начало страницы">
+        <span>IT</span><img src="assets/flower.svg" alt="">Поляна
+      </a>
+    </div>
+    <div class="meadow" aria-hidden="true">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <path fill="#327620" d="M0 64C230 198 317 0 587 98S964 195 1197 98Q1336 40 1440 88V240H0Z"/>
+        <path fill="#c4ee9c" d="M0 144C290 30 447 278 776 136S1154 96 1440 170V240H0Z"/>
+        <path fill="#327620" d="M0 193C247 84 443 312 809 174S1185 164 1440 202V240H0Z"/>
+      </svg>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </footer>
 </body>
 </html>

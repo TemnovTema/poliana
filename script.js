@@ -1,3 +1,4 @@
+const hover = window.matchMedia('(hover:hover)');
 const menu = document.querySelector('#menu');
 const links = document.querySelector('#links');
 
@@ -37,10 +38,10 @@ for (const poster of document.querySelectorAll('.poster')) {
   };
 
   poster.onpointerenter = event => {
-    if (event.pointerType === 'mouse') flip(true);
+    if (hover.matches && event.pointerType === 'mouse') flip(true);
   };
   poster.onpointerleave = event => {
-    if (event.pointerType === 'mouse') flip(false);
+    if (hover.matches && event.pointerType === 'mouse') flip(false);
   };
   poster.onclick = () => flip(poster.getAttribute('aria-expanded') !== 'true');
   poster.onblur = () => flip(false);
@@ -64,3 +65,46 @@ for (const button of document.querySelectorAll('[aria-haspopup="dialog"]')) {
         event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   };
 }
+
+const map = document.querySelector('.map');
+let currentZone;
+
+function closeZone() {
+  if (!currentZone) return;
+  currentZone.setAttribute('aria-expanded', 'false');
+  currentZone.nextElementSibling.hidden = true;
+  currentZone = null;
+}
+
+function showZone(zone) {
+  closeZone();
+  currentZone = zone;
+  const tip = zone.nextElementSibling;
+  zone.setAttribute('aria-expanded', 'true');
+  tip.hidden = false;
+  const bounds = zone.getBoundingClientRect();
+  const spaceBelow = Math.min(innerHeight, map.getBoundingClientRect().bottom) - bounds.bottom;
+  tip.classList.toggle('above', spaceBelow < tip.offsetHeight + 12 && bounds.top > spaceBelow);
+}
+
+for (const zone of map.querySelectorAll('.zone')) {
+  zone.onpointerenter = event => {
+    if (hover.matches && event.pointerType === 'mouse') showZone(zone);
+  };
+  zone.onpointerleave = event => {
+    if (hover.matches && event.pointerType === 'mouse' && zone === currentZone) closeZone();
+  };
+  zone.onclick = event => {
+    if (zone === currentZone && !(hover.matches && event.pointerType === 'mouse')) closeZone();
+    else showZone(zone);
+  };
+  zone.onblur = () => {
+    if (zone === currentZone) closeZone();
+  };
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('.zone')) closeZone();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeZone();
+});

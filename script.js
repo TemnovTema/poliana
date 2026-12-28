@@ -30,6 +30,25 @@ for (const group of document.querySelectorAll('.switch')) {
   }
 }
 
+for (const poster of document.querySelectorAll('.poster')) {
+  const flip = open => {
+    poster.setAttribute('aria-expanded', String(open));
+    poster.querySelector('.poster-back').setAttribute('aria-hidden', String(!open));
+  };
+
+  poster.onpointerenter = event => {
+    if (event.pointerType === 'mouse') flip(true);
+  };
+  poster.onpointerleave = event => {
+    if (event.pointerType === 'mouse') flip(false);
+  };
+  poster.onclick = () => flip(poster.getAttribute('aria-expanded') !== 'true');
+  poster.onblur = () => flip(false);
+  poster.onkeydown = event => {
+    if (event.key === 'Escape') flip(false);
+  };
+}
+
 // All three posters feature events from the opening day.
 for (const poster of document.querySelectorAll('#posters .grid a')) {
   poster.onclick = () => document.querySelector('#schedule button').click();

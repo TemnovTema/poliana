@@ -22,7 +22,7 @@
           <a href="#schedule">Программа</a>
           <a href="#venue">Площадка</a>
         </nav>
-        <a class="pill" href="#tickets">К билетам ↗</a>
+        <a class="pill" href="#tickets">К билетам</a>
         <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
       </div>
       <div class="intro">
@@ -58,21 +58,69 @@
       <div class="wrap">
         <div class="heading"><h2>Афиша</h2><a href="#schedule" class="pill dark">Вся программа ↓</a></div>
         <div class="grid">
-          <a href="#schedule">
-            <img loading="lazy" src="assets/ai.webp" width="432" height="610" alt="Вайбкодинг вживую, 25 июля в 11:00, лекторий">
-            <h3>Демо с AI</h3>
-            <p>Попросим AI собрать сайт по описанию и прямо на сцене исправим первую ошибку.</p>
-          </a>
-          <a href="#schedule">
-            <img loading="lazy" src="assets/prototype.webp" width="432" height="610" alt="Прототип за час, 25 июля в 14:00, мастерская">
-            <h3>Воркшоп по дизайну</h3>
-            <p>В парах соберём прототип в Figma и проверим его на соседней команде.</p>
-          </a>
-          <a href="#schedule">
-            <img loading="lazy" src="assets/live.webp" width="432" height="610" alt="Живой сет на закате, 25 июля в 18:00, главная сцена">
-            <h3>Концерт у реки</h3>
-            <p>Встретим закат у главной сцены под живую электронику. Захвати плед.</p>
-          </a>
+          <article>
+            <button type="button" class="poster" aria-expanded="false" aria-controls="details1" aria-label="Подробнее о событии «Вайбкодинг вживую»" aria-describedby="details1">
+              <span class="poster-inner">
+                <span class="poster-front">
+                  <img loading="lazy" src="assets/ai.webp" width="432" height="610" alt="Вайбкодинг вживую, 25 июля в 11:00, лекторий">
+                  <span class="place">Лекторий</span>
+                </span>
+                <span class="poster-back" id="details1" aria-hidden="true">
+                  <small>25 июля · 11:00 · Лекторий</small>
+                  <strong>Вайбкодинг вживую</strong>
+                  <span>Начнём с одной фразы для AI и соберём страницу фестиваля. Вместе проверим, где сайт ломается, и попробуем починить его ещё одним запросом.</span>
+                  <span>Можно без ноутбука. Приноси идеи для промптов.</span>
+                  <small>К афише</small>
+                </span>
+              </span>
+            </button>
+            <a href="#schedule">
+              <h3>Демо с AI</h3>
+              <p>Попросим AI собрать сайт по описанию и прямо на сцене исправим первую ошибку.</p>
+            </a>
+          </article>
+          <article>
+            <button type="button" class="poster" aria-expanded="false" aria-controls="details2" aria-label="Подробнее о событии «Прототип за час»" aria-describedby="details2">
+              <span class="poster-inner">
+                <span class="poster-front">
+                  <img loading="lazy" src="assets/prototype.webp" width="432" height="610" alt="Прототип за час, 25 июля в 14:00, мастерская">
+                  <span class="place">Мастерская</span>
+                </span>
+                <span class="poster-back" id="details2" aria-hidden="true">
+                  <small>25 июля · 14:00 · Мастерская</small>
+                  <strong>Прототип за час</strong>
+                  <span>За 60 минут пройдём путь от наброска до кликабельного прототипа. Обменяемся макетами с соседней парой и посмотрим, где теряется пользователь.</span>
+                  <span>Возьми ноутбук с Figma. Пару можно найти на месте.</span>
+                  <small>К афише</small>
+                </span>
+              </span>
+            </button>
+            <a href="#schedule">
+              <h3>Воркшоп по дизайну</h3>
+              <p>В парах соберём прототип в Figma и проверим его на соседней команде.</p>
+            </a>
+          </article>
+          <article>
+            <button type="button" class="poster" aria-expanded="false" aria-controls="details3" aria-label="Подробнее о событии «Живой сет на закате»" aria-describedby="details3">
+              <span class="poster-inner">
+                <span class="poster-front">
+                  <img loading="lazy" src="assets/live.webp" width="432" height="610" alt="Живой сет на закате, 25 июля в 18:00, главная сцена">
+                  <span class="place">Главная сцена</span>
+                </span>
+                <span class="poster-back" id="details3" aria-hidden="true">
+                  <small>25 июля · 18:00 · Главная сцена</small>
+                  <strong>Живой сет на закате</strong>
+                  <span>На поляне у реки зазвучит живая электроника. Ближе к сцене можно танцевать, а чуть выше на склоне — расстелить плед и смотреть на Оку.</span>
+                  <span>Захвати тёплую вещь на вечер.</span>
+                  <small>К афише</small>
+                </span>
+              </span>
+            </button>
+            <a href="#schedule">
+              <h3>Концерт у реки</h3>
+              <p>Встретим закат у главной сцены под живую электронику. Захвати плед.</p>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -155,7 +203,7 @@
             <h3>На день</h3>
             <b>2 500 ₽</b>
             <p>Один день на выбор.<br>Без ночёвки в кемпинге.</p>
-            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare0">Условия тарифа ↗</button>
+            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare0">Купить билет</button>
             <dialog id="fare0" aria-label="На день">
               <h3>На день</h3>
               <small>Любой день фестиваля</small>
@@ -170,7 +218,7 @@
             <h3>На три дня</h3>
             <b>5 500 ₽</b>
             <p>Вся программа выходных.<br>Без ночёвки в кемпинге.</p>
-            <button class="pill yellow" aria-haspopup="dialog" aria-controls="fare1">Условия тарифа ↗</button>
+            <button class="pill yellow" aria-haspopup="dialog" aria-controls="fare1">Купить билет</button>
             <dialog id="fare1" aria-label="На три дня">
               <h3>На три дня</h3>
               <small>25–27 июля</small>
@@ -185,7 +233,7 @@
             <h3>С кемпингом</h3>
             <b>7 500 ₽</b>
             <p>Вся программа и место<br>для своей палатки.</p>
-            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare2">Условия тарифа ↗</button>
+            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare2">Купить билет</button>
             <dialog id="fare2" aria-label="С кемпингом">
               <h3>С кемпингом</h3>
               <small>25–27 июля · 2 ночи</small>

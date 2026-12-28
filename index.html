@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Поляна — фестиваль на берегу Оки, 25–27 июля</title>
+  <meta name="description" content="Три дня на природе в Тарусе. Лекции, воркшопы, музыка и кемпинг для тех, кто работает в IT. Портфолийный концепт фестиваля.">
+  <meta name="theme-color" content="#102d1a">
+  <link rel="icon" href="assets/flower.svg">
+  <link rel="preload" as="image" href="assets/meadow.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header id="top">
+    <div class="wrap">
+      <div class="bar">
+        <a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a>
+        <nav id="links" aria-label="Разделы сайта">
+          <a href="#people">О фестивале</a>
+          <a href="#posters">Афиша</a>
+          <a href="#schedule">Программа</a>
+          <a href="#venue">Площадка</a>
+        </nav>
+        <a class="pill" href="#tickets">К билетам ↗</a>
+        <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
+      </div>
+      <div class="intro">
+        <p class="date">25–27 июля 2025 &nbsp; / &nbsp; Таруса</p>
+        <h1><span>IT<img src="assets/flower.svg" alt=""></span> Поляна</h1>
+        <p>Лекции, воркшопы и музыка на природе для тех, кто работает в IT</p>
+        <a class="pill yellow" href="#schedule">Смотреть программу ↓</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="people" class="wrap">
+      <h2>С кем встретишься на поляне?</h2>
+      <div class="grid">
+        <article>
+          <img loading="lazy" src="assets/dev.webp" width="432" height="467" alt="">
+          <h3>Разработчики</h3>
+          <p>Обсуди код с коллегами и найди решение задачи, на которой застрял.</p>
+        </article>
+        <article>
+          <img loading="lazy" src="assets/design.webp" width="432" height="467" alt="">
+          <h3>Дизайнеры</h3>
+          <p>Покажи портфолио, получи разбор и собери прототип вместе с командой.</p>
+        </article>
+        <article>
+          <img loading="lazy" src="assets/product.webp" width="432" height="467" alt="">
+          <h3>Продакты</h3>
+          <p>Узнай, как другие команды проверяют гипотезы. Обсуди свою за чашкой кофе.</p>
+        </article>
+      </div>
+    </section>
+    <section id="posters">
+      <div class="wrap">
+        <div class="heading"><h2>Афиша</h2><a href="#schedule" class="pill dark">Вся программа ↓</a></div>
+        <div class="grid">
+          <a href="#schedule">
+            <img loading="lazy" src="assets/ai.webp" width="432" height="610" alt="Вайбкодинг вживую, 25 июля в 11:00, лекторий">
+            <h3>Демо с AI</h3>
+            <p>Попросим AI собрать сайт по описанию и прямо на сцене исправим первую ошибку.</p>
+          </a>
+          <a href="#schedule">
+            <img loading="lazy" src="assets/prototype.webp" width="432" height="610" alt="Прототип за час, 25 июля в 14:00, мастерская">
+            <h3>Воркшоп по дизайну</h3>
+            <p>В парах соберём прототип в Figma и проверим его на соседней команде.</p>
+          </a>
+          <a href="#schedule">
+            <img loading="lazy" src="assets/live.webp" width="432" height="610" alt="Живой сет на закате, 25 июля в 18:00, главная сцена">
+            <h3>Концерт у реки</h3>
+            <p>Встретим закат у главной сцены под живую электронику. Захвати плед.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="schedule" class="dark">
+      <div class="wrap">
+        <div class="heading"><h2>Программа</h2><img src="assets/flower.svg" alt=""></div>
+        <div class="switch" aria-label="Дни фестиваля">
+          <button aria-controls="day0" aria-pressed="true">25 июля <span>Пятница</span></button>
+          <button aria-controls="day1" aria-pressed="false">26 июля <span>Суббота</span></button>
+          <button aria-controls="day2" aria-pressed="false">27 июля <span>Воскресенье</span></button>
+        </div>
+        <ul id="day0" aria-label="25 июля">
+          <li><time>10:00</time><b>Кофе и знакомства</b><span>У входа</span></li>
+          <li><time>10:30</time><b>Открытие фестиваля</b><span>Главная сцена</span></li>
+          <li><time>11:00</time><b>Вайбкодинг вживую</b><span>Лекторий</span></li>
+          <li><time>12:30</time><b>Коворкинг под соснами</b><span>Рабочая поляна</span></li>
+          <li><time>14:00</time><b>Прототип за час</b><span>Мастерская</span></li>
+          <li><time>16:00</time><b>Разбор портфолио</b><span>Нетворкинг</span></li>
+          <li><time>18:00</time><b>Живой сет на закате</b><span>Главная сцена</span></li>
+          <li><time>19:30</time><b>Общий ужин за длинным столом</b><span>Фудкорт</span></li>
+          <li><time>21:00</time><b>Песни у костра</b><span>Кемпинг</span></li>
+        </ul>
+        <ul id="day1" aria-label="26 июля" hidden>
+          <li><time>09:00</time><b>Утренняя йога на траве</b><span>Нетворкинг</span></li>
+          <li><time>10:30</time><b>Завтрак с соседями</b><span>Фудкорт</span></li>
+          <li><time>11:30</time><b>Открытая лекция о звуках леса</b><span>Лекторий</span></li>
+          <li><time>13:00</time><b>DJ-сет на обед</b><span>Главная сцена</span></li>
+          <li><time>14:30</time><b>Прогулка с диктофоном</b><span>У цветка</span></li>
+          <li><time>16:00</time><b>Собираем бит из звуков леса</b><span>Мастерская</span></li>
+          <li><time>17:30</time><b>Турнир по фрисби</b><span>Нетворкинг</span></li>
+          <li><time>19:00</time><b>Джем на поляне</b><span>Главная сцена</span></li>
+          <li><time>21:30</time><b>Световое шоу под соснами</b><span>Главная сцена</span></li>
+        </ul>
+        <ul id="day2" aria-label="27 июля" hidden>
+          <li><time>09:00</time><b>Медитация под соснами</b><span>Рабочая поляна</span></li>
+          <li><time>10:00</time><b>Кофе и обмен книгами</b><span>Фудкорт</span></li>
+          <li><time>11:00</time><b>Фотопрогулка над Окой</b><span>У цветка</span></li>
+          <li><time>12:30</time><b>Как выпускать пет-проекты</b><span>Лекторий</span></li>
+          <li><time>13:30</time><b>Пикник на траве</b><span>Нетворкинг</span></li>
+          <li><time>14:30</time><b>Открытки с поляны</b><span>Мастерская</span></li>
+          <li><time>16:00</time><b>Показываем проекты выходных</b><span>Главная сцена</span></li>
+          <li><time>17:00</time><b>Акустический сет</b><span>Главная сцена</span></li>
+          <li><time>18:00</time><b>Закрытие фестиваля</b><span>Главная сцена</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="venue" class="wrap">
+      <div class="heading"><h2>На берегу Оки</h2><img src="assets/green.svg" alt=""></div>
+      <div class="gallery">
+        <img id="photo0" loading="lazy" width="1536" height="864" src="assets/morning.webp" alt="Шатры на зелёном склоне у Оки">
+        <img id="photo1" loading="lazy" width="1536" height="864" src="assets/lunch.webp" alt="Команда с ноутбуками за столом в тени сосен" hidden>
+        <img id="photo2" loading="lazy" width="1536" height="864" src="assets/sunset.webp" alt="Вечерний концерт на фоне реки" hidden>
+      </div>
+      <div class="switch" aria-label="Фотографии площадки">
+        <button aria-controls="photo0" aria-pressed="true"><img loading="lazy" src="assets/morning.webp" alt=""><span><time>10:00</time>Утро у реки</span></button>
+        <button aria-controls="photo1" aria-pressed="false"><img loading="lazy" src="assets/lunch.webp" alt=""><span><time>12:30</time>Коворкинг под соснами</span></button>
+        <button aria-controls="photo2" aria-pressed="false"><img loading="lazy" src="assets/sunset.webp" alt=""><span><time>18:00</time>Сцена на закате</span></button>
+      </div>
+      <div class="location">
+        <div><h2>Таруса</h2><p>Калужская область</p></div>
+        <p>От жёлтого входа иди по синему пунктиру к главной сцене. Цветок в скобках — место встречи в центре поляны.</p>
+      </div>
+      <a class="map" href="assets/map.webp" aria-label="Открыть карту в полном размере"><img loading="lazy" src="assets/map.webp" width="1920" height="1980" alt="Карта IT Поляны с маршрутами, сервисами, кемпингом и фудкортом"></a>
+      <div class="location"><h3>Как добраться</h3><p>Точку въезда и расписание трансфера опубликуем ближе к фестивалю.</p></div>
+    </section>
+    <section id="tickets">
+      <div class="wrap">
+        <div class="fare-head">
+          <div>
+            <p class="date">25–27 июля 2025 &nbsp; / &nbsp; Таруса</p>
+            <h2>Встречаемся<br>на поляне</h2>
+            <p>Приезжай на день или оставайся до воскресенья. В кемпинге можно поставить свою палатку.</p>
+          </div>
+          <img loading="lazy" src="assets/tickets.webp" width="735" height="640" alt="Друзья на пикнике у реки">
+        </div>
+        <h2>Билеты</h2>
+        <div class="grid">
+          <article class="ticket ">
+            <small>Любой день фестиваля</small>
+            <h3>На день</h3>
+            <b>2 500 ₽</b>
+            <p>Один день на выбор.<br>Без ночёвки в кемпинге.</p>
+            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare0">Условия тарифа ↗</button>
+            <dialog id="fare0" aria-label="На день">
+              <h3>На день</h3>
+              <small>Любой день фестиваля</small>
+              <b>2 500 ₽</b>
+              <ul><li>Выбери 25, 26 или 27 июля.</li><li>Все события в день посещения.</li><li>Ночёвка на поляне не включена.</li></ul>
+              <p>Продажи пока не открыты.</p>
+              <form method="dialog"><button class="pill dark">К билетам</button></form>
+            </dialog>
+          </article>
+          <article class="ticket dark">
+            <small>25–27 июля</small>
+            <h3>На три дня</h3>
+            <b>5 500 ₽</b>
+            <p>Вся программа выходных.<br>Без ночёвки в кемпинге.</p>
+            <button class="pill yellow" aria-haspopup="dialog" aria-controls="fare1">Условия тарифа ↗</button>
+            <dialog id="fare1" aria-label="На три дня">
+              <h3>На три дня</h3>
+              <small>25–27 июля</small>
+              <b>5 500 ₽</b>
+              <ul><li>Можно приходить все три дня.</li><li>Лекции, воркшопы и вечерняя программа.</li><li>Ночёвка на поляне не включена.</li></ul>
+              <p>Продажи пока не открыты.</p>
+              <form method="dialog"><button class="pill dark">К билетам</button></form>
+            </dialog>
+          </article>
+          <article class="ticket yellow">
+            <small>25–27 июля  /  2 ночи</small>
+            <h3>С кемпингом</h3>
+            <b>7 500 ₽</b>
+            <p>Вся программа и место<br>для своей палатки.</p>
+            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare2">Условия тарифа ↗</button>
+            <dialog id="fare2" aria-label="С кемпингом">
+              <h3>С кемпингом</h3>
+              <small>25–27 июля  /  2 ночи</small>
+              <b>7 500 ₽</b>
+              <ul><li>Все события с пятницы по воскресенье.</li><li>Две ночи в кемпинге с 25 по 27 июля.</li><li>Возьми палатку, коврик и спальник.</li></ul>
+              <p>Продажи пока не открыты.</p>
+              <form method="dialog"><button class="pill dark">К билетам</button></form>
+            </dialog>
+          </article>
+        </div>
+        <p class="note">Цены предварительные. Продажи пока не открыты.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="dark"><div class="wrap"><a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a><p>Фестиваль IT на природе</p><a class="pill" href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

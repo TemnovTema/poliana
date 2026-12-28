@@ -80,6 +80,7 @@ const form = checkout.querySelector('form');
 const steps = [...form.querySelectorAll('.step')];
 const title = checkout.querySelector('h2');
 const back = checkout.querySelector('.back');
+const save = checkout.querySelector('.save');
 const guest = form.querySelector('#guest');
 const mail = form.querySelector('#mail');
 let order;
@@ -110,9 +111,7 @@ function showStep(index) {
     if (order.camp) tip = 'Захвати палатку и спальник. Ждём у костра в пятницу в 21:00!';
     if (order.group) tip = 'У вас один билет на четверых. Встречайтесь у жёлтого входа и заходите вместе!';
     checkout.querySelector('.farewell').textContent = tip;
-    const png = drawPass(order, date, guest.value.trim());
-    for (const link of checkout.querySelectorAll('[download]')) link.href = png;
-    checkout.querySelector('.pass img').src = png;
+    checkout.querySelector('.pass img').src = drawPass(order, date, guest.value.trim());
     checkout.querySelector('.pass img').alt = 'IT Поляна, Таруса, ' + summary + ', ' + guest.value.trim();
   } else {
     form.querySelector('.next').textContent = ['Продолжить', 'К оплате', 'Оплатить ' + order.price][index];
@@ -158,16 +157,21 @@ checkout.onclick = event => {
   if (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom) checkout.close();
 };
+save.onclick = () => {
+  save.textContent = 'Скачано';
+  save.disabled = true;
+};
 checkout.onclose = () => {
   form.reset();
   checkout.querySelector('.buyer').textContent = '';
-  for (const link of checkout.querySelectorAll('[download]')) link.removeAttribute('href');
+  save.disabled = false;
+  save.textContent = 'Скачать билет';
   const img = checkout.querySelector('.pass img');
   img.removeAttribute('src');
   img.alt = '';
 };
 
-// Use the same artwork for the final screen and the offline PNG.
+// Render the ticket preview locally.
 function drawPass(order, date, name) {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;

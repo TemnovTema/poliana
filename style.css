@@ -30,6 +30,7 @@
   --paper: #fffff4;
   --lime: #c4ee9c;
   --sun: #ffe100;
+  --compact-bar:5.5rem;
   --display: Unbounded, sans-serif;
   font-size: min(1vw, 15px);
   scroll-behavior: smooth;
@@ -64,28 +65,38 @@ h3 { font-size:2.44rem }
 #tickets,#posters { background:var(--lime) }
 .date, time, small { font-variant-numeric: tabular-nums }
 .date { display:flex; align-items:center; gap:.68em; font-size:1.74rem }
-.intro .date { justify-content:center }
 .date img { width:.85em }
 header {
-  background:linear-gradient(#102d1a63,#102d1a63),url(assets/meadow.webp) center/cover;
-  color:var(--paper); text-align:center;
+  position:fixed; z-index:5; inset:0 0 auto; color:var(--paper);
+  transition:transform .26s ease,background-color .2s;
 }
-header .wrap { min-height:62.5rem }
+header.scrolled { background:var(--ink) }
+section.from-below { scroll-margin-top:var(--compact-bar) }
+header.away:not(:has(:focus-visible,.open)) { transform:translateY(-100%) }
 .bar,nav,.heading,.footer-links,.location {
   display:flex; align-items:center; justify-content:space-between;
 }
-.bar { height:8.6rem; position:relative }
-.logo { width:10.9rem }
-nav { gap:3rem; font-size:1.48rem }
-.bar .pill { min-width:15.6rem }
+.bar { height:8rem; position:relative }
+.logo { width:8.6rem }
+nav { gap:3rem; font-size:1.42rem }
+.bar .pill { height:4rem; font-size:1.45rem; padding-inline:2rem }
+.scrolled .bar { height:var(--compact-bar) }
+.scrolled .logo { width:6.4rem }
 #menu { display:none }
-.intro { padding:2.85rem 0 5rem }
-h1 { font-size:15.65rem; line-height:1; margin:1.34rem 0 2.45rem }
-h1 span {
-  display:flex; align-items:center; justify-content:center; gap:1.85rem;
-  line-height:.78; font-size:17.9rem; color:var(--sun);
+.hero {
+  background:linear-gradient(#071c12a8,#071c1259 42%,#071c127d),url(assets/meadow.webp) center/cover var(--ink);
+  color:var(--paper); text-align:center;
 }
-h1 img { width:11.6rem }
+.intro {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:clamp(48rem,100svh,68rem);
+  padding:11rem 0 6rem;
+}
+.intro .date {
+  padding:.55em 1.1em; background:var(--lime); color:var(--ink);
+  font-size:1.45rem; border-radius:3em; gap:.68em;
+}
+.intro h1 { margin:2.5rem 0 1.75rem }
 .intro p:not(.date) { font-size:2.1rem; text-wrap:balance }
 .intro .pill { margin-top:3rem }
 .heading { margin-bottom:4rem }
@@ -334,26 +345,26 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .switch button:hover { box-shadow:inset 0 0 0 2px var(--grass) }
 }
 @media(max-width:900px) {
-  :root { font-size:clamp(9px,2.4vw,14px) }
+  :root { font-size:clamp(9px,2.4vw,14px); --compact-bar:6.8rem }
   .wrap { width:90vw }
   section.wrap,section > .wrap { padding-block:5rem }
-  .bar { height:9rem; z-index:1 }
+  .bar { height:8.6rem }
+  .scrolled .logo { width:7.7rem }
   .bar .pill { margin-left:auto; min-width:0; height:4.6rem; padding:0 1.65rem }
-  .logo { width:9.6rem }
   #menu { display:block; color:var(--ink); margin-left:.9rem; background:var(--paper); width:4.6rem; height:4.6rem; border-radius:50% }
   #menu::before { content:""; display:block; margin:auto; width:2rem; height:.6rem; border-block:2px solid }
   #menu[aria-expanded=true]::before { content:"×"; height:auto; border:0; font-size:2.5rem }
   nav { display:none; position:absolute; inset:100% 0 auto; padding:1.2rem; background:var(--ink); border-radius:2rem; font-size:2rem }
-  nav.open { display:grid; gap:0 }
+  nav.open {
+    display:grid; justify-content:stretch; gap:0; max-height:calc(100dvh - 9rem);
+    overflow:auto; text-align:center; box-shadow:0 0 0 1px #ffffff36,0 12px 30px #071c1259;
+  }
+  .scrolled nav.open { border-radius:0 0 2rem 2rem }
   nav a { padding:1.4rem }
-  header .wrap { min-height:0 }
-  .intro { padding:clamp(6rem,13svh,12rem) 0 clamp(7rem,15svh,14rem) }
+  .intro { min-height:clamp(50rem,85svh,70rem); padding:10rem 0 6rem }
   .date { font-size:1.45rem }
-  h1 { font-size:18.3vw; margin:4rem 0 }
-  h1 span { font-size:26vw; gap:3vw }
-  h1 img { width:17vw }
-  h1 span { line-height:.85 }
-  .intro p:not(.date) { font-size:2rem }
+  .intro h1 { margin:3rem 0 2rem }
+  .intro p:not(.date) { font-size:2rem; max-width:24em }
   .pill { font-size:1.7rem; height:5.25rem }
   h2,#venue h2,#people h2 { font-size:min(9vw,5.4rem) }
   #people h2 { margin-bottom:3rem }
@@ -404,8 +415,6 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   #posters .grid p { font-size:1.55rem }
   #people .grid img { grid-row:1/3 }
   .grid p { align-self:start }
-  .intro { padding:4rem 0 6rem }
-  h1 { margin:2rem 0 }
 }
 @media(prefers-reduced-motion:reduce) {
   :root { scroll-behavior:auto }

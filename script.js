@@ -1,6 +1,19 @@
 const hover = window.matchMedia('(hover:hover)');
 const menu = document.querySelector('#menu');
 const links = document.querySelector('#links');
+const header = document.querySelector('header');
+let lastY = 0;
+
+function updateHeader() {
+  const y = Math.max(0, window.scrollY);
+  if (y > 0 && Math.abs(y - lastY) < 12) return;
+  header.classList.toggle('scrolled', y > 100);
+  header.classList.toggle('away', y > 100 && y > lastY);
+  lastY = y;
+}
+
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
 
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -10,6 +23,13 @@ function toggleMenu(open) {
 menu.onclick = () => toggleMenu(!links.classList.contains('open'));
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) toggleMenu(false);
+
+  // Only upward jumps need room for the returning navigation bar.
+  const link = event.target.closest('a[href^="#"]');
+  if (link) {
+    const target = document.getElementById(link.hash.slice(1));
+    target?.classList.toggle('from-below', target.getBoundingClientRect().top < 0);
+  }
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && links.classList.contains('open')) {

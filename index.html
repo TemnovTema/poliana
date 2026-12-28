@@ -11,30 +11,30 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
-<body>
-  <header id="top">
-    <div class="wrap">
-      <div class="bar">
-        <a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a>
-        <nav id="links" aria-label="Разделы сайта">
-          <a href="#people">О фестивале</a>
-          <a href="#venue">Площадка</a>
-          <a href="#posters">Афиша</a>
-          <a href="#schedule">Программа</a>
-          <a href="#map">Карта</a>
-        </nav>
-        <a class="pill" href="#tickets">К билетам</a>
-        <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
-      </div>
-      <div class="intro">
-        <p class="date">25–27 июля 2025 <img src="assets/flower.svg" alt=""> Таруса</p>
-        <h1><span>IT<img src="assets/flower.svg" alt=""></span> Поляна</h1>
-        <p>Лекции, воркшопы и музыка на природе для тех, кто работает в IT</p>
-        <a class="pill yellow" href="#schedule">Смотреть программу ↓</a>
-      </div>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a>
+      <nav id="links" aria-label="Разделы сайта">
+        <a href="#people">О фестивале</a>
+        <a href="#venue">Площадка</a>
+        <a href="#posters">Афиша</a>
+        <a href="#schedule">Программа</a>
+        <a href="#map">Карта</a>
+      </nav>
+      <a class="pill" href="#tickets">К билетам</a>
+      <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
     </div>
   </header>
   <main>
+    <div class="hero">
+      <div class="intro wrap">
+        <p class="date">25–27 июля 2025 <img src="assets/green.svg" alt=""> Таруса</p>
+        <h1 class="wordmark" aria-label="IT Поляна"><span>IT</span><img src="assets/flower.svg" alt="">Поляна</h1>
+        <p>Фестиваль технологий и музыки на берегу Оки</p>
+        <a class="pill yellow" href="#schedule">Смотреть программу</a>
+      </div>
+    </div>
     <section id="people" class="wrap">
       <h2>С кем встретишься на поляне?</h2>
       <div class="grid">

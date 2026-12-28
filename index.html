@@ -284,56 +284,122 @@
         </div>
         <h2>Билеты</h2>
         <div class="grid">
-          <article class="ticket ">
-            <small>Любой день фестиваля</small>
-            <h3>На день</h3>
-            <b>2 500 ₽</b>
-            <p>Один день на выбор.<br>Без ночёвки в кемпинге.</p>
-            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare0">Купить билет</button>
-            <dialog id="fare0" aria-label="На день">
-              <h3>На день</h3>
-              <small>Любой день фестиваля</small>
-              <b>2 500 ₽</b>
-              <ul><li>Выбери 25, 26 или 27 июля.</li><li>Все события в день посещения.</li><li>Ночёвка на поляне не включена.</li></ul>
-              <p>Продажи пока не открыты.</p>
-              <form method="dialog"><button class="pill dark">К билетам</button></form>
-            </dialog>
+          <article class="ticket day">
+            <div class="ticket-body">
+              <div>
+                <small>Любой день фестиваля</small>
+                <h3>На день</h3>
+                <b>2 500 ₽</b>
+              </div>
+              <p>Один день на выбор.<br>Без ночёвки в кемпинге.</p>
+            </div>
+            <button class="stub" aria-label="Купить билет «На день»" aria-haspopup="dialog" aria-controls="checkout">
+              <span class="tear"><span class="pill dark">Купить билет</span></span>
+            </button>
+            <template><ul><li>Все события выбранного дня.</li><li>Без ночёвки в кемпинге.</li></ul></template>
           </article>
-          <article class="ticket dark">
-            <small>25–27 июля</small>
-            <h3>На три дня</h3>
-            <b>5 500 ₽</b>
-            <p>Вся программа выходных.<br>Без ночёвки в кемпинге.</p>
-            <button class="pill yellow" aria-haspopup="dialog" aria-controls="fare1">Купить билет</button>
-            <dialog id="fare1" aria-label="На три дня">
-              <h3>На три дня</h3>
-              <small>25–27 июля</small>
-              <b>5 500 ₽</b>
-              <ul><li>Можно приходить все три дня.</li><li>Лекции, воркшопы и вечерняя программа.</li><li>Ночёвка на поляне не включена.</li></ul>
-              <p>Продажи пока не открыты.</p>
-              <form method="dialog"><button class="pill dark">К билетам</button></form>
-            </dialog>
+          <article class="ticket weekend">
+            <div class="ticket-body">
+              <div>
+                <small>25–27 июля</small>
+                <h3>На три дня</h3>
+                <b>5 500 ₽</b>
+              </div>
+              <p>Вся программа выходных.<br>Без ночёвки в кемпинге.</p>
+            </div>
+            <button class="stub" aria-label="Купить билет «На три дня»" aria-haspopup="dialog" aria-controls="checkout">
+              <span class="tear"><span class="pill yellow">Купить билет</span></span>
+            </button>
+            <template><ul><li>Можно приходить все три дня.</li><li>Лекции, воркшопы и вечерняя программа.</li><li>Без ночёвки в кемпинге.</li></ul></template>
           </article>
-          <article class="ticket yellow">
-            <small>25–27 июля · 2 ночи</small>
-            <h3>С кемпингом</h3>
-            <b>7 500 ₽</b>
-            <p>Вся программа и место<br>для своей палатки.</p>
-            <button class="pill dark" aria-haspopup="dialog" aria-controls="fare2">Купить билет</button>
-            <dialog id="fare2" aria-label="С кемпингом">
-              <h3>С кемпингом</h3>
-              <small>25–27 июля · 2 ночи</small>
-              <b>7 500 ₽</b>
-              <ul><li>Все события с пятницы по воскресенье.</li><li>Две ночи в кемпинге с 25 по 27 июля.</li><li>Возьми палатку, коврик и спальник.</li></ul>
-              <p>Продажи пока не открыты.</p>
-              <form method="dialog"><button class="pill dark">К билетам</button></form>
-            </dialog>
+          <article class="ticket camp">
+            <div class="ticket-body">
+              <div>
+                <small>25–27 июля · 2 ночи</small>
+                <h3>С кемпингом</h3>
+                <b>7 500 ₽</b>
+              </div>
+              <p>Вся программа и место<br>для своей палатки.</p>
+            </div>
+            <button class="stub" aria-label="Купить билет «С кемпингом»" aria-haspopup="dialog" aria-controls="checkout">
+              <span class="tear"><span class="pill dark">Купить билет</span></span>
+            </button>
+            <template><ul><li>Все события с пятницы по воскресенье.</li><li>Две ночи в кемпинге с 25 по 27 июля.</li><li>Возьми палатку, коврик и спальник.</li></ul></template>
+          </article>
+          <article class="ticket company">
+            <div class="ticket-body">
+              <div>
+                <small>25–27 июля · 4 человека</small>
+                <h3>На компанию</h3>
+                <b>18 000 ₽</b>
+              </div>
+              <p>Три дня без кемпинга.<br>По 4 500 ₽ с человека.</p>
+            </div>
+            <button class="stub" aria-label="Купить билет «На компанию»" aria-haspopup="dialog" aria-controls="checkout">
+              <span class="tear"><span class="pill">Купить билет</span></span>
+            </button>
+            <template><ul><li>Один билет для четверых на все три дня.</li><li>Приходите вместе. Кемпинг не включён.</li><li>Экономия 4 000 ₽ на компанию.</li></ul></template>
           </article>
         </div>
-        <p class="note">Цены предварительные. Продажи пока не открыты.</p>
+        <p class="note">Демо-покупка. Деньги не списываются.</p>
       </div>
     </section>
   </main>
+
+  <dialog id="checkout" aria-labelledby="checkout-title">
+    <div class="checkout-bar">
+      <button type="button" class="back" hidden>Назад</button>
+      <span class="progress"></span>
+      <button type="button" class="close" aria-label="Закрыть"></button>
+    </div>
+    <h2 id="checkout-title" tabindex="-1"></h2>
+    <form method="dialog" autocomplete="off">
+      <div class="step" hidden>
+        <p class="fare-period"></p>
+        <b class="fare-price"></b>
+        <div class="benefits"></div>
+        <fieldset hidden>
+          <legend>День посещения</legend>
+          <div class="day-options">
+            <label><input type="radio" name="visit" value="25 июля" checked>25 июля</label>
+            <label><input type="radio" name="visit" value="26 июля">26 июля</label>
+            <label><input type="radio" name="visit" value="27 июля">27 июля</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="step" hidden>
+        <p class="summary"></p>
+        <label class="field">Имя на билете
+          <input id="guest" value="Саша Луговой" required maxlength="38" pattern=".*\S.*">
+        </label>
+        <label class="field">Электронная почта
+          <input id="mail" type="email" value="sasha@example.com" required maxlength="100">
+        </label>
+        <p class="hint">Можно оставить данные из примера. Билет появится здесь, письмо не отправим.</p>
+      </div>
+      <div class="step" hidden>
+        <p class="summary"></p>
+        <div class="test-card">
+          <span>Тестовая карта</span>
+          <img src="assets/flower.svg" alt="">
+          <span>•••• &nbsp; •••• &nbsp; •••• &nbsp; 2527</span>
+        </div>
+        <p class="buyer"></p>
+        <p class="hint">Это демо. Настоящая карта не нужна, деньги не спишутся.</p>
+      </div>
+      <button type="submit" class="pill dark next"></button>
+    </form>
+    <div class="success" hidden>
+      <a class="pass" download="IT-Polyana-demo.png"><img alt=""></a>
+      <p class="hint farewell"></p>
+      <a class="pill dark save" download="IT-Polyana-demo.png">Скачать билет</a>
+      <div class="after-sale">
+        <a href="#schedule">Программа</a>
+        <img src="assets/green.svg" alt="">
+        <a href="#map">Карта поляны</a>
+      </div>
+    </div>
+  </dialog>
   <footer class="dark">
     <div class="wrap">
       <div class="footer-links">

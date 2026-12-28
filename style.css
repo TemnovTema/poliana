@@ -265,13 +265,54 @@ ul { list-style:none; padding:0 }
 @media(hover:none) {
   .map-tip { pointer-events:auto }
 }
-#tickets .wrap { padding-block:3.45rem }
-.fare-head { display:flex; align-items:flex-start }
-.fare-head > div { flex:1; padding-top:3.5rem }
-.fare-head > img { width:51rem; margin-right:-2rem }
-.fare-head h2 { font-size:4.5rem; margin:2.4rem 0 3.8rem }
-.fare-head p:not(.date) { max-width:36rem; font-size:1.95rem }
-#tickets .wrap > h2 { margin:-10.5rem 0 5rem; font-size:5.15rem }
+.invite {
+  position:relative; isolation:isolate; display:grid; align-items:end;
+  min-height:53vw; background:var(--ink); color:var(--paper); text-align:center;
+}
+.picnic,.invite::after,.voices { position:absolute; inset:0 }
+.picnic { width:100%; height:100%; object-fit:cover; object-position:50% 20%; z-index:-2 }
+.invite::after {
+  content:""; z-index:-1;
+  background:linear-gradient(transparent 35%,#07251326 51%,#072513ba 82%,#072513eb);
+}
+.voices { pointer-events:none; color:var(--ink); font-size:1.55vw }
+.voices span {
+  position:absolute; background:var(--tag); border-radius:2em;
+  padding:.48em .95em; white-space:nowrap; line-height:1.1;
+}
+.voices span::before {
+  content:""; position:absolute; width:1.36em; height:1.6em;
+  background:var(--tag); clip-path:polygon(0 0,100% 61%,46% 65%,8% 100%);
+}
+.voices span:first-child { --tag:var(--sun); left:29%; top:13%; transform:rotate(-6deg) }
+.voices span:first-child::before { left:-.86em; bottom:-1.3em; transform:scaleY(-1) }
+.voices span:nth-child(2) { --tag:var(--lime); right:51%; top:47%; transform:rotate(5deg) }
+.voices span:nth-child(2)::before { right:-.88em; top:-1.3em; transform:scaleX(-1) }
+.voices span:last-child { --tag:var(--paper); right:14%; top:16%; transform:rotate(5deg) }
+.voices span:last-child::before { right:-.88em; bottom:-1.3em; transform:rotate(180deg) }
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .voices { view-timeline-name:--picnic }
+    .voices span {
+      animation:join linear both;
+      animation-timeline:--picnic;
+      animation-range:entry 0% entry 45%;
+    }
+    .voices span:nth-child(2) { animation-range:entry 20% entry 65% }
+    .voices span:last-child { animation-range:entry 10% entry 55% }
+    @keyframes join { from { translate:-2em -1em } to { translate:0 0 } }
+  }
+}
+.invite .invite-copy { padding:0 0 4.5vw }
+.invite h2 { font-size:9.1rem; line-height:1; letter-spacing:-.055em }
+.invite h2 span { white-space:nowrap }
+.invite h2 img { display:inline-block; width:.72em; margin:0 .04em; vertical-align:-.1em }
+.invite .date { justify-content:center; margin-top:1.55em; font-size:1.9rem }
+.fare-head {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:3.7rem;
+}
+.fare-head h2 { font-size:5.7rem }
+.fare-head p { max-width:42rem; font-size:1.85rem; text-wrap:balance }
 #tickets .grid { row-gap:2.4rem }
 .ticket {
   --stock:var(--paper); --cut:#32762088; --pad:1.9rem;
@@ -404,6 +445,14 @@ body:has(dialog[open]) { overflow:hidden }
   @keyframes arrive { from { opacity:0; transform:translateY(12px) } }
 }
 footer { overflow:hidden }
+.contacts {
+  display:flex; justify-content:space-between; gap:1.5rem;
+  padding:4rem 0 3.5rem; border-bottom:1px solid #c4ee9c66;
+  font-style:normal; white-space:nowrap; font-size:2.22rem; letter-spacing:-.025em;
+}
+.contacts span {
+  display:block; font-size:1.45rem; color:var(--lime); margin-bottom:.55em; letter-spacing:0;
+}
 .footer-links { padding-block:3.5rem 4rem; gap:3rem; font-size:1.45rem }
 .footer-links .date { margin-right:auto }
 footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-inline:1.8rem }
@@ -493,11 +542,14 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .map-tools { flex-wrap:wrap; margin-bottom:1.6rem }
   .map-tools p { max-width:32ch }
   .map-tip { padding:.95em }
-  .fare-head { display:block }
-  .fare-head h2 { font-size:9vw; margin:1.7rem 0 2rem }
-  .fare-head p:not(.date) { max-width:none }
-  .fare-head > img { width:100%; margin:1rem auto 0 }
-  #tickets .wrap > h2 { margin:2rem 0; font-size:4rem }
+  .invite h2 { font-size:8.9vw }
+  .invite .date { font-size:2.5vw; margin-top:1.1em }
+  .voices { font-size:1.95vw }
+  .fare-head { display:block; margin-bottom:2.7rem }
+  .fare-head h2 { font-size:4rem; margin-bottom:1.5rem }
+  .fare-head p { max-width:100%; font-size:1.83rem; text-wrap:pretty }
+  .contacts { font-size:2.55vw; padding:3rem 0; gap:1.6vw }
+  .contacts span { font-size:2.1vw }
   #tickets .grid { gap:1.6rem }
   .ticket { --pad:2.3rem }
   .ticket small,.note { font-size:1.6rem }
@@ -506,6 +558,20 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   footer .pill { order:-1; padding-inline:1.45rem; font-size:1.5rem }
   .wordmark { font-size:13vw }
   .meadow { margin-top:1rem }
+}
+@media(max-width:599px) {
+  .invite { min-height:125vw }
+  .picnic { object-position:45% center }
+  .voices { font-size:3.45vw }
+  .voices span:first-child { left:23%; top:14% }
+  .voices span:nth-child(2) { right:47%; top:46% }
+  .voices span:last-child { display:none }
+  .invite .invite-copy { padding-bottom:9vw }
+  .invite h2 { font-size:16.5vw; line-height:.97 }
+  .invite h2 span { display:block }
+  .invite .date { font-size:4vw; margin-top:1.35em }
+  .contacts { display:grid; justify-content:start; gap:2.2rem; font-size:2.3rem }
+  .contacts span { font-size:1.5rem; margin-bottom:.25em }
 }
 @media(min-width:600px) and (max-width:900px) {
   #people article,#posters article { display:grid; grid-template-columns:38% auto; max-width:none; column-gap:2rem; align-items:end }

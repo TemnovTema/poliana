@@ -42,6 +42,8 @@ for (const group of document.querySelectorAll('.switch')) {
   const buttons = [...group.querySelectorAll('button')];
   for (const button of buttons) {
     button.onclick = () => {
+      const scene = button.querySelector('.scene-name');
+      if (scene) document.querySelector('#venue .scene').textContent = scene.textContent;
       for (const tab of buttons) {
         const panel = document.getElementById(tab.getAttribute('aria-controls'));
         tab.setAttribute('aria-pressed', String(tab === button));
@@ -50,6 +52,41 @@ for (const group of document.querySelectorAll('.switch')) {
     };
   }
 }
+
+// The venue's three time buttons and horizontal swipes share the same selection.
+const venue = document.querySelector('#venue');
+const photos = [...venue.querySelectorAll('.switch button')];
+let touchStart;
+venue.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+venue.addEventListener('touchend', event => {
+  if (!touchStart) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - touchStart.clientX;
+  const dy = end.clientY - touchStart.clientY;
+  touchStart = null;
+  if (Math.abs(dx) < Math.max(40, Math.abs(dy) * 1.5)) return;
+  const current = photos.findIndex(tab => tab.getAttribute('aria-pressed') === 'true');
+  photos[(current - Math.sign(dx) + photos.length) % photos.length].click();
+});
+
+// Keep native touch scrolling and provide a button alternative.
+const strip = document.querySelector('#poster-list');
+const [previous, next] = document.querySelectorAll('.poster-nav button');
+function updatePosters() {
+  previous.disabled = strip.scrollLeft <= 2;
+  next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+}
+function scrollPoster(direction) {
+  const [first, second] = strip.children;
+  strip.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+}
+previous.onclick = () => scrollPoster(-1);
+next.onclick = () => scrollPoster(1);
+strip.addEventListener('scroll', updatePosters, { passive: true });
+window.addEventListener('resize', updatePosters);
+updatePosters();
 
 for (const poster of document.querySelectorAll('.poster')) {
   const flip = open => {
@@ -124,10 +161,14 @@ function showStep(index) {
 }
 
 for (const ticket of document.querySelectorAll('.ticket')) {
-  ticket.querySelector('.stub').onclick = () => {
+  const price = ticket.querySelector('b').textContent;
+  ticket.querySelector('.tear').dataset.price = price;
+  const stub = ticket.querySelector('.stub');
+  stub.setAttribute('aria-label', stub.getAttribute('aria-label') + ', ' + price);
+  stub.onclick = () => {
     order = {
       fare: ticket.querySelector('h3').textContent,
-      price: ticket.querySelector('b').textContent,
+      price,
       period: ticket.querySelector('small').textContent,
       day: ticket.classList.contains('day'),
       camp: ticket.classList.contains('camp'),
@@ -210,7 +251,21 @@ function drawPass(order, date, name) {
 }
 
 const map = document.querySelector('.map');
+const mapWindow = document.querySelector('#map-window');
+const zoom = document.querySelector('.map-zoom');
 let currentZone;
+
+zoom.onclick = () => {
+  closeZone();
+  const enlarged = mapWindow.classList.toggle('enlarged');
+  zoom.setAttribute('aria-pressed', String(enlarged));
+  zoom.textContent = enlarged ? 'Уменьшить' : 'Увеличить';
+  if (enlarged) {
+    mapWindow.scrollLeft = (mapWindow.scrollWidth - mapWindow.clientWidth) / 2;
+    mapWindow.scrollTop = (mapWindow.scrollHeight - mapWindow.clientHeight) / 2;
+  }
+};
+mapWindow.addEventListener('scroll', closeZone, { passive: true });
 
 function closeZone() {
   if (!currentZone) return;
@@ -226,8 +281,17 @@ function showZone(zone) {
   zone.setAttribute('aria-expanded', 'true');
   tip.hidden = false;
   const bounds = zone.getBoundingClientRect();
-  const spaceBelow = Math.min(innerHeight, map.getBoundingClientRect().bottom) - bounds.bottom;
-  tip.classList.toggle('above', spaceBelow < tip.offsetHeight + 12 && bounds.top > spaceBelow);
+  const frame = mapWindow.getBoundingClientRect();
+  const spaceBelow = Math.min(innerHeight, frame.bottom) - bounds.bottom;
+  const spaceAbove = bounds.top - Math.max(0, frame.top);
+  tip.classList.toggle('above', spaceBelow < tip.offsetHeight + 12 && spaceAbove > spaceBelow);
+  tip.style.translate = '';
+  if (mapWindow.scrollWidth > mapWindow.clientWidth) {
+    const rect = tip.getBoundingClientRect();
+    const dx = Math.max(frame.left + 8 - rect.left, Math.min(0, frame.right - rect.right - 8));
+    const dy = Math.max(frame.top + 8 - rect.top, Math.min(0, frame.bottom - rect.bottom - 8));
+    tip.style.translate = dx + 'px ' + dy + 'px';
+  }
 }
 
 for (const zone of map.querySelectorAll('.zone')) {

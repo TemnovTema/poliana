@@ -29,8 +29,10 @@
   <main>
     <div class="hero">
       <div class="intro wrap">
-        <p class="date">25–27 июля 2025 <img src="assets/green.svg" alt=""> Таруса</p>
-        <h1 class="wordmark" aria-label="IT Поляна"><span>IT</span><img src="assets/flower.svg" alt="">Поляна</h1>
+        <div class="hero-brand">
+          <p class="date"><span>25–27 июля 2025</span> <img src="assets/green.svg" alt=""> <span>Таруса</span></p>
+          <h1 class="wordmark" aria-label="IT Поляна"><span>IT</span><img src="assets/flower.svg" alt=""><span class="name">Поляна</span></h1>
+        </div>
         <p>Фестиваль технологий и музыки на берегу Оки</p>
         <a class="pill yellow" href="#schedule">Смотреть программу</a>
       </div>
@@ -62,16 +64,23 @@
         <img id="photo1" loading="lazy" width="1536" height="864" src="assets/lunch.webp" alt="Команда с ноутбуками за столом в тени сосен" hidden>
         <img id="photo2" loading="lazy" width="1536" height="864" src="assets/sunset.webp" alt="Вечерний концерт на фоне реки" hidden>
       </div>
+      <p class="scene" aria-live="polite">Утро у реки</p>
       <div class="switch" aria-label="Фотографии площадки">
-        <button aria-controls="photo0" aria-pressed="true"><img loading="lazy" src="assets/morning.webp" alt=""><span><time>10:00</time>Утро у реки</span></button>
-        <button aria-controls="photo1" aria-pressed="false"><img loading="lazy" src="assets/lunch.webp" alt=""><span><time>12:30</time>Коворкинг под соснами</span></button>
-        <button aria-controls="photo2" aria-pressed="false"><img loading="lazy" src="assets/sunset.webp" alt=""><span><time>18:00</time>Сцена на закате</span></button>
+        <button aria-controls="photo0" aria-pressed="true"><img loading="lazy" src="assets/morning.webp" alt=""><span><time>10:00</time><span class="scene-name">Утро у реки</span></span></button>
+        <button aria-controls="photo1" aria-pressed="false"><img loading="lazy" src="assets/lunch.webp" alt=""><span><time>12:30</time><span class="scene-name">Коворкинг под соснами</span></span></button>
+        <button aria-controls="photo2" aria-pressed="false"><img loading="lazy" src="assets/sunset.webp" alt=""><span><time>18:00</time><span class="scene-name">Сцена на закате</span></span></button>
       </div>
     </section>
     <section id="posters">
       <div class="wrap">
-        <h2 class="heading">Афиша</h2>
-        <div class="grid">
+        <div class="heading">
+          <h2>Афиша</h2>
+          <div class="poster-nav">
+            <button type="button" aria-label="Предыдущая афиша" aria-controls="poster-list" disabled></button>
+            <button type="button" aria-label="Следующая афиша" aria-controls="poster-list"></button>
+          </div>
+        </div>
+        <div class="grid" id="poster-list">
           <article>
             <button type="button" class="poster" aria-expanded="false" aria-controls="details1" aria-label="Подробнее о событии «Вайбкодинг вживую»" aria-describedby="details1">
               <span class="poster-inner">
@@ -188,6 +197,7 @@
       </div>
       <div class="map-tools">
         <p>Выбери зону на карте, чтобы узнать, что там будет.</p>
+        <button class="map-zoom" type="button" aria-controls="map-window" aria-pressed="false">Увеличить</button>
         <a class="download" href="assets/map.webp" download="it-polyana-map.webp">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
@@ -195,78 +205,80 @@
           Скачать карту
         </a>
       </div>
-      <div class="map" role="group" aria-label="Зоны фестиваля">
-        <img loading="lazy" src="assets/map.webp" width="1920" height="1980" alt="Карта IT Поляны с маршрутами, сервисами, кемпингом и фудкортом">
-        <div class="point" style="--x:86.72%; --y:47.42%; --w:16.41%">
-          <button type="button" class="zone" aria-label="Вход" aria-describedby="zone0" aria-expanded="false" aria-controls="zone0"></button>
-          <div class="map-tip" id="zone0" hidden>
-            <strong>Вход</strong>
-            <time>25 июля · 10:00</time>
-            <p>Начнём с кофе и знакомств. Отсюда по синему пунктиру можно дойти до главной сцены.</p>
+      <div class="map-window" id="map-window">
+        <div class="map" role="group" aria-label="Зоны фестиваля">
+          <img loading="lazy" src="assets/map.webp" width="1920" height="1980" alt="Карта IT Поляны с маршрутами, сервисами, кемпингом и фудкортом">
+          <div class="point" style="--x:86.72%; --y:47.42%; --w:16.41%">
+            <button type="button" class="zone" aria-label="Вход" aria-describedby="zone0" aria-expanded="false" aria-controls="zone0"></button>
+            <div class="map-tip" id="zone0" hidden>
+              <strong>Вход</strong>
+              <time>25 июля · 10:00</time>
+              <p>Начнём с кофе и знакомств. Отсюда по синему пунктиру можно дойти до главной сцены.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:42.66%; --y:16.82%; --w:18.44%">
-          <button type="button" class="zone" aria-label="Лекторий" aria-describedby="zone1" aria-expanded="false" aria-controls="zone1"></button>
-          <div class="map-tip" id="zone1" hidden>
-            <strong>Лекторий</strong>
-            <time>25 июля · 11:00</time>
-            <p>На демо «Вайбкодинг вживую» посмотрим, как собрать сайт фестиваля вместе с AI.</p>
+          <div class="point" style="--x:42.66%; --y:16.82%; --w:18.44%">
+            <button type="button" class="zone" aria-label="Лекторий" aria-describedby="zone1" aria-expanded="false" aria-controls="zone1"></button>
+            <div class="map-tip" id="zone1" hidden>
+              <strong>Лекторий</strong>
+              <time>25 июля · 11:00</time>
+              <p>На демо «Вайбкодинг вживую» посмотрим, как собрать сайт фестиваля вместе с AI.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:18.33%; --y:57.47%; --w:22.50%">
-          <button type="button" class="zone" aria-label="Рабочая поляна" aria-describedby="zone2" aria-expanded="false" aria-controls="zone2"></button>
-          <div class="map-tip" id="zone2" hidden>
-            <strong>Рабочая поляна</strong>
-            <time>25 июля · 12:30</time>
-            <p>Коворкинг под соснами. Бери ноутбук, а если сядет батарея, рядом есть зарядка.</p>
+          <div class="point" style="--x:18.33%; --y:57.47%; --w:22.50%">
+            <button type="button" class="zone" aria-label="Рабочая поляна" aria-describedby="zone2" aria-expanded="false" aria-controls="zone2"></button>
+            <div class="map-tip" id="zone2" hidden>
+              <strong>Рабочая поляна</strong>
+              <time>25 июля · 12:30</time>
+              <p>Коворкинг под соснами. Бери ноутбук, а если сядет батарея, рядом есть зарядка.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:73.23%; --y:27.63%; --w:20.26%">
-          <button type="button" class="zone" aria-label="Мастерская" aria-describedby="zone3" aria-expanded="false" aria-controls="zone3"></button>
-          <div class="map-tip" id="zone3" hidden>
-            <strong>Мастерская</strong>
-            <time>25 июля · 14:00</time>
-            <p>На воркшопе «Прототип за час» соберём первые экраны и проверим идею в паре.</p>
+          <div class="point" style="--x:73.23%; --y:27.63%; --w:20.26%">
+            <button type="button" class="zone" aria-label="Мастерская" aria-describedby="zone3" aria-expanded="false" aria-controls="zone3"></button>
+            <div class="map-tip" id="zone3" hidden>
+              <strong>Мастерская</strong>
+              <time>25 июля · 14:00</time>
+              <p>На воркшопе «Прототип за час» соберём первые экраны и проверим идею в паре.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:30.52%; --y:37.78%; --w:19.06%">
-          <button type="button" class="zone" aria-label="Нетворкинг" aria-describedby="zone4" aria-expanded="false" aria-controls="zone4"></button>
-          <div class="map-tip" id="zone4" hidden>
-            <strong>Нетворкинг</strong>
-            <time>26 июля · 09:00</time>
-            <p>Утром расстелим коврики для йоги, а в 17:30 соберёмся здесь же на турнир по фрисби.</p>
+          <div class="point" style="--x:30.52%; --y:37.78%; --w:19.06%">
+            <button type="button" class="zone" aria-label="Нетворкинг" aria-describedby="zone4" aria-expanded="false" aria-controls="zone4"></button>
+            <div class="map-tip" id="zone4" hidden>
+              <strong>Нетворкинг</strong>
+              <time>26 июля · 09:00</time>
+              <p>Утром расстелим коврики для йоги, а в 17:30 соберёмся здесь же на турнир по фрисби.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:16.35%; --y:18.28%; --w:22.60%">
-          <button type="button" class="zone" aria-label="Главная сцена" aria-describedby="zone5" aria-expanded="false" aria-controls="zone5"></button>
-          <div class="map-tip" id="zone5" hidden>
-            <strong>Главная сцена</strong>
-            <time>26 июля · 13:00</time>
-            <p>Днём танцуем под DJ-сет, вечером здесь же играем джем. В 21:30 начнётся световое шоу.</p>
+          <div class="point" style="--x:16.35%; --y:18.28%; --w:22.60%">
+            <button type="button" class="zone" aria-label="Главная сцена" aria-describedby="zone5" aria-expanded="false" aria-controls="zone5"></button>
+            <div class="map-tip" id="zone5" hidden>
+              <strong>Главная сцена</strong>
+              <time>26 июля · 13:00</time>
+              <p>Днём танцуем под DJ-сет, вечером здесь же играем джем. В 21:30 начнётся световое шоу.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:49.43%; --y:58.13%; --w:20.05%">
-          <button type="button" class="zone" aria-label="Фудкорт" aria-describedby="zone6" aria-expanded="false" aria-controls="zone6"></button>
-          <div class="map-tip" id="zone6" hidden>
-            <strong>Фудкорт</strong>
-            <time>25 июля · 19:30</time>
-            <p>На общий ужин садимся за длинный стол. Утром возвращайся на завтрак с соседями.</p>
+          <div class="point" style="--x:49.43%; --y:58.13%; --w:20.05%">
+            <button type="button" class="zone" aria-label="Фудкорт" aria-describedby="zone6" aria-expanded="false" aria-controls="zone6"></button>
+            <div class="map-tip" id="zone6" hidden>
+              <strong>Фудкорт</strong>
+              <time>25 июля · 19:30</time>
+              <p>На общий ужин садимся за длинный стол. Утром возвращайся на завтрак с соседями.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:77.86%; --y:68.84%; --w:23.33%">
-          <button type="button" class="zone" aria-label="Кемпинг" aria-describedby="zone7" aria-expanded="false" aria-controls="zone7"></button>
-          <div class="map-tip" id="zone7" hidden>
-            <strong>Кемпинг</strong>
-            <time>25 июля · 21:00</time>
-            <p>Встречаемся у костра и поём под гитару. Для ночёвки бери билет с кемпингом и свою палатку.</p>
+          <div class="point" style="--x:77.86%; --y:68.84%; --w:23.33%">
+            <button type="button" class="zone" aria-label="Кемпинг" aria-describedby="zone7" aria-expanded="false" aria-controls="zone7"></button>
+            <div class="map-tip" id="zone7" hidden>
+              <strong>Кемпинг</strong>
+              <time>25 июля · 21:00</time>
+              <p>Встречаемся у костра и поём под гитару. Для ночёвки бери билет с кемпингом и свою палатку.</p>
+            </div>
           </div>
-        </div>
-        <div class="point" style="--x:50.68%; --y:33.84%; --w:11.46%">
-          <button type="button" class="zone" aria-label="Место встречи" aria-describedby="zone8" aria-expanded="false" aria-controls="zone8"></button>
-          <div class="map-tip" id="zone8" hidden>
-            <strong>Место встречи</strong>
-            <time>26 июля · 14:30</time>
-            <p>У цветка собираемся на прогулку с диктофоном. В воскресенье в 11:00 отсюда же идём на фотопрогулку.</p>
+          <div class="point" style="--x:50.68%; --y:33.84%; --w:11.46%">
+            <button type="button" class="zone" aria-label="Место встречи" aria-describedby="zone8" aria-expanded="false" aria-controls="zone8"></button>
+            <div class="map-tip" id="zone8" hidden>
+              <strong>Место встречи</strong>
+              <time>26 июля · 14:30</time>
+              <p>У цветка собираемся на прогулку с диктофоном. В воскресенье в 11:00 отсюда же идём на фотопрогулку.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -297,11 +309,12 @@
                 <small>Любой день фестиваля</small>
                 <h3>На день</h3>
                 <b>2 500 ₽</b>
+                <span class="fare-detail">Без ночёвки</span>
               </div>
               <p>Один день на выбор.<br>Без ночёвки в кемпинге.</p>
             </div>
             <button class="stub" aria-label="Купить билет «На день»" aria-haspopup="dialog" aria-controls="checkout">
-              <span class="tear"><span class="pill dark">Купить билет</span></span>
+              <span class="tear"><span class="pill dark">Купить<span class="full-label">&nbsp;билет</span></span></span>
             </button>
             <template><ul><li>Все события выбранного дня.</li><li>Без ночёвки в кемпинге.</li></ul></template>
           </article>
@@ -311,11 +324,12 @@
                 <small>25–27 июля</small>
                 <h3>На три дня</h3>
                 <b>5 500 ₽</b>
+                <span class="fare-detail">Без ночёвки</span>
               </div>
               <p>Вся программа выходных.<br>Без ночёвки в кемпинге.</p>
             </div>
             <button class="stub" aria-label="Купить билет «На три дня»" aria-haspopup="dialog" aria-controls="checkout">
-              <span class="tear"><span class="pill yellow">Купить билет</span></span>
+              <span class="tear"><span class="pill yellow">Купить<span class="full-label">&nbsp;билет</span></span></span>
             </button>
             <template><ul><li>Можно приходить все три дня.</li><li>Лекции, воркшопы и вечерняя программа.</li><li>Без ночёвки в кемпинге.</li></ul></template>
           </article>
@@ -325,11 +339,12 @@
                 <small>25–27 июля · 2 ночи</small>
                 <h3>С кемпингом</h3>
                 <b>7 500 ₽</b>
+                <span class="fare-detail">Своя палатка</span>
               </div>
               <p>Вся программа и место<br>для своей палатки.</p>
             </div>
             <button class="stub" aria-label="Купить билет «С кемпингом»" aria-haspopup="dialog" aria-controls="checkout">
-              <span class="tear"><span class="pill dark">Купить билет</span></span>
+              <span class="tear"><span class="pill dark">Купить<span class="full-label">&nbsp;билет</span></span></span>
             </button>
             <template><ul><li>Все события с пятницы по воскресенье.</li><li>Две ночи в кемпинге с 25 по 27 июля.</li><li>Возьми палатку, коврик и спальник.</li></ul></template>
           </article>
@@ -339,11 +354,12 @@
                 <small>25–27 июля · 4 человека</small>
                 <h3>На компанию</h3>
                 <b>18 000 ₽</b>
+                <span class="fare-detail">4 500 ₽ с человека</span>
               </div>
               <p>Три дня без кемпинга.<br>По 4 500 ₽ с человека.</p>
             </div>
             <button class="stub" aria-label="Купить билет «На компанию»" aria-haspopup="dialog" aria-controls="checkout">
-              <span class="tear"><span class="pill">Купить билет</span></span>
+              <span class="tear"><span class="pill">Купить<span class="full-label">&nbsp;билет</span></span></span>
             </button>
             <template><ul><li>Один билет для четверых на все три дня.</li><li>Приходите вместе. Кемпинг не включён.</li><li>Экономия 4 000 ₽ на компанию.</li></ul></template>
           </article>

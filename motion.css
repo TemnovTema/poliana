@@ -85,6 +85,19 @@
   55% { translate:var(--via) }
   100% { translate:0 0 }
 }
+/* Small independent mouse movements after each typing caret disappears. */
+.voices .cursor.arrived:has(span:not([data-typed])) {
+  animation:cursor-idle var(--pace) ease-in-out infinite;
+}
+.voices .cursor:first-child { --pace:6.4s; --drift:.52em -.28em; --adjust:.35em -.16em; --return:-.23em .14em }
+.voices .cursor:nth-child(2) { --pace:5.3s; --drift:-.46em .22em; --adjust:-.32em .28em; --return:.14em -.24em }
+.voices .cursor:last-child { --pace:7.1s; --drift:-.32em -.4em; --adjust:-.2em -.29em; --return:.4em .12em }
+@keyframes cursor-idle {
+  0%,6%,94%,100% { translate:0 0 }
+  17%,21% { translate:var(--drift) }
+  28%,48% { translate:var(--adjust) }
+  64%,81% { translate:var(--return) }
+}
 @keyframes chat-open { from { opacity:0; scale:.9 } }
 .voices span[data-typed] { color:transparent }
 .voices span[data-typed]::after {

@@ -854,7 +854,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .switch button:hover { box-shadow:inset 0 0 0 2px var(--grass) }
 }
 .hero-brand { display:contents }
-.scene,.fare-detail,.poster-nav,.map-zoom { display:none }
+.scene,.fare-detail,.poster-nav,.map-zoom,.speaker-hint,.quick-links { display:none }
 @media(max-width:900px) {
   :root { font-size:clamp(9px,2.4vw,14px); --compact-bar:6.8rem }
   .wrap { width:90vw }
@@ -865,13 +865,62 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   #menu { display:block; min-width:44px; min-height:44px; color:var(--ink); margin-left:.9rem; background:var(--paper); width:4.6rem; height:4.6rem; border-radius:50% }
   #menu::before { content:""; display:block; margin:auto; width:2rem; height:.6rem; border-block:2px solid }
   #menu[aria-expanded=true]::before { content:"×"; height:auto; border:0; font-size:2.5rem }
-  nav { display:none; position:absolute; inset:100% 0 auto; padding:1.2rem; background:var(--ink); border-radius:2rem; font-size:2rem }
-  nav.open {
-    display:grid; justify-content:stretch; gap:0; max-height:calc(100dvh - 9rem);
-    overflow:auto; text-align:center; box-shadow:0 0 0 1px #ffffff36,0 12px 30px #071c1259;
+  header:has(nav.open) { background:var(--ink) }
+  #menu[aria-expanded=true] { background:var(--sun) }
+  nav {
+    display:none; position:absolute; inset:100% -5vw auto; padding:2.5rem 5vw 3rem;
+    color:var(--ink); background:var(--lime); border-radius:0 0 3rem 3rem;
+    font:900 clamp(22px,min(7.1vw,4.2svh),42px)/1.15 var(--display);
+    letter-spacing:-.04em;
   }
-  .scrolled nav.open { border-radius:0 0 2rem 2rem }
-  nav a { padding:1.4rem }
+  nav.open {
+    display:grid; justify-items:start; gap:0; max-height:calc(100dvh - 9rem);
+    isolation:isolate; overflow:auto; overscroll-behavior:contain;
+    z-index:1;
+  }
+  nav::before {
+    content:""; position:absolute; z-index:-1; right:0; bottom:0; width:36%; height:min(48vw,55%);
+    border-radius:68% 0 3rem 90% / 48% 0 3rem 74%;
+    background:url(assets/flower.svg) 92% 80% / 42% auto no-repeat,
+               url(assets/contours.svg) center / cover no-repeat;
+  }
+  header:has(nav.open)::before {
+    content:""; position:absolute; inset:100% 0 auto; height:100dvh; background:#061a1190;
+  }
+  body:has(nav.open) { overflow:hidden }
+  nav a { display:flex; align-items:center; min-height:44px; padding-block:.31em }
+  nav a:hover,nav a:active { color:var(--grass) }
+  .speaker-hint { display:block; font-size:clamp(15px,4vw,20px); margin-top:.8em; color:var(--paper) }
+
+  #schedule > .wrap { scroll-margin-top:var(--compact-bar) }
+  #schedule .switch {
+    position:sticky; top:0; z-index:2; background:var(--ink);
+    padding:1rem 5vw; margin:-1rem -5vw; transition:top .26s ease;
+  }
+  header.scrolled:not(.away) ~ main #schedule .switch,
+  header:has(:focus-visible) ~ main #schedule .switch { top:var(--compact-bar) }
+  #schedule details { scroll-margin-top:calc(var(--compact-bar) + 8rem) }
+  #schedule summary { scroll-margin-block:calc(var(--compact-bar) + 8rem) 80px }
+
+  .quick-links {
+    position:fixed; z-index:4; left:50%; bottom:calc(12px + env(safe-area-inset-bottom));
+    display:flex; align-items:center; justify-content:space-between; padding:5px;
+    width:min(94vw,380px); background:var(--ink); color:var(--paper);
+    font-size:clamp(14px,4vw,16px); border-radius:100px;
+    border:1px solid #c4ee9c88; box-shadow:0 4px 18px #041e1738;
+    visibility:hidden; transform:translate(-50%,150%); transition:transform .23s,visibility .23s;
+  }
+  .quick-links a {
+    flex:auto; display:flex; gap:6px; justify-content:center; align-items:center;
+    border-radius:50px; min-height:44px;
+  }
+  .quick-links a:last-child { background:var(--sun); color:var(--ink) }
+  .quick-links a:active { background:var(--lime); color:var(--ink) }
+  @media(min-height:520px) {
+    body:not(:has(dialog[open],:popover-open)) header.away:not(:has(.open,:focus-visible)) + .quick-links.ready {
+      visibility:visible; transform:translate(-50%,0);
+    }
+  }
   /* The lockup fills the width, with the festival dates beside the flower. */
   .hero-brand { display:block; position:relative; width:100% }
   .intro {

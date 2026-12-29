@@ -2,11 +2,31 @@ const hover = window.matchMedia('(hover:hover)');
 const menu = document.querySelector('#menu');
 const links = document.querySelector('#links');
 const header = document.querySelector('header');
+const mobile = matchMedia('(max-width:900px)');
+const quickLinks = document.querySelector('.quick-links');
+const about = document.querySelector('#about');
+const tickets = document.querySelector('#tickets');
+const clearAreas = document.querySelectorAll('#venue .switch, #posters .all-events, #speakers, #map');
+
+function updateShortcuts() {
+  if (!mobile.matches) return;
+  const bottom = innerHeight;
+  const inContent = about.getBoundingClientRect().top < 80 && tickets.getBoundingClientRect().top > bottom;
+  const obstructed = inContent && [...clearAreas].some(area => {
+    const bounds = area.getBoundingClientRect();
+    return bounds.top < bottom && bounds.bottom > bottom - 100;
+  });
+  quickLinks.classList.toggle('ready', inContent && !obstructed);
+}
+window.addEventListener('resize', updateShortcuts);
+mobile.addEventListener('change', () => toggleMenu(false));
+
 let lastY = 0;
 
 function updateHeader() {
   const y = Math.max(0, window.scrollY);
   if (y > 0 && Math.abs(y - lastY) < 12) return;
+  updateShortcuts();
   header.classList.toggle('scrolled', y > 100);
   header.classList.toggle('away', y > 100 && y > lastY);
   lastY = y;
@@ -18,11 +38,15 @@ updateHeader();
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   links.classList.toggle('open', open);
+  if (open) links.scrollTop = 0;
 }
 
-menu.onclick = () => toggleMenu(!links.classList.contains('open'));
+menu.onclick = event => {
+  toggleMenu(!links.classList.contains('open'));
+  if (!event.detail && links.classList.contains('open')) links.querySelector('a').focus();
+};
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) toggleMenu(false);
+  if (links.classList.contains('open') && !menu.contains(event.target)) toggleMenu(false);
 
   // Only upward jumps need room for the returning navigation bar.
   const link = event.target.closest('a[href^="#"]');
@@ -42,7 +66,7 @@ document.addEventListener('keydown', event => {
 for (const group of document.querySelectorAll('.switch')) {
   const buttons = [...group.querySelectorAll('button')];
   for (const button of buttons) {
-    button.onclick = () => {
+    button.onclick = event => {
       const scene = button.querySelector('.scene-name');
       if (scene) {
         document.querySelector('#venue .scene').textContent = scene.textContent;
@@ -54,6 +78,12 @@ for (const group of document.querySelectorAll('.switch')) {
           });
         }
       } else {
+        // A tap on pinned dates starts the next day at its first event.
+        // Deep links and checkout select the day without moving the page.
+        if (event.isTrusted && mobile.matches && button.getAttribute('aria-pressed') !== 'true' &&
+            group.previousElementSibling.getBoundingClientRect().bottom < 0) {
+          group.parentElement.scrollIntoView({ block:'start', behavior:'instant' });
+        }
         const previous = group.querySelector('[aria-pressed=true]');
         group.dataset.direction = buttons.indexOf(button) < buttons.indexOf(previous) ? 'back' : 'forward';
       }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#102d1a">
+  <title>404 · IT Поляна</title>
+  <link rel="icon" href="/assets/flower.svg">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { background:var(--ink); color:var(--paper) }
+    main {
+      display:grid; place-items:center; min-height:100svh; padding:24px;
+      text-align:center; position:relative; isolation:isolate; overflow:hidden;
+    }
+    main::before {
+      content:""; position:absolute; width:max(174vw,244vh); aspect-ratio:1.41;
+      background:url(/assets/contours.svg) center/contain no-repeat; z-index:-1; rotate:-14deg;
+    }
+    .code {
+      position:relative; display:flex; align-items:center; justify-content:center;
+      color:var(--paper); font:900 min(21vw,29vh)/1 var(--display);
+      letter-spacing:-.04em; gap:.045em;
+    }
+    .code img { width:.72em }
+    .trail-art { position:absolute; width:1.3em; height:auto; top:-.38em; right:-.38em }
+    h1 { margin:.6em 0 1.15em; font-size:clamp(23px,min(3vw,5vh),46px); text-wrap:balance }
+    .pill { font-size:clamp(16px,1.5vw,22px); height:3.1em; padding-inline:1.6em }
+    .pill:hover { background:var(--paper) }
+    .daisy { position:absolute; width:clamp(28px,5vw,85px); z-index:-1 }
+    .one { left:12%; top:20%; rotate:-16deg }
+    .two { right:15%; bottom:13%; rotate:19deg }
+    .three { left:23%; bottom:16%; width:3vw }
+    @media (max-aspect-ratio:4/5) {
+      main::before { width:max(150svh,204vw); rotate:62deg }
+      .code { font-size:26vw }
+      h1 { max-width:13em; margin:1em auto 1.4em }
+      .trail-art { right:-.22em; top:-.42em }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .code img { animation:spin 24s linear infinite }
+      #pointer { animation:search 4s ease-in-out infinite }
+      @keyframes spin { to { rotate:360deg } }
+      @keyframes search { 30%,60% { transform:translate(5px,-6px) } 72% { transform:translate(1px,2px) } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="daisy one" src="/assets/flower.svg" alt="">
+    <img class="daisy two" src="/assets/flower.svg" alt="">
+    <img class="daisy three" src="/assets/flower.svg" alt="">
+    <div>
+      <div class="code" aria-hidden="true">4<img src="/assets/flower.svg" alt="">4
+        <svg class="trail-art" viewBox="0 0 220 140" fill="none">
+          <path d="M209 120C173 82 145 77 161 56S214 82 174 85 120 33 48 34" stroke="var(--lime)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+          <path id="pointer" d="M16 12V61L29 48 38 68 49 63 39 44H60Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+        </svg>
+      </div>
+      <h1 aria-label="Ошибка 404. Кажется, ты ушёл в лес">Кажется, ты ушёл в лес</h1>
+      <a class="pill yellow" href="/">Вернуться на поляну</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -247,3 +247,37 @@ details:has(summary:focus-visible) summary::after,
   animation-delay:0s !important;
   transition:none;
 }
+
+/* Reveal the grass through the original six-petal silhouette. */
+@supports (mask-composite:exclude) {
+  .first-visit .hero { position:relative; isolation:isolate }
+  .first-visit .hero::before,.first-visit .hero::after {
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0;
+  }
+  .first-visit .hero::before {
+    background:var(--ink);
+    mask:linear-gradient(black,black),url(assets/flower.svg) center no-repeat;
+    mask-composite:exclude;
+    animation:open-meadow .68s linear;
+  }
+  .first-visit .hero::after {
+    background:url(assets/flower.svg) center no-repeat;
+    animation:flash-flower .31s linear;
+  }
+  @keyframes open-meadow {
+    0% { opacity:1; mask-size:100% 100%,0px auto }
+    25% { mask-size:100% 100%,17vmin auto }
+    39% { mask-size:100% 100%,15vmin auto }
+    64% { opacity:1; mask-size:100% 100%,68vmax auto }
+    100% { opacity:0; mask-size:100% 100%,240vmax auto }
+  }
+  @keyframes flash-flower {
+    0% { opacity:1; background-size:0px auto }
+    55% { opacity:1; background-size:17vmin auto }
+    85% { opacity:1; background-size:15vmin auto }
+    100% { opacity:0; background-size:20vmin auto }
+  }
+  .first-visit .intro { position:relative; z-index:2; animation:show-bar .55s linear }
+  .first-visit header { animation:show-bar .58s linear }
+  @keyframes show-bar { 0%,65% { opacity:0 } }
+}

@@ -6,6 +6,29 @@
   <title>IT Поляна — фестиваль на берегу Оки, 25–27 июля</title>
   <meta name="description" content="25–27 июля 2025 года. Три дня на природе в Тарусе. Лекции, воркшопы, музыка и кемпинг для тех, кто работает в IT. Портфолийный концепт фестиваля.">
   <meta name="theme-color" content="#102d1a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="IT Поляна">
+  <meta property="og:title" content="IT Поляна · 25–27 июля 2025 · Таруса">
+  <meta property="og:description" content="Три дня технологий и музыки на берегу Оки. Лекции под соснами, мастерские и танцы до темноты. Портфолийный концепт.">
+  <meta property="og:url" content="https://poliana-ten.vercel.app/">
+  <meta property="og:image" content="https://poliana-ten.vercel.app/assets/it-polyana-2025.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IT Поляна — фестиваль технологий и музыки на берегу Оки, 25–27 июля 2025, Таруса">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://poliana-ten.vercel.app/assets/it-polyana-2025.jpg">
+  <link rel="preload" as="image" href="assets/flower.svg">
+  <script>
+    try {
+      if (!location.hash && !sessionStorage.getItem('polyana-intro') &&
+          matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        sessionStorage.setItem('polyana-intro', '1');
+        document.documentElement.classList.add('first-visit');
+      }
+    } catch { /* Skip the intro if session storage is disabled. */ }
+  </script>
   <link rel="icon" href="assets/flower.svg">
   <link rel="preload" as="image" href="assets/meadow.webp">
   <link rel="stylesheet" href="style.css">
@@ -29,6 +52,11 @@
       <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
     </div>
   </header>
+  <div class="quick-links" role="navigation" aria-label="Быстрый доступ">
+    <a href="#schedule">Программа</a>
+    <a href="#map">Карта</a>
+    <a href="#tickets"><img src="assets/green.svg" width="17" alt="">Билеты</a>
+  </div>
   <main>
     <div class="hero">
       <div class="intro wrap">
@@ -183,7 +211,7 @@
     <section id="schedule" class="dark">
       <div class="wrap">
         <div class="heading"><h2>Программа</h2><img src="assets/flower.svg" alt=""></div>
-        <div class="switch" aria-label="Дни фестиваля">
+        <div class="switch" role="group" aria-label="Дни фестиваля">
           <button aria-controls="day0" aria-pressed="true">25 июля <span>Пятница</span></button>
           <button aria-controls="day1" aria-pressed="false">26 июля <span>Суббота</span></button>
           <button aria-controls="day2" aria-pressed="false">27 июля <span>Воскресенье</span></button>
@@ -471,7 +499,9 @@
     </section>
     <section id="speakers" aria-labelledby="speakers-title">
       <div class="wrap">
-        <h2 id="speakers-title">IT-спикеры</h2>
+        <div><h2 id="speakers-title">IT-спикеры</h2>
+          <p class="speaker-hint">Нажми на цветок, чтобы познакомиться</p>
+        </div>
         <button class="pill dark" type="button" aria-controls="proposal" aria-haspopup="dialog">Стать спикером</button>
         <div class="lineup">
           <article class="bloom" style="--x:10.3%; --y:23.09%; --size:20.1%; --mx:18.61%; --my:13.24%; --ms:35.83%; --turn:-15deg; --tilt:-6deg; --petal:var(--sun)">

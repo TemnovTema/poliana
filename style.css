@@ -646,6 +646,28 @@ dialog .pill:active,.close:active { transform:scale(.97) }
   dialog[open],.success:not([hidden]) .pass { animation:arrive .24s ease-out }
   @keyframes arrive { from { opacity:0; transform:translateY(12px) } }
 }
+.partners .wrap { text-align:center; padding-block:4rem 1rem }
+.partners h2 { font-size:clamp(23px,3rem,45px); color:var(--lime) }
+.brands {
+  display:grid; grid-template-columns:repeat(4,1fr); align-items:center;
+  gap:2.5rem 1rem; margin-block:3rem 2rem; font:900 2.15rem/1 var(--display);
+}
+.brands div { display:flex; align-items:center; justify-content:center; gap:.3em; letter-spacing:-.04em }
+.brands svg { width:1.45em; height:1.45em; color:var(--sun) }
+.brands .mobile { font-size:1.3em; letter-spacing:-.07em }
+.brands .mobile svg { width:1.15em }
+.brands .cloud { font:bold 1.35em/1 Arial,sans-serif; letter-spacing:-.06em }
+.brands .coffee { font-style:italic; letter-spacing:.02em }
+.partners small { color:var(--lime); font-size:clamp(13px,1.05rem,16px) }
+.socials button {
+  display:inline-grid; place-items:center; width:clamp(44px,3.8rem,58px); aspect-ratio:1;
+  background:var(--lime); color:var(--ink); border-radius:50%; vertical-align:top;
+}
+.socials button:hover { background:var(--sun) }
+.socials svg { width:55% }
+@media(max-width:900px) {
+  .brands { grid-template-columns:repeat(2,1fr); font-size:clamp(15px,4.2vw,28px) }
+}
 footer { overflow:hidden }
 .contacts {
   display:flex; justify-content:space-between; gap:1.5rem;
@@ -855,7 +877,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .fare-head { display:block; margin-bottom:2.5rem }
   .fare-head h2 { font-size:4rem; margin-bottom:1.2rem }
   .fare-head p { max-width:100%; font-size:clamp(15px,4.2vw,20px); text-wrap:pretty }
-  .contacts { font-size:2.55vw; padding:3rem 0; gap:1.6vw }
+  .contacts { display:grid; grid-template-columns:repeat(2,1fr); font-size:3vw; padding:3rem 0; gap:3vw }
   .contacts span { font-size:2.1vw }
   #tickets .wrap { padding-block:3.5rem }
   #tickets .grid { gap:12px }
@@ -909,7 +931,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .invite h2 { font-size:16.5vw; line-height:.97 }
   .invite h2 span { display:block }
   .invite .date { font-size:4vw; margin-top:1.35em }
-  .contacts { display:grid; justify-content:start; gap:2.2rem; font-size:2.3rem }
+  .contacts { grid-template-columns:1fr; justify-content:start; gap:2.2rem; font-size:2.3rem }
   .contacts span { font-size:1.5rem; margin-bottom:.25em }
 }
 @media(min-width:600px) and (max-width:900px) {

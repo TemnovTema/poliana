@@ -289,10 +289,14 @@ proposal.onclose = () => {
   proposalTitle.textContent = 'Стать спикером';
 };
 
-for (const dialog of [checkout, proposal]) {
+for (const button of document.querySelectorAll('.socials button')) {
+  button.onclick = () => document.getElementById(button.getAttribute('aria-controls')).showModal();
+}
+
+for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclick = event => {
-    if (event.target.closest('.after-sale a')) dialog.close();
+    if (event.target.closest('a[href^="#"]')) dialog.close();
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right ||

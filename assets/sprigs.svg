@@ -1,0 +1,26 @@
+<svg width="500" height="300" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="grass" fill="#204f18">
+      <path d="M12 18Q0 14 0 3Q10 6 12 18M14 18Q12 4 22 0Q24 9 14 18M18 18Q24 10 30 12Q26 18 18 18"/>
+    </g>
+    <path id="star" d="M-2-2Q-8-15 0-15Q8-15 2-2Q11-13 13-6Q17 1 4 0Q17 0 13 7Q9 13 2 3Q7 15 0 15Q-7 15-2 3Q-11 13-13 7Q-17 0-4 0Q-16 0-13-7Q-9-13-2-2"/>
+  </defs>
+  <g opacity=".6">
+    <use href="#grass" transform="translate(39 16) rotate(12)"/>
+    <use href="#grass" transform="translate(206 52) scale(.8) rotate(-23)"/>
+    <use href="#grass" transform="translate(144 192) rotate(20)"/>
+    <use href="#grass" transform="translate(350 169) rotate(-12)"/>
+    <use href="#grass" transform="translate(270 279) scale(.65)"/>
+    <use href="#grass" transform="translate(476 64) rotate(35) scale(.75)"/>
+    <use href="#grass" transform="translate(41 253) rotate(-18)"/>
+  </g>
+  <use href="#star" fill="#fffff4" transform="translate(70 182) scale(.6) rotate(15)"/>
+  <use href="#star" fill="#ffe100" transform="translate(291 199) scale(.83) rotate(-12)"/>
+  <use href="#star" fill="#c4ee9c" transform="translate(414 44) rotate(10) scale(.64)"/>
+  <use href="#star" fill="#ffe100" transform="translate(18 106) rotate(18) scale(.38)"/>
+  <g fill="#c4ee9c" opacity=".58">
+    <circle cx="221" cy="133" r="3"/><circle cx="233" cy="126" r="2"/>
+    <circle cx="428" cy="222" r="3.5"/><circle cx="156" cy="272" r="2.8"/>
+    <circle cx="160" cy="31" r="3"/><circle cx="492" cy="192" r="2"/>
+  </g>
+</svg>

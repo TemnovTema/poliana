@@ -60,6 +60,13 @@ for (const group of document.querySelectorAll('.switch')) {
       for (const tab of buttons) {
         const panel = document.getElementById(tab.getAttribute('aria-controls'));
         tab.setAttribute('aria-pressed', String(tab === button));
+        if (tab === button && panel.dataset.src) {
+          // Keep the thumbnail visible while the selected photo downloads.
+          panel.style.backgroundImage = 'url("' + tab.querySelector('img').src + '")';
+          panel.onload = () => { panel.style.backgroundImage = ''; };
+          panel.src = panel.dataset.src;
+          delete panel.dataset.src;
+        }
         panel.hidden = tab !== button;
       }
     };
@@ -205,7 +212,16 @@ const overnight = document.querySelector('.overnight input');
 const packing = document.querySelector('#packing');
 const meter = packing.querySelector('progress');
 const campingItems = packing.querySelector('#camp-items');
-function updatePacking() {
+const packingKey = 'it-polyana:2025:packing';
+const packingInputs = [...packing.querySelectorAll('input')];
+try {
+  const saved = JSON.parse(localStorage.getItem(packingKey));
+  if (Array.isArray(saved)) {
+    for (const input of packingInputs) input.checked = saved.includes(input.name);
+  }
+} catch { /* Storage may be unavailable in private browsing. */ }
+
+function updatePacking(save = true) {
   campingItems.inert = !overnight.checked;
   const items = packing.querySelectorAll('.items input:not([inert] input)');
   const count = [...items].filter(item => item.checked).length;
@@ -214,9 +230,14 @@ function updatePacking() {
   packing.querySelector('output').textContent = count === items.length
     ? 'Всё собрано! До встречи на поляне!'
     : 'Собрано ' + count + ' из ' + items.length;
+  if (!save) return;
+  try {
+    const checked = packingInputs.filter(input => input.checked).map(input => input.name);
+    localStorage.setItem(packingKey, JSON.stringify(checked));
+  } catch { /* Keep the checklist usable without storage. */ }
 }
-packing.addEventListener('change', updatePacking);
-updatePacking();
+packing.addEventListener('change', () => updatePacking());
+updatePacking(false);
 
 const checkout = document.querySelector('#checkout');
 const form = checkout.querySelector('form');
@@ -401,19 +422,121 @@ function drawPass(order, date, name) {
 const map = document.querySelector('.map');
 const mapWindow = document.querySelector('#map-window');
 const zoom = document.querySelector('.map-zoom');
+const mapView = document.querySelector('#map-view');
+const pan = document.querySelector('#map-pan');
+const key = document.querySelector('#map-key');
+const keyButton = mapView.querySelector('[aria-controls="map-key"]');
+const plus = mapView.querySelector('[data-in]');
+const minus = mapView.querySelector('[data-out]');
+const fit = mapView.querySelector('[data-fit]');
 let currentZone;
+
+function fitWidth() {
+  return Math.min(pan.clientWidth, pan.clientHeight * 32 / 33);
+}
+
+// Keep the same point on the map beneath the fingers as scale changes.
+function resizeMap(width, x = pan.clientWidth / 2, y = pan.clientHeight / 2) {
+  closeZone();
+  const old = map.getBoundingClientRect();
+  const frame = pan.getBoundingClientRect();
+  const u = (frame.left + x - old.left) / old.width;
+  const v = (frame.top + y - old.top) / old.height;
+  const min = fitWidth();
+  width = Math.min(1920, Math.max(min, width));
+  map.style.width = width + 'px';
+  pan.scrollLeft = u * width - x;
+  pan.scrollTop = v * map.offsetHeight - y;
+  minus.disabled = width <= min + 1;
+  plus.disabled = width >= 1919;
+}
+
+function toggleKey(open) {
+  closeZone();
+  key.hidden = !open;
+  pan.hidden = open;
+  keyButton.setAttribute('aria-expanded', String(open));
+  keyButton.textContent = open ? 'К карте' : 'Легенда';
+  for (const button of [fit, minus, plus]) button.hidden = open;
+  if (open) key.scrollTop = 0;
+}
 
 zoom.onclick = () => {
   closeZone();
-  const enlarged = mapWindow.classList.toggle('enlarged');
-  zoom.setAttribute('aria-pressed', String(enlarged));
-  zoom.textContent = enlarged ? 'Уменьшить' : 'Увеличить';
-  if (enlarged) {
-    mapWindow.scrollLeft = (mapWindow.scrollWidth - mapWindow.clientWidth) / 2;
-    mapWindow.scrollTop = (mapWindow.scrollHeight - mapWindow.clientHeight) / 2;
-  }
+  mapWindow.style.aspectRatio = '32 / 33';
+  pan.append(map);
+  mapView.showModal();
+  resizeMap(Math.max(960, pan.clientHeight * 1.33, fitWidth()));
+  pan.scrollLeft = (map.offsetWidth - pan.clientWidth) / 2;
+  pan.scrollTop = map.offsetHeight * .064;
 };
-mapWindow.addEventListener('scroll', closeZone, { passive: true });
+mapView.onclose = () => {
+  pointers.clear();
+  toggleKey(false);
+  map.style.width = '';
+  mapWindow.append(map);
+  mapWindow.style.aspectRatio = '';
+  zoom.focus({ preventScroll:true });
+};
+keyButton.onclick = () => toggleKey(key.hidden);
+fit.onclick = () => resizeMap(fitWidth());
+plus.onclick = () => resizeMap(map.offsetWidth * 1.4);
+minus.onclick = () => resizeMap(map.offsetWidth / 1.4);
+new ResizeObserver(() => {
+  if (mapView.open && !pan.hidden && map.offsetWidth < fitWidth()) resizeMap(fitWidth());
+}).observe(pan);
+
+map.querySelectorAll('.zone').forEach((zone, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = zone.getAttribute('aria-label');
+  button.dataset.number = String(i + 1).padStart(2, '0');
+  button.onclick = () => {
+    toggleKey(false);
+    resizeMap(Math.max(960, map.offsetWidth));
+    pan.scrollLeft = zone.offsetLeft - pan.clientWidth / 2;
+    pan.scrollTop = zone.offsetTop - pan.clientHeight * .3;
+    zone.focus({ preventScroll:true });
+    showZone(zone);
+  };
+  key.querySelector('.map-index').append(button);
+});
+
+const pointers = new Map();
+let moved = false;
+function gesture() {
+  const [a, b = a] = pointers.values();
+  const rect = pan.getBoundingClientRect();
+  return {
+    x:(a.clientX + b.clientX) / 2 - rect.left,
+    y:(a.clientY + b.clientY) / 2 - rect.top,
+    distance:Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+  };
+}
+pan.onpointerdown = event => {
+  if (event.button !== 0 || event.target.closest('.map-tip')) return;
+  moved = pointers.size > 0;
+  pointers.set(event.pointerId, event);
+  event.target.setPointerCapture(event.pointerId);
+};
+pan.onpointermove = event => {
+  const start = pointers.get(event.pointerId);
+  if (!start) return;
+  if (!moved && Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) < 5) return;
+  moved = true;
+  closeZone();
+  const before = gesture();
+  pointers.set(event.pointerId, event);
+  const after = gesture();
+  if (before.distance > 0) resizeMap(map.offsetWidth * after.distance / before.distance, before.x, before.y);
+  pan.scrollLeft += before.x - after.x;
+  pan.scrollTop += before.y - after.y;
+};
+pan.onpointerup = pan.onpointercancel = pan.onlostpointercapture = event => pointers.delete(event.pointerId);
+pan.addEventListener('click', event => {
+  if (moved && event.detail) event.stopPropagation();
+}, true);
+pan.onwheel = closeZone;
 
 function closeZone() {
   if (!currentZone) return;
@@ -428,18 +551,12 @@ function showZone(zone) {
   const tip = zone.nextElementSibling;
   zone.setAttribute('aria-expanded', 'true');
   tip.hidden = false;
+  if (mapView.open) return;
   const bounds = zone.getBoundingClientRect();
   const frame = mapWindow.getBoundingClientRect();
   const spaceBelow = Math.min(innerHeight, frame.bottom) - bounds.bottom;
   const spaceAbove = bounds.top - Math.max(0, frame.top);
   tip.classList.toggle('above', spaceBelow < tip.offsetHeight + 12 && spaceAbove > spaceBelow);
-  tip.style.translate = '';
-  if (mapWindow.scrollWidth > mapWindow.clientWidth) {
-    const rect = tip.getBoundingClientRect();
-    const dx = Math.max(frame.left + 8 - rect.left, Math.min(0, frame.right - rect.right - 8));
-    const dy = Math.max(frame.top + 8 - rect.top, Math.min(0, frame.bottom - rect.bottom - 8));
-    tip.style.translate = dx + 'px ' + dy + 'px';
-  }
 }
 
 for (const zone of map.querySelectorAll('.zone')) {
@@ -458,7 +575,7 @@ for (const zone of map.querySelectorAll('.zone')) {
   };
 }
 document.addEventListener('click', event => {
-  if (!event.target.closest('.zone')) closeZone();
+  if (!event.target.closest('.zone, .map-index button')) closeZone();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeZone();

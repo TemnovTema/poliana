@@ -16,11 +16,13 @@
     <div class="wrap bar">
       <a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a>
       <nav id="links" aria-label="Разделы сайта">
-        <a href="#people">О фестивале</a>
+        <a href="#about">О фестивале</a>
+        <a href="#people">Спикеры</a>
         <a href="#venue">Площадка</a>
         <a href="#posters">Афиша</a>
         <a href="#schedule">Программа</a>
         <a href="#map">Карта</a>
+        <a href="#faq">Вопросы</a>
       </nav>
       <a class="pill" href="#tickets">К билетам</a>
       <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
@@ -37,9 +39,45 @@
         <a class="pill yellow" href="#schedule">Смотреть программу</a>
       </div>
     </div>
+    <section id="about">
+      <div class="wrap">
+        <h2>3 дня <img src="assets/flower.svg" alt=""> 27 событий</h2>
+        <p>IT Поляна объединяет тех, кто делает цифровые продукты. Утром знакомимся за кофе, днём собираем прототипы под соснами, а вечером поём у костра.</p>
+      </div>
+    </section>
     <section id="people" class="wrap">
       <h2>С кем встретишься на поляне?</h2>
-      <div class="grid">
+      <div class="switch" role="group" aria-label="Люди на поляне">
+        <button aria-controls="speakers" aria-pressed="true">Спикеры</button>
+        <button aria-controls="guests" aria-pressed="false">Участники</button>
+      </div>
+      <div class="grid" id="speakers">
+        <article>
+          <img loading="lazy" src="assets/dev.webp" width="432" height="467" alt="">
+          <h3>Лев Орлов</h3>
+          <div>
+            <p>Разработчик, «Двоичный сад»</p>
+            <a href="#ai"><span>Вайбкодинг вживую</span><time datetime="2025-07-25T11:00">25 июля · 11:00</time></a>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="assets/design.webp" width="432" height="467" alt="">
+          <h3>Мира Лисова</h3>
+          <div>
+            <p>Дизайнер, «Форма лета»</p>
+            <a href="#prototype"><span>Прототип за час</span><time datetime="2025-07-25T14:00">25 июля · 14:00</time></a>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="assets/product.webp" width="432" height="467" alt="">
+          <h3>Ася Ветрова</h3>
+          <div>
+            <p>Продакт, «Северный пиксель»</p>
+            <a href="#projects"><span>Как выпускать пет-проекты</span><time datetime="2025-07-27T12:30">27 июля · 12:30</time></a>
+          </div>
+        </article>
+      </div>
+      <div class="grid" id="guests" hidden>
         <article>
           <img loading="lazy" src="assets/dev.webp" width="432" height="467" alt="">
           <h3>Разработчики</h3>
@@ -97,7 +135,7 @@
                 </span>
               </span>
             </button>
-            <a href="#schedule">
+            <a href="#ai">
               <h3>Демо с AI</h3>
               <p>Попросим AI собрать сайт по описанию и прямо на сцене исправим первую ошибку.</p>
             </a>
@@ -118,7 +156,7 @@
                 </span>
               </span>
             </button>
-            <a href="#schedule">
+            <a href="#prototype">
               <h3>Воркшоп по дизайну</h3>
               <p>В парах соберём прототип в Figma и проверим его на соседней команде.</p>
             </a>
@@ -139,7 +177,7 @@
                 </span>
               </span>
             </button>
-            <a href="#schedule">
+            <a href="#live">
               <h3>Концерт у реки</h3>
               <p>Встретим закат у главной сцены под живую электронику. Захвати плед.</p>
             </a>
@@ -156,37 +194,258 @@
           <button aria-controls="day2" aria-pressed="false">27 июля <span>Воскресенье</span></button>
         </div>
         <ul id="day0" aria-label="25 июля">
-          <li><time>10:00</time><b>Кофе и знакомства</b><span>У входа</span></li>
-          <li><time>10:30</time><b>Открытие фестиваля</b><span>Главная сцена</span></li>
-          <li><time>11:00</time><b>Вайбкодинг вживую</b><span>Лекторий</span></li>
-          <li><time>12:30</time><b>Коворкинг под соснами</b><span>Рабочая поляна</span></li>
-          <li><time>14:00</time><b>Прототип за час</b><span>Мастерская</span></li>
-          <li><time>16:00</time><b>Разбор портфолио</b><span>Нетворкинг</span></li>
-          <li><time>18:00</time><b>Живой сет на закате</b><span>Главная сцена</span></li>
-          <li><time>19:30</time><b>Общий ужин за длинным столом</b><span>Фудкорт</span></li>
-          <li><time>21:00</time><b>Песни у костра</b><span>Кемпинг</span></li>
+          <li>
+            <details id="coffee" name="events-25">
+              <summary><time>10:00</time><b>Кофе и знакомства</b><span>У входа</span></summary>
+              <div class="event-info">
+                <p class="terms">30 мин · Без записи</p>
+                <p>Забери браслет у входа и напиши на бейдже, с чем тебе нужна помощь. За чашкой кофе найдём тех, кому интересна та же задача.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="opening" name="events-25">
+              <summary><time>10:30</time><b>Открытие фестиваля</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">20 мин · Без записи</p>
+                <p>Познакомимся с командой, пройдёмся по карте и узнаем, где искать напарника на воркшоп и как попасть к костру.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="ai" name="events-25">
+              <summary><time>11:00</time><b>Вайбкодинг вживую</b><span>Лекторий</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Без записи</p>
+                <p>Соберём сайт по одной фразе, найдём первую ошибку и попробуем исправить её новым запросом к AI. Ноутбук не нужен, а идеи для промптов пригодятся.</p>
+                <p class="host"><img loading="lazy" src="assets/dev.webp" alt="">Лев Орлов · Двоичный сад</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="coworking" name="events-25">
+              <summary><time>12:30</time><b>Коворкинг под соснами</b><span>Рабочая поляна</span></summary>
+              <div class="event-info">
+                <p class="terms">90 мин · Без записи</p>
+                <p>Приноси свою задачу и ноутбук. Первый час поработаем в тишине, а потом соберёмся за общим столом и обсудим, где застряли. Розетки рядом.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="prototype" name="events-25">
+              <summary><time>14:00</time><b>Прототип за час</b><span>Мастерская</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Запись в мастерской с 13:30</p>
+                <p>В паре нарисуем три экрана в Figma, свяжем их в прототип и дадим соседям пройти сценарий. Возьми ноутбук. Пару найдём на месте.</p>
+                <p class="host"><img loading="lazy" src="assets/design.webp" alt="">Мира Лисова · Форма лета</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="portfolio" name="events-25">
+              <summary><time>16:00</time><b>Разбор портфолио</b><span>Нетворкинг</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · На разбор запишись у входа с 10:00. Слушателям запись не нужна</p>
+                <p>Покажи один кейс и расскажи, как принимал решения. Обсудим, что видит в этой истории нанимающий дизайнер. Можно прийти послушать.</p>
+                <p class="host"><img loading="lazy" src="assets/design.webp" alt="">Мира Лисова · Форма лета</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="live" name="events-25">
+              <summary><time>18:00</time><b>Живой сет на закате</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">75 мин · Без записи</p>
+                <p>Встретим закат под живую электронику. Танцпол прямо перед сценой, а на склоне можно расстелить плед и смотреть на реку.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="dinner" name="events-25">
+              <summary><time>19:30</time><b>Общий ужин за длинным столом</b><span>Фудкорт</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Без записи</p>
+                <p>Возьми еду на фудкорте или принеси свою. За длинным столом поменяемся соседями и историями о первом дне. Еда оплачивается отдельно.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="fire" name="events-25">
+              <summary><time>21:00</time><b>Песни у костра</b><span>Кемпинг</span></summary>
+              <div class="event-info">
+                <p class="terms">90 мин · Без записи</p>
+                <p>Доставай гитару или просто подпевай. Тексты песен раздадим у костра. На встречу можно прийти и с билетом без ночёвки.</p>
+              </div>
+            </details>
+          </li>
         </ul>
         <ul id="day1" aria-label="26 июля" hidden>
-          <li><time>09:00</time><b>Утренняя йога на траве</b><span>Нетворкинг</span></li>
-          <li><time>10:30</time><b>Завтрак с соседями</b><span>Фудкорт</span></li>
-          <li><time>11:30</time><b>Открытая лекция о звуках леса</b><span>Лекторий</span></li>
-          <li><time>13:00</time><b>DJ-сет на обед</b><span>Главная сцена</span></li>
-          <li><time>14:30</time><b>Прогулка с диктофоном</b><span>У цветка</span></li>
-          <li><time>16:00</time><b>Собираем бит из звуков леса</b><span>Мастерская</span></li>
-          <li><time>17:30</time><b>Турнир по фрисби</b><span>Нетворкинг</span></li>
-          <li><time>19:00</time><b>Джем на поляне</b><span>Главная сцена</span></li>
-          <li><time>21:30</time><b>Световое шоу под соснами</b><span>Главная сцена</span></li>
+          <li>
+            <details id="yoga" name="events-26">
+              <summary><time>09:00</time><b>Утренняя йога на траве</b><span>Нетворкинг</span></summary>
+              <div class="event-info">
+                <p class="terms">45 мин · Без записи</p>
+                <p>Разомнём спину и плечи после дороги, попробуем простые позы и закончим дыхательной практикой. Бери коврик или плотный плед.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="breakfast" name="events-26">
+              <summary><time>10:30</time><b>Завтрак с соседями</b><span>Фудкорт</span></summary>
+              <div class="event-info">
+                <p class="terms">45 мин · Без записи</p>
+                <p>Выбери стол по теме разговора — от смены профессии до походов с палаткой. Завтрак можно принести с собой или купить на фудкорте.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="sounds" name="events-26">
+              <summary><time>11:30</time><b>Открытая лекция о звуках леса</b><span>Лекторий</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Без записи</p>
+                <p>Послушаем одну и ту же поляну в разное время суток. Разберём, как записать шелест травы на телефон и отделить его от шума ветра.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="dj" name="events-26">
+              <summary><time>13:00</time><b>DJ-сет на обед</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Без записи</p>
+                <p>Дневной сет у реки. Можно потанцевать у сцены или взять обед с фудкорта и послушать музыку на траве.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="recording" name="events-26">
+              <summary><time>14:30</time><b>Прогулка с диктофоном</b><span>У цветка</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Без записи</p>
+                <p>Встретимся у жёлтого цветка в центре карты и пройдём вдоль опушки. Запишем короткие звуки для бита. Хватит телефона с диктофоном.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="beat" name="events-26">
+              <summary><time>16:00</time><b>Собираем бит из звуков леса</b><span>Мастерская</span></summary>
+              <div class="event-info">
+                <p class="terms">75 мин · Запись в мастерской с 15:30</p>
+                <p>Нарежем записи с прогулки и соберём из них ритм в браузере. Если пропустил прогулку, поделимся звуками. Нужны ноутбук и наушники.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="frisbee" name="events-26">
+              <summary><time>17:30</time><b>Турнир по фрисби</b><span>Нетворкинг</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Без записи</p>
+                <p>Расскажем правила, разобьёмся на команды и сыграем несколько коротких матчей. Диски выдадим, с тебя удобная обувь.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="jam" name="events-26">
+              <summary><time>19:00</time><b>Джем на поляне</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">90 мин · Без записи</p>
+                <p>Начнём с простого ритма, к которому можно добавить голос или партию на своём инструменте. Чтобы сыграть, подойди к ведущему у сцены.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="light" name="events-26">
+              <summary><time>21:30</time><b>Световое шоу под соснами</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">30 мин · Без записи</p>
+                <p>Посмотрим, как световые проекции на стволах деревьев меняются в такт музыке. С поляны перед сценой видно всю композицию.</p>
+              </div>
+            </details>
+          </li>
         </ul>
         <ul id="day2" aria-label="27 июля" hidden>
-          <li><time>09:00</time><b>Медитация под соснами</b><span>Рабочая поляна</span></li>
-          <li><time>10:00</time><b>Кофе и обмен книгами</b><span>Фудкорт</span></li>
-          <li><time>11:00</time><b>Фотопрогулка над Окой</b><span>У цветка</span></li>
-          <li><time>12:30</time><b>Как выпускать пет-проекты</b><span>Лекторий</span></li>
-          <li><time>13:30</time><b>Пикник на траве</b><span>Нетворкинг</span></li>
-          <li><time>14:30</time><b>Открытки с поляны</b><span>Мастерская</span></li>
-          <li><time>16:00</time><b>Показываем проекты выходных</b><span>Главная сцена</span></li>
-          <li><time>17:00</time><b>Акустический сет</b><span>Главная сцена</span></li>
-          <li><time>18:00</time><b>Закрытие фестиваля</b><span>Главная сцена</span></li>
+          <li>
+            <details id="meditation" name="events-27">
+              <summary><time>09:00</time><b>Медитация под соснами</b><span>Рабочая поляна</span></summary>
+              <div class="event-info">
+                <p class="terms">30 мин · Без записи</p>
+                <p>Сядем в тени сосен и попробуем удерживать внимание на дыхании и звуках вокруг. Подойдёт для первой практики. Возьми что-нибудь подстелить.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="books" name="events-27">
+              <summary><time>10:00</time><b>Кофе и обмен книгами</b><span>Фудкорт</span></summary>
+              <div class="event-info">
+                <p class="terms">45 мин · Без записи</p>
+                <p>Принеси прочитанную книгу и оставь внутри пару слов будущему читателю. За кофе расскажем, что стоит взять в следующую поездку.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="photo" name="events-27">
+              <summary><time>11:00</time><b>Фотопрогулка над Окой</b><span>У цветка</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Без записи</p>
+                <p>От цветка в центре поляны пойдём на склон над рекой. Попробуем снять один пейзаж с трёх точек и сравним кадры. Подойдёт камера телефона.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="projects" name="events-27">
+              <summary><time>12:30</time><b>Как выпускать пет-проекты</b><span>Лекторий</span></summary>
+              <div class="event-info">
+                <p class="terms">45 мин · Без записи</p>
+                <p>Разберём, что убрать из первой версии, где найти пятерых пользователей и как понять, стоит ли продолжать. Можно принести свою идею.</p>
+                <p class="host"><img loading="lazy" src="assets/product.webp" alt="">Ася Ветрова · Северный пиксель</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="picnic" name="events-27">
+              <summary><time>13:30</time><b>Пикник на траве</b><span>Нетворкинг</span></summary>
+              <div class="event-info">
+                <p class="terms">45 мин · Без записи</p>
+                <p>Соберём пледы в один большой пикник. Приноси свою еду или возьми обед на фудкорте за отдельную плату.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="postcards" name="events-27">
+              <summary><time>14:30</time><b>Открытки с поляны</b><span>Мастерская</span></summary>
+              <div class="event-info">
+                <p class="terms">60 мин · Запись в мастерской с 14:00</p>
+                <p>Сделаем открытку из отпечатков листьев и букв. Бумага, краски и штампы уже на столах, готовую работу заберёшь с собой.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="showcase" name="events-27">
+              <summary><time>16:00</time><b>Показываем проекты выходных</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">50 мин · Для выступления запишись у сцены до 15:30. Зрителям запись не нужна</p>
+                <p>У каждой команды три минуты на показ и две на вопросы. Подойдут и работающий проект, и самый первый набросок.</p>
+                <p class="host"><img loading="lazy" src="assets/product.webp" alt="">Ася Ветрова · Северный пиксель</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="acoustic" name="events-27">
+              <summary><time>17:00</time><b>Акустический сет</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">45 мин · Без записи</p>
+                <p>Послушаем акустическую программу на траве у сцены. На последней песне соберём общий хор.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details id="closing" name="events-27">
+              <summary><time>18:00</time><b>Закрытие фестиваля</b><span>Главная сцена</span></summary>
+              <div class="event-info">
+                <p class="terms">30 мин · Без записи</p>
+                <p>Поблагодарим команды, сделаем общую фотографию и обменяемся контактами. После финала будет время собрать вещи и дойти до трансфера.</p>
+              </div>
+            </details>
+          </li>
         </ul>
       </div>
     </section>
@@ -282,7 +541,47 @@
           </div>
         </div>
       </div>
-      <div class="location"><h3>Как добраться</h3><p>Точку въезда и расписание трансфера опубликуем ближе к фестивалю.</p></div>
+      <div class="guide" id="trip">
+        <div>
+          <h3>Как добраться</h3>
+          <p>Таруса, поляна «Луговая», въезд № 1. У ворот ищи жёлтый цветок.</p>
+          <small>Площадка, трансфер и условия проживания вымышлены для демо.</small>
+        </div>
+        <div>
+          <details name="travel">
+            <summary>Из Москвы без машины</summary>
+            <p>От автостанции «Новоясеневская» ходит прямой автобус в Тарусу. Второй вариант — электричка с Курского вокзала до Серпухова, затем автобус до Тарусы от станции. <a href="https://rasp.yandex.ru/station/9637189/">Расписание автостанции</a></p>
+          </details>
+          <details name="travel">
+            <summary>Трансфер от автостанции</summary>
+            <p>В Тарусе встречаемся у автостанции на Комсомольской, 2. С 25 по 27 июля микроавтобус с цветком ходит на поляну каждые полчаса с 8:00 до 20:00. Обратно — с 9:00 до 23:00, в воскресенье до 20:00. Покажи билет на день поездки. Трансфер включён в стоимость.</p>
+          </details>
+          <details name="travel">
+            <summary>На машине и парковка</summary>
+            <p>Из Москвы выезжай на Симферопольское шоссе в сторону Серпухова, затем следуй указателям на Тарусу. От городского въезда до поляны ведут жёлтые цветы. Бесплатная парковка перед воротами, дальше пешком. В кемпинг машины не заезжают.</p>
+          </details>
+        </div>
+      </div>
+      <div class="guide" id="stay">
+        <div>
+          <h3>Где ночевать</h3>
+          <p>Две ночи в палатке у реки или комната в городе — выбирай, как тебе удобнее.</p>
+        </div>
+        <div>
+          <details name="stay-options">
+            <summary>Кемпинг на поляне</summary>
+            <p>Билет «С кемпингом» даёт место под свою палатку с 10:00 пятницы до 20:00 воскресенья. Возьми спальник, коврик и фонарик. Проката нет. С 23:00 в лагере тихо.</p>
+          </details>
+          <details name="stay-options">
+            <summary>Душевые и зарядка</summary>
+            <p>В кемпинге есть душевые с тёплой водой, туалеты и питьевая вода. Зарядить телефон и ноутбук можно на рабочей поляне. У палаток розеток нет.</p>
+          </details>
+          <details name="stay-options">
+            <summary>Жильё в Тарусе</summary>
+            <p>Если хочешь спать в городе, бронируй гостиницу или гостевой дом отдельно. Удобнее выбрать жильё рядом с автостанцией, откуда ходит трансфер. Для всех трёх дней подойдёт билет без кемпинга.</p>
+          </details>
+        </div>
+      </div>
     </section>
     <section id="invite" class="invite" aria-labelledby="invite-title">
       <img class="picnic" loading="lazy" src="assets/picnic.webp" width="1280" height="960" alt="Друзья на пикнике у Оки">
@@ -300,7 +599,7 @@
       <div class="wrap">
         <div class="fare-head">
           <h2>Билеты</h2>
-          <p>Приезжай на день или оставайся на все три. В кемпинге можно поставить свою палатку.</p>
+          <p>Программа, трансфер из Тарусы и парковка входят в билет. Еда и дорога до города — отдельно. <a href="#included">Подробнее</a></p>
         </div>
         <div class="grid">
           <article class="ticket day">
@@ -367,6 +666,37 @@
         <p class="note">Демо-покупка. Деньги не списываются.</p>
       </div>
     </section>
+    <section id="faq" class="wrap guide">
+      <div>
+        <h2>Вопросы и ответы</h2>
+      </div>
+      <div>
+        <details id="included" name="questions">
+          <summary>Что входит в билет?</summary>
+          <p>В дни действия билета доступны все лекции, мастерские, прогулки и концерты, а также коворкинг, питьевая вода, парковка и трансфер от автостанции Тарусы и обратно. Питание, дорога до Тарусы и жильё в городе — за свой счёт. Место для палатки есть только в тарифе «С кемпингом».</p>
+        </details>
+        <details name="questions">
+          <summary>Нужно ли записываться заранее?</summary>
+          <p>На большинство событий можно просто прийти. В мастерских и на разборах места ограничены. Открой интересующую строку в <a href="#schedule">программе</a> — там указано, когда и где записаться на месте. Доплаты нет.</p>
+        </details>
+        <details name="questions">
+          <summary>Можно приехать одному и без опыта?</summary>
+          <p>Да. Начни с кофе у входа или загляни в зону нетворкинга. На воркшопе поможем найти пару, а на открытых лекциях можно задавать любые вопросы.</p>
+        </details>
+        <details name="questions">
+          <summary>Как работает билет на компанию?</summary>
+          <p>Один билет на четверых стоит 18 000 ₽ за три дня. При первом входе приходите вместе, чтобы получить четыре браслета. Дальше можно ходить по отдельности. Ночёвка в кемпинге в этот тариф не входит.</p>
+        </details>
+        <details name="questions">
+          <summary>Что взять с собой?</summary>
+          <p>Бутылку для воды, удобную обувь, дождевик и тёплый слой на вечер. Ноутбук пригодится на отдельных воркшопах. Если остаёшься с палаткой, загляни в раздел <a href="#stay">«Где ночевать»</a>.</p>
+        </details>
+        <details name="questions">
+          <summary>А если пойдёт дождь?</summary>
+          <p>Лекции и мастерские проходят под тентами. Время прогулок и выступлений на открытом воздухе может измениться. Обновления смотри на стенде у входа.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <dialog id="checkout" aria-labelledby="checkout-title">
@@ -381,6 +711,7 @@
         <p class="fare-period"></p>
         <b class="fare-price"></b>
         <div class="benefits"></div>
+        <p class="hint">Трансфер от автостанции и парковка включены. Питание и дорога до Тарусы оплачиваются отдельно.</p>
         <fieldset hidden>
           <legend>День посещения</legend>
           <div class="day-options">

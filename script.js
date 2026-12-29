@@ -28,6 +28,7 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (link) {
     const target = document.getElementById(link.hash.slice(1));
+    revealTarget(target);
     target?.classList.toggle('from-below', target.getBoundingClientRect().top < 0);
   }
 });
@@ -107,10 +108,23 @@ for (const poster of document.querySelectorAll('.poster')) {
   };
 }
 
-// All three posters feature events from the opening day.
-for (const poster of document.querySelectorAll('#posters .grid a')) {
-  poster.onclick = () => document.querySelector('#schedule button').click();
+// Reveal the right panel before the browser follows a speaker or poster link.
+function revealTarget(target) {
+  if (target?.id === 'people') document.querySelector('[aria-controls="speakers"]').click();
+  if (!target?.matches('details')) return;
+  const day = target.closest('#schedule ul');
+  if (day) document.querySelector('[aria-controls="' + day.id + '"]').click();
+  target.open = true;
 }
+
+function restoreTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  const hiddenDay = target?.closest('#schedule ul[hidden]');
+  revealTarget(target);
+  if (hiddenDay) target.scrollIntoView();
+}
+window.addEventListener('hashchange', restoreTarget);
+restoreTarget();
 
 const checkout = document.querySelector('#checkout');
 const form = checkout.querySelector('form');

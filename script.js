@@ -108,6 +108,42 @@ for (const poster of document.querySelectorAll('.poster')) {
   };
 }
 
+// One poster follows the highlighted name, or sits inside the open row on phones.
+const lineup = document.querySelector('.lineup');
+const art = lineup.querySelector('.lineup-art');
+const performers = [...lineup.querySelectorAll('details')];
+const inlineArt = window.matchMedia('(max-width:900px)');
+
+function showArtist(row) {
+  const parent = inlineArt.matches && row.open ? row : lineup;
+  if (art.parentElement !== parent) parent.insertBefore(art, parent.lastElementChild);
+  art.querySelector('image').setAttribute('href', row.querySelector('img').getAttribute('src'));
+  const caption = inlineArt.matches ? row.querySelector('.appearances p span:last-child') : row.querySelector('strong');
+  art.querySelector('span').textContent = caption.textContent;
+}
+
+function restoreArtist() {
+  showArtist(performers.find(row => row.open) || performers[0]);
+}
+
+for (const row of performers) {
+  row.addEventListener('pointerenter', event => {
+    if (!inlineArt.matches && event.pointerType === 'mouse') showArtist(row);
+  });
+  row.addEventListener('focusin', () => {
+    if (!inlineArt.matches) showArtist(row);
+  });
+  row.addEventListener('toggle', () => {
+    restoreArtist();
+    if (row.open && inlineArt.matches && row.getBoundingClientRect().top < 0) {
+      row.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  });
+}
+lineup.querySelector('.lineup-list').addEventListener('pointerleave', restoreArtist);
+inlineArt.addEventListener('change', restoreArtist);
+restoreArtist();
+
 // Reveal the right panel before the browser follows a poster or speaker link.
 function revealTarget(target) {
   if (!target?.matches('details')) return;

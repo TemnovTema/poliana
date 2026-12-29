@@ -58,7 +58,7 @@
       const remove = element('button', 'remove-event');
       remove.type = 'button';
       remove.setAttribute('aria-label', 'Убрать «' + title + '» из моей поляны');
-      remove.onclick = () => toggle(item);
+      remove.onclick = () => { if (!incoming || !saved.has(id)) toggle(item); };
       row.append(link, remove);
       list.append(row);
 
@@ -82,7 +82,7 @@
         row.scrollIntoView({ block:'center', behavior:reduced.matches ? 'instant' : 'smooth' });
       };
       field.append(flower);
-      const item = { id, title, pick, row, flower };
+      const item = { id, title, pick, row, flower, date, time, color };
       events.push(item);
     }
   }
@@ -90,7 +90,7 @@
   function readSaved() {
     try {
       const ids = JSON.parse(localStorage.getItem(storageKey));
-      if (Array.isArray(ids)) return new Set(ids);
+      if (Array.isArray(ids)) return new Set(events.filter(item => ids.includes(item.id)).map(item => item.id));
     } catch { /* Continue without storage in private browsing. */ }
     return new Set();
   }
@@ -136,20 +136,99 @@
     return n + ' ' + forms[plurals.select(n)];
   }
 
+  // Permanent positions for the 2025 edition. Reordering the schedule must not break old links.
+  const linkIds = [
+    'coffee','opening','ai','coworking','prototype','portfolio','live','dinner','fire',
+    'yoga','breakfast','sounds','dj','recording','beat','frisbee','jam','light',
+    'meditation','books','photo','projects','picnic','postcards','showcase','acoustic','closing'
+  ];
+  const shareButton = panel.querySelector('#share-open');
+  const importButton = panel.querySelector('#import-plan');
+  const programLink = panel.querySelector('.plan-bottom a');
+  const title = panel.querySelector('#meadow-title');
+  const sharePanel = document.querySelector('#share-plan');
+  let incoming = null;
+
+  function linkFor(items) {
+    const mask = items.reduce((bits, item) => bits | (1 << linkIds.indexOf(item.id)), 0);
+    const url = new URL(location.protocol === 'file:' ? 'https://poliana-ten.vercel.app/' : location.origin);
+    url.hash = 'p1=' + mask.toString(36);
+    return url.href;
+  }
+
+  function showPlan() {
+    status.textContent = '';
+    undo.hidden = true;
+    caption.hidden = true;
+    days.querySelector('.highlight')?.classList.remove('highlight');
+    if (!panel.open) panel.showModal();
+    panel.querySelector('.plan-scroll').scrollTop = 0;
+  }
+
+  function readLink() {
+    if (!location.hash.startsWith('#p1=')) {
+      if (incoming && panel.open) panel.close();
+      return;
+    }
+    const token = location.hash.slice(4);
+    const bits = /^[a-z0-9]{1,6}$/.test(token) ? parseInt(token, 36) : 0;
+    if (!bits || bits >= 2 ** linkIds.length) {
+      status.textContent = 'Ссылка на подборку повреждена';
+      setTimeout(() => { status.textContent = ''; }, 4000);
+      return;
+    }
+    incoming = new Set(linkIds.filter((id, i) => bits & (1 << i)));
+    if (sharePanel.open) sharePanel.close();
+    render();
+    showPlan();
+  }
+
+  function leaveShared() {
+    if (!incoming) return;
+    incoming = null;
+    if (location.hash.startsWith('#p1=')) history.replaceState(null, '', location.pathname + location.search);
+    render();
+  }
+
+  function persist() {
+    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch { /* Session only. */ }
+    render();
+  }
+
+  importButton.onclick = () => {
+    for (const id of incoming) saved.add(id);
+    persist();
+    programLink.focus({ preventScroll:true });
+  };
+
   function render() {
-    const selected = events.filter(item => saved.has(item.id));
+    const selected = events.filter(item => (incoming || saved).has(item.id));
+    const missing = selected.filter(item => !saved.has(item.id));
+    const hint = panel.querySelector('.guest-hint');
+    title.textContent = incoming ? 'Поляна друга' : 'Моя поляна';
+    panel.classList.toggle('shared', !!incoming);
+    hint.hidden = !incoming;
+    hint.textContent = missing.length ? 'Добавь всю подборку или выбери события по одному. Твой план сохранится.' : 'Все события уже на твоей поляне.';
+    shareButton.hidden = !!incoming || !selected.length;
+    importButton.hidden = !incoming || !missing.length;
     const n = selected.length;
-    const total = count(n, {one:'событие', few:'события', many:'событий'});
+    const eventForms = {one:'событие', few:'события', many:'событий'};
+    const total = count(n, eventForms);
     for (const opener of openers) {
-      opener.querySelector('.plan-count').textContent = n;
-      opener.setAttribute('aria-label', 'Моя поляна, ' + total);
+      opener.querySelector('.plan-count').textContent = saved.size;
+      opener.setAttribute('aria-label', 'Моя поляна, ' + count(saved.size, eventForms));
     }
     for (const { id, title, pick, row, flower } of events) {
       const on = saved.has(id);
       pick.setAttribute('aria-pressed', String(on));
       pick.setAttribute('aria-label', 'Моя поляна · ' + title);
       pick.title = on ? 'Убрать из моей поляны' : 'Добавить в мою поляну';
-      row.hidden = flower.hidden = !on;
+      row.hidden = flower.hidden = incoming ? !incoming.has(id) : !on;
+      const action = row.querySelector('button');
+      action.disabled = !!incoming && on;
+      const verb = incoming ? (on ? 'Уже добавлено' : 'Добавить к себе') : 'Убрать из моей поляны';
+      action.setAttribute('aria-label', verb + ' · ' + title);
+      action.title = verb;
     }
     let dayCount = 0;
     for (const group of days.children) {
@@ -160,7 +239,7 @@
     panel.querySelector('.plan-empty').hidden = n > 0;
     panel.querySelector('.seedling').toggleAttribute('hidden', n > 0);
     panel.querySelector('.plan-stats').textContent = n ? total + ' · ' + count(dayCount, {one:'день',few:'дня',many:'дней'}) : '';
-    panel.querySelector('.plan-bottom a').textContent = n ? 'Вернуться к программе' : 'Смотреть программу';
+    programLink.textContent = incoming ? 'Моя поляна' : n ? 'Программа' : 'Смотреть программу';
     plant(selected);
   }
 
@@ -169,8 +248,8 @@
     const visible = events.filter(entry => !entry.row.hidden);
     if (removing) saved.delete(item.id);
     else saved.add(item.id);
-    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch { /* Session only. */ }
-    render();
+    persist();
+    if (incoming) return;
 
     clearTimeout(undoTimer);
     undo.hidden = true;
@@ -202,21 +281,107 @@
     }
   }
 
-  for (const opener of openers) {
-    opener.onclick = () => {
-      status.textContent = '';
-      undo.hidden = true;
-      caption.hidden = true;
-      days.querySelector('.highlight')?.classList.remove('highlight');
-      panel.showModal();
-      panel.querySelector('.plan-scroll').scrollTop = 0;
-    };
-  }
+  for (const opener of openers) opener.onclick = showPlan;
+  panel.onclose = leaveShared;
+  programLink.onclick = event => {
+    if (!incoming) return;
+    event.preventDefault();
+    event.stopPropagation();
+    leaveShared();
+    showPlan();
+  };
+  window.addEventListener('hashchange', readLink);
   window.addEventListener('storage', event => {
     if (event.key !== storageKey && event.key !== null) return;
     saved = readSaved();
     undo.hidden = true;
     render();
   });
+  const copy = sharePanel.querySelector('#copy-plan');
+  const manual = sharePanel.querySelector('.manual-link');
+  const sendLink = sharePanel.querySelector('.send-link');
+  const formats = sharePanel.querySelectorAll('[data-format]');
+  const preview = sharePanel.querySelector('.card-preview img');
+  const pending = sharePanel.querySelector('.card-preview p');
+  const actions = sharePanel.querySelector('#card-actions');
+  const download = sharePanel.querySelector('#download-card');
+  const send = sharePanel.querySelector('#send-card');
+  const feedback = sharePanel.querySelector('.share-feedback');
+  let snapshot, url, cardFile, renderId = 0, copyTimer;
+
+  function resetPreview() {
+    renderId++;
+    if (preview.src) URL.revokeObjectURL(preview.src);
+    preview.removeAttribute('src');
+    preview.hidden = actions.hidden = true;
+    feedback.textContent = '';
+    cardFile = null;
+  }
+
+  async function makeCard(format) {
+    resetPreview();
+    const id = renderId;
+    for (const tab of formats) tab.setAttribute('aria-pressed', String(tab.dataset.format === format));
+    pending.textContent = 'Собираем карточку…';
+    pending.hidden = false;
+    try {
+      const { drawCard } = await import('./share-card.js');
+      if (id !== renderId) return;
+      const blob = await drawCard(snapshot, url, format);
+      if (id !== renderId) return;
+      const filename = 'it-polyana-' + format + '.png';
+      cardFile = new File([blob], filename, { type:'image/png' });
+      preview.src = download.href = URL.createObjectURL(blob);
+      download.download = filename;
+      send.hidden = !navigator.canShare?.({ files:[cardFile] });
+      pending.hidden = true;
+      preview.hidden = actions.hidden = false;
+    } catch {
+      if (id === renderId) pending.textContent = 'Карточка не загрузилась. Попробуй ещё раз или скопируй ссылку.';
+    }
+  }
+
+  shareButton.onclick = () => {
+    snapshot = events.filter(item => saved.has(item.id));
+    if (!snapshot.length) return;
+    url = linkFor(snapshot);
+    manual.value = url;
+    manual.hidden = true;
+    copy.querySelector('span').textContent = 'Скопировать ссылку';
+    sendLink.hidden = !navigator.share;
+    sharePanel.showModal();
+    sharePanel.scrollTop = 0;
+    makeCard('post');
+  };
+  sharePanel.onclose = () => {
+    clearTimeout(copyTimer);
+    resetPreview();
+  };
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      const label = copy.querySelector('span');
+      label.textContent = 'Ссылка скопирована';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { label.textContent = 'Скопировать ссылку'; }, 2600);
+    } catch {
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+    }
+  };
+  for (const tab of formats) tab.onclick = () => makeCard(tab.dataset.format);
+  async function share(data, errorText) {
+    feedback.textContent = '';
+    try { await navigator.share(data); }
+    catch (error) {
+      if (error.name !== 'AbortError') feedback.textContent = errorText;
+    }
+  }
+  sendLink.onclick = () => share({ title:'Моя поляна', text:'Моя программа на IT Поляне. Пойдём вместе?', url },
+    'Не получилось отправить. Скопируй ссылку вручную.');
+  send.onclick = () => share({ files:[cardFile] }, 'Не получилось отправить. Скачай карточку в PNG.');
+
   render();
+  readLink();
 })();

@@ -1262,12 +1262,50 @@
         <p>Отмечай цветком события в программе. Каждое из них расцветёт на твоей поляне.</p>
       </div>
       <p class="plan-stats" aria-live="polite"></p>
+      <p class="guest-hint" role="status" hidden></p>
       <div class="plan-days"></div>
     </div>
     <div class="plan-bottom">
       <div class="plan-undo" role="status" hidden>Событие убрано <button type="button">Вернуть</button></div>
-      <a class="pill dark" href="#schedule">Смотреть программу</a>
+      <div class="plan-buttons">
+        <a class="pill dark" href="#schedule">Смотреть программу</a>
+        <button type="button" class="pill dark" id="share-open" aria-haspopup="dialog" aria-controls="share-plan" hidden>Поделиться</button>
+        <button type="button" class="pill dark" id="import-plan" hidden>Добавить к себе</button>
+      </div>
     </div>
+  </dialog>
+  <dialog id="share-plan" aria-labelledby="share-title">
+    <div class="plan-top">
+      <h2 id="share-title">Поделиться</h2>
+      <button class="close" type="button" aria-label="Закрыть" autofocus></button>
+    </div>
+    <p>Друзья увидят выбранные события и смогут добавить их к себе.</p>
+    <div class="share-actions">
+      <button class="pill dark" id="copy-plan" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V6a3 3 0 0 1 3-3h8q2 0 2 2"/></svg>
+        <span aria-live="polite">Скопировать ссылку</span>
+      </button>
+      <button class="send-link" type="button" aria-label="Отправить ссылку" title="Отправить ссылку" hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>
+      </button>
+    </div>
+    <input class="manual-link" aria-label="Ссылка на подборку для копирования" readonly hidden>
+    <div class="card-options">
+      <h3>Карточка</h3>
+      <div role="group" aria-label="Формат карточки">
+        <button type="button" data-format="post" aria-pressed="true">Пост</button>
+        <button type="button" data-format="story" aria-pressed="false">Сторис</button>
+      </div>
+    </div>
+    <div class="card-preview">
+      <img alt="Персональная карточка IT Поляны с QR-кодом программы" hidden>
+      <p role="status">Собираем карточку…</p>
+    </div>
+    <div class="share-actions" id="card-actions" hidden>
+      <a download class="pill" id="download-card">Скачать PNG</a>
+      <button type="button" class="pill dark" id="send-card" hidden>Отправить</button>
+    </div>
+    <p class="share-feedback" role="status"></p>
   </dialog>
   <div class="plan-status" role="status"></div>
 

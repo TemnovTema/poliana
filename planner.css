@@ -172,3 +172,50 @@
   .plan-row.highlight { animation:flash-row 2.4s forwards }
   @keyframes flash-row { 0%,65% { background:var(--lime) } to { background:transparent } }
 }
+
+/* Share a snapshot or collect events from a friend's meadow. */
+.plan-buttons,.share-actions,.card-options,.card-options div { display:flex; align-items:center; gap:10px }
+#my-meadow .plan-buttons:has(button:not([hidden])) a { background:var(--lime); color:var(--ink) }
+#my-meadow .plan-buttons:has(button:not([hidden])) a::before { display:none }
+#my-meadow .plan-buttons button { gap:6px; white-space:nowrap }
+#my-meadow .plan-buttons:has(button:not([hidden])) .pill { font-size:clamp(14px,4vw,16px); padding:0 6px }
+#my-meadow #share-open::before {
+  width:19px; height:21px; background:var(--sun);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 10 22 2 14 22 10 14 2 10ZM10 14 22 2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.guest-hint { margin:-10px auto 22px; text-align:center; text-wrap:balance; font-size:15px }
+.shared .remove-event { background:var(--lime); scale:.85 }
+.shared .remove-event::before { rotate:0deg }
+.shared .remove-event::after { rotate:90deg }
+.shared .remove-event:disabled { background:var(--grass); cursor:default }
+.shared .remove-event:disabled::before { background:none; border:solid var(--paper); border-width:0 0 3px 3px; width:17px; height:9px; rotate:-45deg; margin-top:-4px }
+.shared .remove-event:disabled::after { display:none }
+#share-plan {
+  --side:clamp(16px,4vw,26px);
+  width:min(94vw,466px); max-width:none; padding:0 var(--side) var(--side);
+  font-size:16px; max-height:96dvh; scrollbar-width:thin;
+}
+#share-plan .plan-top { padding:16px 0 10px; background:var(--paper); position:sticky; top:0; z-index:1 }
+#share-title { font-size:clamp(21px,6.3vw,30px) }
+#share-plan p { font-size:15px; text-wrap:pretty }
+.share-actions { margin-top:14px }
+#share-plan .pill { margin:0; height:48px; gap:9px; padding:0 12px; font-size:clamp(14px,4vw,16px) }
+#copy-plan svg { color:var(--sun) }
+.send-link { background:var(--lime); display:grid; place-items:center; flex:0 0 48px; height:48px; border-radius:50% }
+.manual-link { display:block; width:100%; margin-top:8px; padding:8px; font:inherit }
+.card-options { justify-content:space-between; margin:18px 0 12px }
+.card-options h3 { font-size:clamp(15px,4.6vw,19px) }
+.card-options div { background:#e9f1dc; border-radius:30px; gap:0 }
+.card-options button { min-height:42px; padding-inline:clamp(10px,3vw,16px); font-size:14px; border-radius:30px }
+.card-options button[aria-pressed=true],#download-card { background:var(--lime) }
+.card-preview {
+  background:#e9f1dc; display:grid; place-items:center; border-radius:16px; padding:12px;
+  height:clamp(240px,calc(92dvh - 315px),470px);
+}
+.card-preview img { width:100%; height:100%; min-height:0; object-fit:contain; grid-area:1/1 }
+.card-preview p { text-align:center }
+.share-feedback:not(:empty) { margin-top:12px }
+@media(max-width:359px) {
+  #my-meadow .plan-buttons button::before { display:none }
+  #share-plan .pill { font-size:14px }
+}

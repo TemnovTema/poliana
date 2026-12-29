@@ -477,33 +477,21 @@ details { scroll-margin-top:var(--compact-bar) }
   background:linear-gradient(transparent 35%,#07251326 51%,#072513ba 82%,#072513eb);
 }
 .voices { pointer-events:none; color:var(--ink); font-size:1.55vw }
+.voices .cursor { position:absolute }
 .voices span {
-  position:absolute; background:var(--tag); border-radius:2em;
+  display:block; position:relative; background:var(--tag); border-radius:2em;
   padding:.48em .95em; white-space:nowrap; line-height:1.1;
 }
-.voices span::before {
+.voices .cursor::before {
   content:""; position:absolute; width:1.36em; height:1.6em;
   background:var(--tag); clip-path:polygon(0 0,100% 61%,46% 65%,8% 100%);
 }
-.voices span:first-child { --tag:var(--sun); left:29%; top:13%; transform:rotate(-6deg) }
-.voices span:first-child::before { left:-.86em; bottom:-1.3em; transform:scaleY(-1) }
-.voices span:nth-child(2) { --tag:var(--lime); right:51%; top:47%; transform:rotate(5deg) }
-.voices span:nth-child(2)::before { right:-.88em; top:-1.3em; transform:scaleX(-1) }
-.voices span:last-child { --tag:var(--paper); right:14%; top:16%; transform:rotate(5deg) }
-.voices span:last-child::before { right:-.88em; bottom:-1.3em; transform:rotate(180deg) }
-@media(prefers-reduced-motion:no-preference) {
-  @supports (animation-timeline:view()) {
-    .voices { view-timeline-name:--picnic }
-    .voices span {
-      animation:join linear both;
-      animation-timeline:--picnic;
-      animation-range:entry 0% entry 45%;
-    }
-    .voices span:nth-child(2) { animation-range:entry 20% entry 65% }
-    .voices span:last-child { animation-range:entry 10% entry 55% }
-    @keyframes join { from { translate:-2em -1em } to { translate:0 0 } }
-  }
-}
+.voices .cursor:first-child { --tag:var(--sun); left:29%; top:13%; transform:rotate(-6deg) }
+.voices .cursor:first-child::before { left:-.86em; bottom:-1.3em; transform:scaleY(-1) }
+.voices .cursor:nth-child(2) { --tag:var(--lime); right:51%; top:47%; transform:rotate(5deg) }
+.voices .cursor:nth-child(2)::before { right:-.88em; top:-1.3em; transform:scaleX(-1) }
+.voices .cursor:last-child { --tag:var(--paper); right:14%; top:16%; transform:rotate(5deg) }
+.voices .cursor:last-child::before { right:-.88em; bottom:-1.3em; transform:rotate(180deg) }
 .invite .invite-copy { padding:0 0 4.5vw }
 .invite h2 { font-size:9.1rem; line-height:1; letter-spacing:-.055em }
 .invite h2 span { white-space:nowrap }
@@ -996,9 +984,9 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .invite { min-height:125vw }
   .picnic { object-position:45% center }
   .voices { font-size:3.45vw }
-  .voices span:first-child { left:23%; top:14% }
-  .voices span:nth-child(2) { right:47%; top:46% }
-  .voices span:last-child { display:none }
+  .voices .cursor:first-child { left:23%; top:14% }
+  .voices .cursor:nth-child(2) { right:47%; top:46% }
+  .voices .cursor:last-child { display:none }
   .invite .invite-copy { padding-bottom:9vw }
   .invite h2 { font-size:16.5vw; line-height:.97 }
   .invite h2 span { display:block }

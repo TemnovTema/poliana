@@ -460,6 +460,40 @@ document.addEventListener('keydown', event => {
 // One entrance per element. Keep content visible until the observer fires,
 // including when following a direct link or restoring a scrolled page.
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  // Space replies apart even when a fast scroll brings all cursors into view at once.
+  let nextReply = 0;
+  function playReply(cursor) {
+    const bubble = cursor.querySelector('span');
+    const text = bubble.textContent;
+    const now = performance.now();
+    const delay = Math.max(0, nextReply - now);
+    const interval = 68;
+    nextReply = now + delay + text.length * interval + 180;
+    cursor.style.setProperty('--cue', delay + 'ms');
+    cursor.classList.replace('waiting', 'arrived');
+    bubble.dataset.typed = '';
+    let index = 0;
+    function typeLetter() {
+      bubble.dataset.typed = text.slice(0, ++index);
+      if (index < text.length) setTimeout(typeLetter, interval);
+      else setTimeout(() => delete bubble.dataset.typed, 330);
+    }
+    setTimeout(typeLetter, delay + 420);
+  }
+
+  // Wait until the bubble itself is visible so the typing isn't over before it scrolls in.
+  const chat = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio < .75) continue;
+      chat.unobserve(target);
+      playReply(target);
+    }
+  }, { threshold:.75, rootMargin:'0px 0px -24px' });
+  document.querySelectorAll('.voices .cursor').forEach(cursor => {
+    cursor.classList.add('waiting');
+    chat.observe(cursor);
+  });
+
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;

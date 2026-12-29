@@ -69,6 +69,32 @@
   60% { opacity:1; translate:0 -4%; rotate:5deg }
 }
 
+/* Each arrow arrives first. Its message reserves its full width while typing. */
+.voices .cursor:first-child { --from:4em -1.3em; --via:.7em .22em; --origin:left bottom }
+.voices .cursor:nth-child(2) { --from:-3.6em 1.4em; --via:-.55em -.24em; --origin:right top }
+.voices .cursor:last-child { --from:-3.5em -1.6em; --via:.18em -.42em; --origin:right bottom }
+.voices .waiting { opacity:0 }
+.voices .cursor.arrived { animation:cursor-move .78s cubic-bezier(.36,.06,.24,1) var(--cue) backwards }
+.voices .arrived span {
+  transform-origin:var(--origin);
+  animation:chat-open .2s var(--settle) calc(var(--cue) + .28s) backwards;
+}
+@keyframes cursor-move {
+  0% { opacity:0; translate:var(--from) }
+  14% { opacity:1 }
+  55% { translate:var(--via) }
+  100% { translate:0 0 }
+}
+@keyframes chat-open { from { opacity:0; scale:.9 } }
+.voices span[data-typed] { color:transparent }
+.voices span[data-typed]::after {
+  content:attr(data-typed); white-space:pre; color:var(--ink);
+  position:absolute; inset:.48em auto .48em .95em;
+  padding-right:.07em; border-right:.085em solid var(--ink);
+  animation:caret .68s step-end infinite;
+}
+@keyframes caret { 75% { border-color:transparent } }
+
 /* Short transitions for a change of state. */
 @keyframes settle-in { from { opacity:.15; translate:0 6px } }
 @keyframes unfold { from { opacity:0; transform:scale(.965) } }

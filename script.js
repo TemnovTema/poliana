@@ -192,10 +192,10 @@ restoreTarget();
 const overnight = document.querySelector('.overnight input');
 const packing = document.querySelector('#packing');
 const meter = packing.querySelector('progress');
-const campingItems = packing.querySelectorAll('.items label[hidden]');
+const campingItems = packing.querySelector('#camp-items');
 function updatePacking() {
-  for (const item of campingItems) item.hidden = !overnight.checked;
-  const items = packing.querySelectorAll('.items label:not([hidden]) input');
+  campingItems.inert = !overnight.checked;
+  const items = packing.querySelectorAll('.items input:not([inert] input)');
   const count = [...items].filter(item => item.checked).length;
   meter.max = items.length;
   meter.value = count;

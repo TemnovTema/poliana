@@ -655,20 +655,62 @@ dialog .pill:active,.close:active { transform:scale(.97) }
 }
 #packing .wrap { padding-block:2rem }
 .packing-card {
-  display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:3rem;
+  display:grid; grid-template-columns:1fr 1.15fr; align-items:start; gap:3rem;
   padding:3.2rem; background:var(--lime); color:var(--ink); border-radius:2.5rem;
   font-size:clamp(16px,1.52rem,23px);
 }
 .packing-card h2 { font-size:clamp(28px,3.55rem,54px); margin-bottom:.55em }
 .packing-card label { display:flex; align-items:center; gap:.7em; min-height:44px; cursor:pointer }
-.packing-card input { width:1.25em; height:1.25em; margin:0; flex:none; accent-color:var(--grass); font:inherit; cursor:pointer }
+.packing-card input {
+  appearance:none; margin:0; flex:none; cursor:pointer; font:inherit;
+  display:grid; align-items:center; border-radius:2em;
+}
+.overnight { width:fit-content }
+.overnight input {
+  width:3.25em; height:1.85em; padding:.2em; background:var(--paper);
+  box-shadow:inset 0 0 0 2px var(--grass);
+}
+.overnight input::before {
+  content:""; width:1.45em; height:1.45em; border-radius:50%;
+  background:var(--grass) url(assets/flower.svg) center/66% auto no-repeat;
+}
+.overnight input:checked { background:var(--ink); box-shadow:none }
+.overnight input:checked::before {
+  transform:translateX(1.4em);
+  background:radial-gradient(circle at 68% 32%,var(--ink) 37%,transparent 40%),var(--sun);
+}
 .packing-card output { display:block; margin-top:1em; font-size:.94em }
 .packing-card progress { display:block; margin-top:.6em; width:90%; height:.55em; border:none; border-radius:1em; overflow:hidden; background:var(--paper); accent-color:var(--grass) }
 .packing-card progress::-webkit-progress-bar { background:var(--paper) }
 .packing-card progress::-webkit-progress-value { background:var(--grass) }
-.items { display:grid; gap:.45em }
-.items label { background:var(--paper); padding:.75em 1em; border-radius:1em }
+.items label { background:var(--paper); padding:.68em .85em; border-radius:1em }
+.items label + label,#camp-items label:first-child { margin-top:.45em }
+.items input {
+  width:1.55em; height:1.55em; place-items:center;
+  border:2px dashed var(--grass);
+}
+.items input::before {
+  content:""; width:100%; height:100%; background:url(assets/flower.svg) center/76% auto no-repeat;
+  transform:scale(0) rotate(-35deg);
+}
+.items input:checked { background:var(--ink); border:2px solid var(--ink) }
+.items input:checked::before { transform:scale(1) }
 .items label:has(:checked) { background:var(--sun); text-decoration:line-through }
+#camp-items { display:grid; grid-template-rows:1fr }
+#camp-items[inert] { grid-template-rows:0fr; opacity:0 }
+#camp-items > div { overflow:hidden }
+@media(hover:hover) {
+  .items label:hover input:not(:checked) { background:var(--lime); border-style:solid }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .packing-card input::before { transition:transform .24s ease-out }
+  .items label,.overnight input { transition:background-color .2s }
+  #camp-items { transition:grid-template-rows .34s cubic-bezier(.25,.8,.25,1), opacity .22s }
+}
+@media(forced-colors:active) {
+  .packing-card input { appearance:auto }
+  .packing-card input::before { content:none }
+}
 @media(max-width:900px) {
   .packing-card { grid-template-columns:1fr; gap:1.2em; padding:1.15em; font-size:clamp(15px,4vw,20px) }
   .packing-card h2 { font-size:clamp(23px,6.6vw,42px) }

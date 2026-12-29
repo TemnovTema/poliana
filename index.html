@@ -1084,7 +1084,7 @@
         <div class="packing-card">
           <div>
             <h2 id="packing-title">Собираемся<br>на поляну</h2>
-            <label class="overnight"><input type="checkbox"> Ночую в палатке</label>
+            <label class="overnight"><input type="checkbox" role="switch" aria-controls="camp-items"> Ночую в палатке</label>
             <output aria-live="polite">Собрано 0 из 4</output>
             <progress max="4" value="0" aria-label="Собрано вещей"></progress>
           </div>
@@ -1093,8 +1093,12 @@
             <label><input type="checkbox">Бутылка для воды</label>
             <label><input type="checkbox">Удобная обувь и дождевик</label>
             <label><input type="checkbox">Тёплая одежда на вечер</label>
-            <label hidden><input type="checkbox">Палатка и фонарик</label>
-            <label hidden><input type="checkbox">Спальник и коврик</label>
+            <div id="camp-items" inert>
+              <div>
+                <label><input type="checkbox">Палатка и фонарик</label>
+                <label><input type="checkbox">Спальник и коврик</label>
+              </div>
+            </div>
           </div>
         </div>
       </div>

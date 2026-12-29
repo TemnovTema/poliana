@@ -128,16 +128,70 @@ nav a,.footer-links a:not(.pill) { transition:color .16s }
     .gallery img:not([hidden]) { opacity:0 }
   }
 }
-#schedule ul:not([hidden]) { animation:settle-in .24s var(--settle) }
+
+/* Keep the row dividers and hit areas fixed while the day changes. */
+#schedule .switch.arrived,#schedule ul.arrived { animation:none }
+#schedule .switch.arrived button { animation:rise .38s var(--settle) backwards }
+#schedule .switch.arrived button:nth-child(2) { animation-delay:55ms }
+#schedule .switch.arrived button:nth-child(3) { animation-delay:110ms }
+#schedule button {
+  position:relative; isolation:isolate;
+  transition:color .16s,border-color .2s,scale .14s;
+}
+#schedule button[aria-pressed=true] { background:transparent; box-shadow:none }
+#schedule button::before {
+  content:""; position:absolute; inset:-1px; border-radius:inherit; z-index:-1;
+  background:var(--sun); opacity:0;
+  transition:opacity .15s,transform .33s var(--settle);
+  transform:scaleX(.72);
+}
+#schedule button[aria-pressed=true]::before { opacity:1; transform:none }
+#schedule .heading img { transition:transform .56s var(--settle) }
+#schedule:has([aria-controls="day1"][aria-pressed=true]) .heading img { transform:rotate(120deg) }
+#schedule:has([aria-controls="day2"][aria-pressed=true]) .heading img { transform:rotate(240deg) }
+@media(min-width:901px) {
+  #schedule button span { order:1 }
+  #schedule button::after {
+    content:"";
+    width:1.75rem; aspect-ratio:1; background:url(assets/green.svg) center/contain no-repeat;
+    transform:rotate(-90deg) scale(.8); opacity:0;
+    transition:transform .35s var(--settle),opacity .12s;
+  }
+  #schedule button[aria-pressed=true]::after {
+    opacity:1; transform:none; transition-delay:70ms;
+  }
+}
+#schedule ul { --slide:clamp(16px,2.4vw,36px) }
+#schedule .switch[data-direction="back"] ~ ul { --slide:clamp(-36px,-2.4vw,-16px) }
+#schedule ul.arrived:not([hidden]) summary > * {
+  animation:slot-in .39s var(--settle) var(--lag,0ms) backwards;
+}
+#schedule summary span { --slide:0px }
+#schedule li:nth-child(2) { --lag:30ms }
+#schedule li:nth-child(3) { --lag:60ms }
+#schedule li:nth-child(4) { --lag:90ms }
+#schedule li:nth-child(5) { --lag:120ms }
+#schedule li:nth-child(n+6) { --lag:150ms }
+@keyframes slot-in {
+  from { opacity:.08; translate:var(--slide) 6px }
+}
+#schedule summary b { transition:color .18s,transform .23s var(--settle) }
+#schedule summary::after { transition:scale .18s }
+#schedule details[open] .host img { animation:stamp .34s var(--settle) }
+@media(hover:hover) and (pointer:fine) {
+  #schedule summary:hover b { transform:translateX(5px) }
+  #schedule summary:hover::after { scale:1.16; transform-origin:50% 0 }
+}
+
 details[open] > :is(.answer,.event-info) { animation:settle-in .22s var(--settle) }
 details[open] .answer svg { animation:stamp .32s var(--settle) }
 details[open] summary::after { animation:flip-on .22s var(--settle) }
 @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
-  .questions:not(:has(:focus-visible)) details::details-content {
+  :is(.questions,#schedule ul):not(:has(:focus-visible)) details::details-content {
     interpolate-size:allow-keywords; overflow:clip; height:0;
     transition:height .25s var(--settle),content-visibility .25s allow-discrete;
   }
-  .questions:not(:has(:focus-visible)) details[open]::details-content { height:auto }
+  :is(.questions,#schedule ul):not(:has(:focus-visible)) details[open]::details-content { height:auto }
 }
 .map-tip { transform-origin:50% 0; animation:unfold .16s var(--settle) }
 .map-tip.above { transform-origin:50% 100% }
@@ -164,9 +218,15 @@ dialog::backdrop,.guest-info::backdrop { animation:shade .18s ease-out }
 
 /* Navigation and selections made with a keyboard take effect immediately. */
 :root:has(:focus-visible) :is(nav.open, .guest-info, .map-tip, .event-info, .answer, .answer svg,
-  .step, .pass, .farewell, dialog, #schedule ul, .poster-inner, .gallery img, #camp-items),
+  .step, .pass, .farewell, dialog, #schedule .heading img, .poster-inner, .gallery img, #camp-items),
 details:has(summary:focus-visible) summary::after,
+#schedule button:focus-visible::before,#schedule button:focus-visible::after,
 #menu:focus-visible::before,#menu:focus-visible::after {
   transition:none !important;
   animation:none !important;
+}
+#schedule:has(:focus-visible) :is(summary > *, .switch button, .host img) {
+  animation-duration:0s !important;
+  animation-delay:0s !important;
+  transition:none;
 }

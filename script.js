@@ -44,7 +44,12 @@ for (const group of document.querySelectorAll('.switch')) {
   for (const button of buttons) {
     button.onclick = () => {
       const scene = button.querySelector('.scene-name');
-      if (scene) document.querySelector('#venue .scene').textContent = scene.textContent;
+      if (scene) {
+        document.querySelector('#venue .scene').textContent = scene.textContent;
+      } else {
+        const previous = group.querySelector('[aria-pressed=true]');
+        group.dataset.direction = buttons.indexOf(button) < buttons.indexOf(previous) ? 'back' : 'forward';
+      }
       for (const tab of buttons) {
         const panel = document.getElementById(tab.getAttribute('aria-controls'));
         tab.setAttribute('aria-pressed', String(tab === button));
@@ -467,7 +472,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }, { rootMargin:'24px 0px' });
   observer.observe(entrance);
   document.querySelectorAll(`
-    #about h2, #about p, #people h2, .grid article, .heading, #speakers-title,
+    #about h2, #about p, #people h2, .grid article, .heading, #schedule .switch, #schedule ul, #speakers-title,
     .blossom, .location, .invite-copy, .fare-head, .packing-card, .brands > div,
     footer .wordmark, .meadow
   `).forEach(element => observer.observe(element));

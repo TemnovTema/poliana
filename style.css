@@ -436,7 +436,6 @@ details { scroll-margin-top:var(--compact-bar) }
   padding:.6em 1.1em; border:1px solid; border-radius:3em; min-height:44px;
 }
 .download:hover { background:var(--lime); color:var(--ink) }
-.route { display:none }
 .map { position:relative }
 .map img { width:100%; border-radius:2rem }
 .zone {

@@ -69,28 +69,6 @@
   60% { opacity:1; translate:0 -4%; rotate:5deg }
 }
 
-/* Follow the blue trail from the entrance through the meeting point to the stage.
-   Coordinates use the map's original 1920 × 1980 artboard. */
-.route { display:block; position:absolute; inset:0; width:100%; pointer-events:none; opacity:0 }
-.route.arrived { animation:trail-fade 2.45s ease }
-.route.arrived g { animation:walk 2.45s linear }
-.route.arrived image { animation:roll 2.45s linear }
-.map:has(.zone[aria-expanded=true]) .route { visibility:hidden }
-@keyframes trail-fade { 0%,100% { opacity:0 } 8%,92% { opacity:1 } }
-@keyframes roll { to { transform:rotate(-240deg) } }
-@keyframes walk {
-  0% { transform:translate(1470px,900px) }
-  24% { transform:translate(1213px,796px) }
-  38% { transform:translate(1060px,730px) }
-  48%,55% { transform:translate(974px,670px) }
-  66% { transform:translate(885px,585px) }
-  82% { transform:translate(764px,504px) }
-  100% { transform:translate(597px,441px) }
-}
-@media(max-width:600px) {
-  .route g > * { scale:1.32 }
-}
-
 /* Short transitions for a change of state. */
 @keyframes settle-in { from { opacity:.15; translate:0 6px } }
 @keyframes unfold { from { opacity:0; transform:scale(.965) } }

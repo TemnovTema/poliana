@@ -460,17 +460,14 @@ document.addEventListener('keydown', event => {
 // One entrance per element. Keep content visible until the observer fires,
 // including when following a direct link or restoring a scrolled page.
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const entrance = map.querySelector('[aria-describedby="zone0"]');
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
       if (target.matches(':focus-within')) continue;
-      const element = target === entrance ? map.querySelector('.route') : target;
-      element.classList.add('arrived');
+      target.classList.add('arrived');
     }
   }, { rootMargin:'24px 0px' });
-  observer.observe(entrance);
   document.querySelectorAll(`
     #about h2, #about p, #people h2, .grid article, .heading, #schedule .switch, #schedule ul, #speakers-title,
     .blossom, .location, .invite-copy, .fare-head, .packing-card, .brands > div,

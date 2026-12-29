@@ -108,7 +108,7 @@ for (const poster of document.querySelectorAll('.poster')) {
   };
 }
 
-// Reveal the right panel before the browser follows a poster link.
+// Reveal the right panel before the browser follows a poster or speaker link.
 function revealTarget(target) {
   if (!target?.matches('details')) return;
   const day = target.closest('#schedule ul');
@@ -201,14 +201,41 @@ form.onsubmit = event => {
   showStep(step + 1);
 };
 back.onclick = () => showStep(step - 1);
-checkout.querySelector('.close').onclick = () => checkout.close();
-checkout.onclick = event => {
-  if (event.target.closest('.after-sale a')) checkout.close();
-  if (event.target !== checkout) return;
-  const rect = checkout.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right ||
-      event.clientY < rect.top || event.clientY > rect.bottom) checkout.close();
+const proposal = document.querySelector('#proposal');
+const proposalForm = proposal.querySelector('form');
+const proposalTitle = proposal.querySelector('h2');
+const proposalResult = proposal.querySelector('.proposal-result');
+
+document.querySelector('[aria-controls="proposal"]').onclick = () => proposal.showModal();
+proposalForm.onsubmit = event => {
+  event.preventDefault();
+  proposalResult.querySelector('.talk-preview').textContent = '«' + proposalForm.querySelector('#talk-topic').value.trim() + '»';
+  proposalForm.hidden = true;
+  proposalResult.hidden = false;
+  proposalTitle.textContent = 'Спасибо за идею!';
+  proposalTitle.focus();
+  proposal.scrollTop = 0;
 };
+proposalResult.querySelector('button').onclick = () => proposal.close();
+proposal.onclose = () => {
+  proposalForm.reset();
+  proposalResult.querySelector('.talk-preview').textContent = '';
+  proposalForm.hidden = false;
+  proposalResult.hidden = true;
+  proposalTitle.textContent = 'Стать спикером';
+};
+
+for (const dialog of [checkout, proposal]) {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target.closest('.after-sale a')) dialog.close();
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  };
+}
+
 save.onclick = () => {
   save.textContent = 'Скачано';
   save.disabled = true;

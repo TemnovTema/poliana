@@ -632,10 +632,17 @@ dialog .pill:active,.close:active { transform:scale(.97) }
 .buyer { overflow-wrap:anywhere; white-space:pre-line }
 .pass { display:block; margin-top:1.1em }
 .pass img { width:100% }
-#checkout .save:disabled {
+#checkout .wallet { display:none; background:var(--ink); color:var(--paper); gap:.5em; margin-top:.65em; padding:0 .4em }
+.wallet:disabled svg { display:none }
+.packing-link { display:block; text-align:center; font-size:.92em; margin-top:1.1em; text-decoration:underline; text-underline-offset:.2em }
+@media(max-width:900px),(pointer:coarse) {
+  #checkout .wallet { display:flex }
+  #checkout .save:not(:disabled) { background:var(--lime); color:var(--ink) }
+}
+#checkout .wallet:disabled,#checkout .save:disabled {
   background:var(--lime); color:var(--ink); cursor:default; transform:none;
 }
-.save:disabled::before {
+.wallet:disabled::before,.save:disabled::before {
   content:""; width:.8em; height:.4em; margin:0 .6em .2em 0;
   border:solid currentColor; border-width:0 0 .14em .14em; transform:rotate(-45deg);
 }
@@ -645,6 +652,28 @@ dialog .pill:active,.close:active { transform:scale(.97) }
 @media(prefers-reduced-motion:no-preference) {
   dialog[open],.success:not([hidden]) .pass { animation:arrive .24s ease-out }
   @keyframes arrive { from { opacity:0; transform:translateY(12px) } }
+}
+#packing .wrap { padding-block:2rem }
+.packing-card {
+  display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:3rem;
+  padding:3.2rem; background:var(--lime); color:var(--ink); border-radius:2.5rem;
+  font-size:clamp(16px,1.52rem,23px);
+}
+.packing-card h2 { font-size:clamp(28px,3.55rem,54px); margin-bottom:.55em }
+.packing-card label { display:flex; align-items:center; gap:.7em; min-height:44px; cursor:pointer }
+.packing-card input { width:1.25em; height:1.25em; margin:0; flex:none; accent-color:var(--grass); font:inherit; cursor:pointer }
+.packing-card output { display:block; margin-top:1em; font-size:.94em }
+.packing-card progress { display:block; margin-top:.6em; width:90%; height:.55em; border:none; border-radius:1em; overflow:hidden; background:var(--paper); accent-color:var(--grass) }
+.packing-card progress::-webkit-progress-bar { background:var(--paper) }
+.packing-card progress::-webkit-progress-value { background:var(--grass) }
+.items { display:grid; gap:.45em }
+.items label { background:var(--paper); padding:.75em 1em; border-radius:1em }
+.items label:has(:checked) { background:var(--sun); text-decoration:line-through }
+@media(max-width:900px) {
+  .packing-card { grid-template-columns:1fr; gap:1.2em; padding:1.15em; font-size:clamp(15px,4vw,20px) }
+  .packing-card h2 { font-size:clamp(23px,6.6vw,42px) }
+  .packing-card progress { width:100% }
+  .packing-card output { margin-top:.5em }
 }
 .partners .wrap { text-align:center; padding-block:4rem 1rem }
 .partners h2 { font-size:clamp(23px,3rem,45px); color:var(--lime) }

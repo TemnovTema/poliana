@@ -1002,7 +1002,7 @@
           <details name="questions">
             <summary>Что <span>взять</span> с собой?</summary>
             <div class="answer">
-              <p>Бутылку для воды, удобную обувь, дождевик и тёплый слой на вечер. Ноутбук пригодится на отдельных воркшопах. Если остаёшься с палаткой, загляни в раздел <a href="#stay">«Где ночевать»</a>.</p>
+              <p>Бутылку для воды, удобную обувь, дождевик и тёплый слой на вечер. Ноутбук пригодится на отдельных воркшопах. Если остаёшься с палаткой, загляни в раздел <a href="#stay">«Где ночевать»</a>. <a href="#packing">Открыть список вещей</a>.</p>
               <svg viewBox="0 0 180 120" fill="none" aria-hidden="true">
                 <g transform="rotate(-10 90 60)">
                   <rect x="76" y="7" width="28" height="25" rx="12" stroke="var(--ink)" stroke-width="7"/>
@@ -1076,6 +1076,26 @@
               </svg>
             </div>
           </details>
+        </div>
+      </div>
+    </section>
+    <section id="packing" class="dark" aria-labelledby="packing-title">
+      <div class="wrap">
+        <div class="packing-card">
+          <div>
+            <h2 id="packing-title">Собираемся<br>на поляну</h2>
+            <label class="overnight"><input type="checkbox"> Ночую в палатке</label>
+            <output aria-live="polite">Собрано 0 из 4</output>
+            <progress max="4" value="0" aria-label="Собрано вещей"></progress>
+          </div>
+          <div class="items">
+            <label><input type="checkbox">Билет и заряженный телефон</label>
+            <label><input type="checkbox">Бутылка для воды</label>
+            <label><input type="checkbox">Удобная обувь и дождевик</label>
+            <label><input type="checkbox">Тёплая одежда на вечер</label>
+            <label hidden><input type="checkbox">Палатка и фонарик</label>
+            <label hidden><input type="checkbox">Спальник и коврик</label>
+          </div>
         </div>
       </div>
     </section>
@@ -1199,6 +1219,13 @@
       <div class="pass"><img alt=""></div>
       <p class="hint farewell"></p>
       <button type="button" class="pill dark save" aria-live="polite">Скачать билет</button>
+      <button type="button" class="pill wallet" aria-live="polite">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 8V6L18 2V8M3 8H21V21H3ZM21 12H15V17H21"/>
+        </svg>
+        <span></span>
+      </button>
+      <a class="packing-link" href="#packing">Что взять с собой?</a>
       <div class="after-sale">
         <a href="#schedule">Программа</a>
         <img src="assets/green.svg" alt="">

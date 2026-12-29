@@ -189,6 +189,23 @@ function restoreTarget() {
 window.addEventListener('hashchange', restoreTarget);
 restoreTarget();
 
+const overnight = document.querySelector('.overnight input');
+const packing = document.querySelector('#packing');
+const meter = packing.querySelector('progress');
+const campingItems = packing.querySelectorAll('.items label[hidden]');
+function updatePacking() {
+  for (const item of campingItems) item.hidden = !overnight.checked;
+  const items = packing.querySelectorAll('.items label:not([hidden]) input');
+  const count = [...items].filter(item => item.checked).length;
+  meter.max = items.length;
+  meter.value = count;
+  packing.querySelector('output').textContent = count === items.length
+    ? 'Всё собрано! До встречи на поляне!'
+    : 'Собрано ' + count + ' из ' + items.length;
+}
+packing.addEventListener('change', updatePacking);
+updatePacking();
+
 const checkout = document.querySelector('#checkout');
 const form = checkout.querySelector('form');
 const steps = [...form.querySelectorAll('.step')];
@@ -218,6 +235,8 @@ function showStep(index) {
   title.textContent = [order.fare, 'На кого билет?', 'Оплата', greeting][index];
 
   if (done) {
+    overnight.checked = order.camp;
+    updatePacking();
     let tip = 'Увидимся в пятницу на открытии у главной сцены!';
     if (order.day) tip = 'Увидимся на поляне ' + date + '! В программе уже выбран твой день.';
     const dayIndex = order.day ? [...form.elements.visit].findIndex(input => input.checked) : 0;
@@ -304,6 +323,15 @@ for (const dialog of document.querySelectorAll('dialog')) {
   };
 }
 
+const wallet = checkout.querySelector('.wallet');
+const walletLabel = wallet.querySelector('span');
+const walletName = /Android/i.test(navigator.userAgent) ? 'Google Wallet' : 'Apple Wallet';
+walletLabel.textContent = 'Добавить в ' + walletName;
+wallet.onclick = () => {
+  walletLabel.textContent = 'Добавлено в ' + walletName;
+  wallet.disabled = true;
+};
+
 save.onclick = () => {
   save.textContent = 'Скачано';
   save.disabled = true;
@@ -311,6 +339,8 @@ save.onclick = () => {
 checkout.onclose = () => {
   form.reset();
   checkout.querySelector('.buyer').textContent = '';
+  wallet.disabled = false;
+  walletLabel.textContent = 'Добавить в ' + walletName;
   save.disabled = false;
   save.textContent = 'Скачать билет';
   const img = checkout.querySelector('.pass img');

@@ -139,10 +139,10 @@ nav a,.footer-links a:not(.pill) { transition:color .16s }
 /* Let the old photo stay behind the new one until the dissolve finishes. */
 @supports (transition-behavior:allow-discrete) {
   .gallery::after { z-index:2 }
-  .gallery img[hidden] { transition:display .32s allow-discrete }
-  .gallery img:not([hidden]) { z-index:1; transition:opacity .32s ease-out }
+  .gallery > *[hidden] { transition:display .32s allow-discrete }
+  .gallery > *:not([hidden]) { z-index:1; transition:opacity .32s ease-out }
   @starting-style {
-    .gallery img:not([hidden]) { opacity:0 }
+    .gallery > *:not([hidden]) { opacity:0 }
   }
 }
 
@@ -235,7 +235,7 @@ dialog::backdrop,.guest-info::backdrop { animation:shade .18s ease-out }
 
 /* Navigation and selections made with a keyboard take effect immediately. */
 :root:has(:focus-visible) :is(nav.open, .guest-info, .map-tip, .event-info, .answer, .answer svg,
-  .step, .pass, .farewell, dialog, #schedule .heading img, .poster-inner, .gallery img, #camp-items),
+  .step, .pass, .farewell, dialog, #schedule .heading img, .poster-inner, .gallery > *, #camp-items),
 details:has(summary:focus-visible) summary::after,
 #schedule button:focus-visible::before,#schedule button:focus-visible::after,
 #menu:focus-visible::before,#menu:focus-visible::after {

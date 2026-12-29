@@ -59,7 +59,7 @@ for (const group of document.querySelectorAll('.switch')) {
   }
 }
 
-// The venue's three time buttons and horizontal swipes share the same selection.
+// The venue's thumbnails and horizontal swipes share the same selection.
 const venue = document.querySelector('#venue');
 const photos = [...venue.querySelectorAll('.switch button')];
 let touchStart;

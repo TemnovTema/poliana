@@ -17,9 +17,9 @@
       <a href="#top"><img class="logo" src="assets/logo.svg" alt="Айти Поляна" width="157" height="112"></a>
       <nav id="links" aria-label="Разделы сайта">
         <a href="#about">О фестивале</a>
-        <a href="#people">Спикеры</a>
         <a href="#venue">Площадка</a>
         <a href="#posters">Афиша</a>
+        <button type="button" aria-controls="lineup" aria-haspopup="dialog">Спикеры</button>
         <a href="#schedule">Программа</a>
         <a href="#map">Карта</a>
         <a href="#faq">Вопросы</a>
@@ -47,37 +47,7 @@
     </section>
     <section id="people" class="wrap">
       <h2>С кем встретишься на поляне?</h2>
-      <div class="switch" role="group" aria-label="Люди на поляне">
-        <button aria-controls="speakers" aria-pressed="true">Спикеры</button>
-        <button aria-controls="guests" aria-pressed="false">Участники</button>
-      </div>
-      <div class="grid" id="speakers">
-        <article>
-          <img loading="lazy" src="assets/dev.webp" width="432" height="467" alt="">
-          <h3>Лев Орлов</h3>
-          <div>
-            <p>Разработчик, «Двоичный сад»</p>
-            <a href="#ai"><span>Вайбкодинг вживую</span><time datetime="2025-07-25T11:00">25 июля · 11:00</time></a>
-          </div>
-        </article>
-        <article>
-          <img loading="lazy" src="assets/design.webp" width="432" height="467" alt="">
-          <h3>Мира Лисова</h3>
-          <div>
-            <p>Дизайнер, «Форма лета»</p>
-            <a href="#prototype"><span>Прототип за час</span><time datetime="2025-07-25T14:00">25 июля · 14:00</time></a>
-          </div>
-        </article>
-        <article>
-          <img loading="lazy" src="assets/product.webp" width="432" height="467" alt="">
-          <h3>Ася Ветрова</h3>
-          <div>
-            <p>Продакт, «Северный пиксель»</p>
-            <a href="#projects"><span>Как выпускать пет-проекты</span><time datetime="2025-07-27T12:30">27 июля · 12:30</time></a>
-          </div>
-        </article>
-      </div>
-      <div class="grid" id="guests" hidden>
+      <div class="grid">
         <article>
           <img loading="lazy" src="assets/dev.webp" width="432" height="467" alt="">
           <h3>Разработчики</h3>
@@ -118,6 +88,7 @@
             <button type="button" aria-label="Следующая афиша" aria-controls="poster-list"></button>
           </div>
         </div>
+        <button type="button" class="pill dark all-events" aria-controls="lineup" aria-haspopup="dialog">Все мероприятия</button>
         <div class="grid" id="poster-list">
           <article>
             <button type="button" class="poster" aria-expanded="false" aria-controls="details1" aria-label="Подробнее о событии «Вайбкодинг вживую»" aria-describedby="details1">
@@ -213,7 +184,7 @@
             </details>
           </li>
           <li>
-            <details id="ai" name="events-25">
+            <details id="ai" data-speaker="dev" name="events-25">
               <summary><time>11:00</time><b>Вайбкодинг вживую</b><span>Лекторий</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -232,7 +203,7 @@
             </details>
           </li>
           <li>
-            <details id="prototype" name="events-25">
+            <details id="prototype" data-speaker="design" name="events-25">
               <summary><time>14:00</time><b>Прототип за час</b><span>Мастерская</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Запись в мастерской с 13:30</p>
@@ -242,7 +213,7 @@
             </details>
           </li>
           <li>
-            <details id="portfolio" name="events-25">
+            <details id="portfolio" data-speaker="design" name="events-25">
               <summary><time>16:00</time><b>Разбор портфолио</b><span>Нетворкинг</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · На разбор запишись у входа с 10:00. Слушателям запись не нужна</p>
@@ -391,7 +362,7 @@
             </details>
           </li>
           <li>
-            <details id="projects" name="events-27">
+            <details id="projects" data-speaker="product" name="events-27">
               <summary><time>12:30</time><b>Как выпускать пет-проекты</b><span>Лекторий</span></summary>
               <div class="event-info">
                 <p class="terms">45 мин · Без записи</p>
@@ -419,7 +390,7 @@
             </details>
           </li>
           <li>
-            <details id="showcase" name="events-27">
+            <details id="showcase" data-speaker="product" name="events-27">
               <summary><time>16:00</time><b>Показываем проекты выходных</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">50 мин · Для выступления запишись у сцены до 15:30. Зрителям запись не нужна</p>
@@ -698,6 +669,34 @@
       </div>
     </section>
   </main>
+
+  <dialog id="lineup" aria-labelledby="lineup-title">
+    <div class="lineup-head">
+      <h2 id="lineup-title">Все мероприятия</h2>
+      <button type="button" class="close" aria-label="Закрыть афишу" autofocus></button>
+    </div>
+    <div class="lineup-body">
+      <div id="speakers" role="group" aria-labelledby="speakers-title">
+        <div class="speaker-heading">
+          <h3 id="speakers-title">Спикеры</h3>
+          <button type="button" class="reset-speakers" hidden>Сбросить</button>
+        </div>
+        <button type="button" data-speaker="dev" aria-pressed="false" aria-controls="lineup-days">
+          <img src="assets/dev.webp" width="56" height="56" alt="">
+          <span><strong>Лев Орлов</strong>Разработчик, «Двоичный сад»</span>
+        </button>
+        <button type="button" data-speaker="design" aria-pressed="false" aria-controls="lineup-days">
+          <img src="assets/design.webp" width="56" height="56" alt="">
+          <span><strong>Мира Лисова</strong>Дизайнер, «Форма лета»</span>
+        </button>
+        <button type="button" data-speaker="product" aria-pressed="false" aria-controls="lineup-days">
+          <img src="assets/product.webp" width="56" height="56" alt="">
+          <span><strong>Ася Ветрова</strong>Продакт, «Северный пиксель»</span>
+        </button>
+      </div>
+      <div id="lineup-days"></div>
+    </div>
+  </dialog>
 
   <dialog id="checkout" aria-labelledby="checkout-title">
     <div class="checkout-bar">

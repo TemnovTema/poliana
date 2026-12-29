@@ -46,6 +46,13 @@ for (const group of document.querySelectorAll('.switch')) {
       const scene = button.querySelector('.scene-name');
       if (scene) {
         document.querySelector('#venue .scene').textContent = scene.textContent;
+        if (group.scrollWidth > group.clientWidth) {
+          const center = button.getBoundingClientRect().left + button.clientWidth / 2;
+          group.scrollBy({
+            left: center - group.getBoundingClientRect().left - group.clientWidth / 2,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+          });
+        }
       } else {
         const previous = group.querySelector('[aria-pressed=true]');
         group.dataset.direction = buttons.indexOf(button) < buttons.indexOf(previous) ? 'back' : 'forward';
@@ -64,7 +71,7 @@ const venue = document.querySelector('#venue');
 const photos = [...venue.querySelectorAll('.switch button')];
 let touchStart;
 venue.addEventListener('touchstart', event => {
-  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  touchStart = !event.target.closest('.switch') && event.touches.length === 1 ? event.touches[0] : null;
 }, { passive: true });
 venue.addEventListener('touchend', event => {
   if (!touchStart) return;

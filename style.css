@@ -356,13 +356,13 @@ details { scroll-margin-top:var(--compact-bar) }
 #venue button[aria-pressed=true] { background:var(--ink); color:var(--paper) }
 #venue time { display:block; margin-bottom:.45rem; color:var(--grass); font-size:1.4rem }
 #venue [aria-pressed=true] time { color:var(--sun) }
-#trip .wrap { padding-bottom:0 }
+.guide { padding-block:5rem }
 .guide .heading { margin-bottom:1.5rem }
-.guide .wrap > p { font-size:clamp(16px,1.74vw,26px); line-height:1.35; text-wrap:pretty }
+.guide-intro p { font-size:clamp(16px,1.74vw,26px); line-height:1.35; text-wrap:pretty }
 .guide small { display:block; margin-top:.65em; color:var(--lime); font-size:clamp(13px,1.25rem,18px); line-height:1.35 }
 .guide .questions { margin-top:2.5rem }
 #faq .wrap { padding-bottom:2rem }
-.guide h2,#faq h2 { font-size:5.25rem }
+#faq h2 { font-size:5.25rem }
 .faq-mark {
   display:flex; align-items:center; gap:.1em;
   color:var(--sun); font:900 4.3rem/1 var(--display);
@@ -404,6 +404,23 @@ details { scroll-margin-top:var(--compact-bar) }
 .answer p { max-width:61ch }
 .answer a { color:var(--grass) }
 .answer svg { flex:none; width:15%; color:var(--ink) }
+@media(min-width:901px) {
+  .guides { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:2rem }
+  .guide { display:grid; grid-row:span 2; grid-template-rows:subgrid }
+  .guide h2 { font-size:3.7rem }
+  .guide .faq-mark { font-size:3rem }
+  .guide-intro p { font-size:clamp(16px,1.52rem,23px) }
+  .guide small { font-size:clamp(13px,1.05rem,16px) }
+  .guide .questions {
+    --inset:clamp(18px,1.85rem,28px);
+    --toggle:clamp(36px,3.4rem,51px);
+    display:flex; flex-direction:column; margin-top:1.75rem;
+  }
+  .guide details[open] { flex:auto }
+  .guide summary { font-size:clamp(16px,1.42rem,22px); padding-block:1.2em }
+  .guide .answer { font-size:clamp(16px,1.32rem,20px); gap:1em; padding:0 var(--inset) 1.4em }
+  .guide .answer svg { width:18% }
+}
 .location { margin-bottom:3.2rem }
 .location p { max-width:48rem; font-size:1.94rem; text-wrap:balance }
 .location div p { font-size:2.3rem; color:var(--grass); margin-top:.8rem }
@@ -801,8 +818,9 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   #schedule time { font-size:1.8rem; line-height:1.15 }
   #schedule b { font-size:1.7rem; line-height:1.25 }
   #schedule summary span { grid-column:2; font-size:1.52rem }
+  #trip { padding-bottom:0 }
   .guide h2 { font-size:min(7vw,48px) }
-  .guide .wrap > p { font-size:clamp(16px,4.1vw,21px) }
+  .guide-intro p { font-size:clamp(16px,4.1vw,21px) }
   #faq h2 { font-size:min(6.1vw,48px) }
   .faq-mark { font-size:5vw }
   .questions summary { padding-block:1.35em; font-size:clamp(15px,3.8vw,20px) }

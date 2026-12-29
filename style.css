@@ -873,7 +873,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
     overscroll-behavior-x:contain; padding:4px; margin-inline:-4px;
   }
   #venue button {
-    flex:0 0 clamp(56px,17vw,100px); padding:0; border-radius:1rem; height:clamp(46px,13vw,74px);
+    position:relative; flex:0 0 clamp(64px,19vw,108px); padding:0; border-radius:1rem; height:clamp(48px,14vw,74px);
     border:2px solid #fffff499; overflow:hidden;
   }
   #venue button[aria-pressed=true] { border-color:var(--sun) }
@@ -999,6 +999,34 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .map-zoom,.download { padding-inline:.65em; font-size:13px }
 }
 @media(max-width:599px) {
+  .intro {
+    min-height:clamp(480px,74svh,690px);
+    padding:clamp(110px,16svh,160px) 0 clamp(36px,6svh,64px);
+    align-items:start; text-align:left;
+  }
+  .intro p:not(.date) { font-size:clamp(19px,5.55vw,26px); max-width:16em; line-height:1.22 }
+  .intro .pill { width:100%; font-size:clamp(17px,4.5vw,20px); min-height:54px }
+  .bar .pill { font-size:clamp(15px,4vw,18px) }
+  #about p,.grid p,.answer,.event-info { line-height:1.42; text-wrap:pretty }
+  #about h2 { font-size:6.7vw }
+  #people .grid { gap:2.8rem }
+  #people article:nth-child(even) { grid-template-columns:minmax(0,1fr) 35% }
+  #people article:nth-child(even) img { grid-column:2 }
+  #people .grid img { rotate:-3deg }
+  #people .grid article:nth-child(even) img { rotate:3deg }
+  #people .grid p { font-size:clamp(15px,4vw,19px) }
+  #venue { min-height:clamp(350px,96vw,510px); padding-block:2.6rem 2rem }
+  #venue h2 { font-size:7.35vw }
+  #venue .switch { gap:8px }
+  #venue button[aria-pressed=true] { outline:2px solid var(--sun); outline-offset:1px; border-color:var(--ink) }
+  #venue button:focus-visible { outline:3px solid var(--paper) }
+  .scene { font-size:1.9rem }
+  #poster-list article { flex-basis:min(74vw,340px) }
+  #schedule summary { row-gap:5px }
+  #schedule summary span { color:var(--lime); font-size:max(14px,1.52rem) }
+  #schedule button span { font-size:max(12px,1.25rem) }
+  .questions summary { padding-block:1.1em; line-height:1.32 }
+  .stub .pill { height:44px }
   .invite { min-height:125vw }
   .picnic { object-position:45% center }
   .voices { font-size:3.45vw }

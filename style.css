@@ -425,64 +425,6 @@ body:has(dialog[open]) { overflow:hidden }
   font:500 clamp(16px,1.42vw,20px)/1.32 Inter,sans-serif; overscroll-behavior:contain;
 }
 dialog::backdrop { background:#041809bf }
-#lineup {
-  --pad:clamp(20px,3vw,40px);
-  width:min(94vw,1110px); height:min(88dvh,900px); max-width:none; max-height:none;
-  padding:0; border:0; border-radius:28px; overflow:hidden;
-  color:var(--ink); background:var(--paper); font-size:clamp(16px,1.3vw,18px);
-}
-#lineup[open] { display:flex; flex-direction:column }
-.lineup-head,.speaker-heading { display:flex; align-items:center; justify-content:space-between; gap:12px }
-.lineup-head { padding:22px var(--pad); background:var(--ink); color:var(--paper) }
-#lineup-title { font-size:clamp(26px,3.8vw,46px) }
-#lineup .close { flex:none }
-.lineup-body {
-  display:grid; grid-template-columns:32% 1fr; gap:var(--pad); align-items:start;
-  padding:var(--pad); overflow:auto; overscroll-behavior:contain;
-}
-#lineup h3 { font-size:1.3em }
-#speakers { position:sticky; top:0 }
-.speaker-heading { margin-bottom:1em }
-.reset-speakers { font-size:.86em; color:var(--grass); text-decoration:underline; text-underline-offset:.2em }
-#speakers [data-speaker] {
-  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
-  padding:10px; border-radius:18px; margin-top:8px;
-  background:#e9f7d8; font-size:.83em; line-height:1.35;
-}
-#speakers img { width:clamp(48px,5vw,62px); aspect-ratio:1; object-fit:cover; border-radius:12px }
-#speakers strong { display:block; font:900 1.1em/1.3 var(--display); letter-spacing:-.03em; margin-bottom:.28em }
-#speakers [aria-pressed=true] { background:var(--sun) }
-#lineup-days > div:not(:first-child) { margin-top:1.7em }
-#lineup-days h3 { display:flex; align-items:center; gap:.55em; margin-bottom:.8em; color:var(--grass) }
-#lineup-days h3::before { content:""; width:1em; height:1.1em; background:url(assets/green.svg) center/contain no-repeat }
-#lineup details { border-top:1px solid #32762055; scroll-margin-top:0 }
-#lineup summary {
-  display:grid; grid-template-columns:3.75em 1fr; gap:.3em .4em;
-  padding:1em 2em 1em 0; align-items:baseline;
-}
-#lineup b { font-size:1.05em; line-height:1.25; letter-spacing:-.03em }
-#lineup time { color:var(--grass) }
-#lineup summary span { grid-column:2; font-size:.86em }
-#lineup .event-info { padding:0 1em 1.1em 4.15em; font-size:1em; max-width:none }
-#lineup .terms,#lineup details[open] b { color:var(--grass) }
-@media(hover:hover) {
-  #speakers [aria-pressed=false]:hover,#lineup .close:hover { background:var(--lime) }
-  #lineup summary:hover b { color:var(--grass) }
-}
-@media(max-width:800px), (max-height:540px) {
-  #lineup { --pad:5vw; width:100%; height:100dvh; border-radius:0 }
-  .lineup-head { padding:12px var(--pad) }
-  #lineup-title { font-size:clamp(18px,5.75vw,30px) }
-  .lineup-body { display:block; padding-block:22px }
-  #speakers { position:static; margin-bottom:1.7em }
-  .speaker-heading { margin-bottom:.6em }
-  #speakers [data-speaker] { padding:7px; border-radius:14px }
-  #speakers strong { margin-bottom:.1em }
-  #lineup h3 { font-size:1.18em }
-  #lineup b { font-size:.98em }
-  #lineup summary { grid-template-columns:3.25em 1fr; padding-right:1.55em }
-  #lineup .event-info { padding-inline:0 }
-}
 .checkout-bar,.after-sale,.day-options { display:flex; align-items:center; gap:.75em }
 .checkout-bar { margin-bottom:1.1em }
 .progress { color:var(--grass); font-size:.84em }
@@ -592,7 +534,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .meadow i:hover { transform:rotate(0) }
 }
 @media(hover:hover) {
-  nav :is(a,button):hover { color:var(--sun) }
+  nav a:hover { color:var(--sun) }
   .pill:hover { transform:translateY(-4px) }
   #checkout .pill:hover { transform:none; background:var(--grass) }
   .switch button:hover { box-shadow:inset 0 0 0 2px var(--grass) }
@@ -615,7 +557,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
     overflow:auto; text-align:center; box-shadow:0 0 0 1px #ffffff36,0 12px 30px #071c1259;
   }
   .scrolled nav.open { border-radius:0 0 2rem 2rem }
-  nav :is(a,button) { padding:1.4rem }
+  nav a { padding:1.4rem }
   /* The lockup fills the width, with the festival dates beside the flower. */
   .hero-brand { display:block; position:relative; width:100% }
   .intro {

@@ -108,65 +108,6 @@ for (const poster of document.querySelectorAll('.poster')) {
   };
 }
 
-const lineup = document.querySelector('#lineup');
-const days = lineup.querySelector('#lineup-days');
-const speakers = lineup.querySelectorAll('[data-speaker]');
-const resetSpeakers = lineup.querySelector('.reset-speakers');
-
-// Keep the full lineup in sync with the schedule, without sharing open states or IDs.
-function buildLineup() {
-  for (const day of document.querySelectorAll('#schedule ul')) {
-    const group = document.createElement('div');
-    const heading = document.createElement('h3');
-    const weekday = document.querySelector('[aria-controls="' + day.id + '"] span');
-    heading.textContent = day.getAttribute('aria-label') + ' · ' + weekday.textContent;
-    group.append(heading);
-    for (const event of day.querySelectorAll('details')) {
-      const row = event.cloneNode(true);
-      row.removeAttribute('id');
-      row.removeAttribute('name');
-      row.open = false;
-      const host = row.querySelector('.host');
-      if (host) {
-        const speaker = lineup.querySelector('button[data-speaker="' + row.dataset.speaker + '"] strong');
-        row.querySelector('summary span').append(' · ' + speaker.textContent);
-        host.remove();
-      }
-      group.append(row);
-    }
-    days.append(group);
-  }
-}
-
-function filterLineup(selected) {
-  for (const button of speakers) button.setAttribute('aria-pressed', String(button === selected));
-  resetSpeakers.hidden = !selected;
-  for (const group of days.children) {
-    for (const row of group.querySelectorAll('details')) {
-      row.hidden = !!selected && row.dataset.speaker !== selected.dataset.speaker;
-      row.open = false;
-    }
-    group.hidden = !group.querySelector('details:not([hidden])');
-  }
-  lineup.querySelector('.lineup-body').scrollTop = 0;
-}
-
-for (const button of speakers) {
-  button.onclick = () => filterLineup(button.getAttribute('aria-pressed') === 'true' ? null : button);
-}
-resetSpeakers.onclick = () => {
-  lineup.querySelector('[aria-pressed="true"]')?.focus();
-  filterLineup(null);
-};
-for (const trigger of document.querySelectorAll('[aria-controls="lineup"]')) {
-  trigger.onclick = () => {
-    if (!days.children.length) buildLineup();
-    if (links.classList.contains('open')) menu.focus();
-    lineup.showModal();
-    filterLineup(null);
-  };
-}
-
 // Reveal the right panel before the browser follows a poster link.
 function revealTarget(target) {
   if (!target?.matches('details')) return;
@@ -260,16 +201,14 @@ form.onsubmit = event => {
   showStep(step + 1);
 };
 back.onclick = () => showStep(step - 1);
-for (const dialog of [checkout, lineup]) {
-  dialog.querySelector('.close').onclick = () => dialog.close();
-  dialog.onclick = event => {
-    if (event.target.closest('.after-sale a')) dialog.close();
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  };
-}
+checkout.querySelector('.close').onclick = () => checkout.close();
+checkout.onclick = event => {
+  if (event.target.closest('.after-sale a')) checkout.close();
+  if (event.target !== checkout) return;
+  const rect = checkout.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) checkout.close();
+};
 save.onclick = () => {
   save.textContent = 'Скачано';
   save.disabled = true;

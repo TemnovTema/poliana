@@ -346,7 +346,8 @@ details { scroll-margin-top:var(--compact-bar) }
   .guest-info a { grid-template-columns:1fr; gap:.12em }
 }
 #venue h2 { font-size:5.45rem }
-.gallery img { width:100%; aspect-ratio:1332/732; border-radius:2.2rem; object-fit:cover }
+.gallery { display:grid; overflow:hidden }
+.gallery img { grid-area:1/1; min-height:0; width:100%; aspect-ratio:1332/732; border-radius:2.2rem; object-fit:cover }
 #venue .switch { margin-top:1.5rem }
 #venue button {
   display:flex; align-items:center; gap:1.35rem; padding:.9rem; border-radius:1.5rem;
@@ -435,6 +436,7 @@ details { scroll-margin-top:var(--compact-bar) }
   padding:.6em 1.1em; border:1px solid; border-radius:3em; min-height:44px;
 }
 .download:hover { background:var(--lime); color:var(--ink) }
+.route { display:none }
 .map { position:relative }
 .map img { width:100%; border-radius:2rem }
 .zone {
@@ -650,7 +652,7 @@ dialog .pill:active,.close:active { transform:scale(.97) }
 .after-sale img { width:1em }
 .after-sale a:hover,.back:hover { color:var(--grass) }
 @media(prefers-reduced-motion:no-preference) {
-  dialog[open],.success:not([hidden]) .pass { animation:arrive .24s ease-out }
+  dialog[open] { animation:arrive .24s ease-out }
   @keyframes arrive { from { opacity:0; transform:translateY(12px) } }
 }
 #packing .wrap { padding-block:2rem }
@@ -757,8 +759,8 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   font:900 13.35rem/1 var(--display); letter-spacing:-.055em;
 }
 .wordmark span:first-child { color:var(--sun) }
-.wordmark img { width:.76em; transition:transform .6s }
-.wordmark:hover img { transform:rotate(120deg) }
+.hero-flower,footer .wordmark img { width:.76em }
+.hero-flower img { width:100% }
 .meadow { position:relative; height:17vw; margin-top:1.3rem }
 .meadow svg { display:block; width:100%; height:100% }
 .meadow i {
@@ -820,7 +822,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
     column-gap:3vw; row-gap:1.5vw; justify-items:start; margin:0;
     font-size:26vw; line-height:.86; text-align:left;
   }
-  .intro .wordmark img { width:18vw }
+  .intro .hero-flower { width:18vw }
   .intro .name { grid-column:1/-1; font-size:19.2vw; line-height:1 }
   .intro .date {
     position:absolute; right:1vw; top:3.2vw; transform:rotate(-8deg);
@@ -1009,7 +1011,7 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .intro { min-height:70svh }
   .hero-brand { width:67.5vw }
   .intro .wordmark { font-size:19.5vw }
-  .intro .wordmark img { width:13.5vw }
+  .intro .hero-flower { width:13.5vw }
   .intro .name { font-size:14.4vw }
   .intro .date { font-size:2.48vw; top:2.6vw }
   #people h2 { font-size:5.5vw }
@@ -1033,10 +1035,6 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   .ticket { --pad:11px; min-height:94px }
   .ticket .tear { gap:6px }
   .note { margin-top:1em }
-}
-@media(max-width:900px) and (prefers-reduced-motion:no-preference) {
-  .gallery img:not([hidden]) { animation:reveal .24s ease-out }
-  @keyframes reveal { from { opacity:.65 } }
 }
 @media(prefers-reduced-motion:reduce) {
   :root { scroll-behavior:auto }

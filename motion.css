@@ -1,0 +1,172 @@
+/* Show the original wordmark once the six petals meet. */
+:root { --settle:cubic-bezier(.22,1,.36,1) }
+.hero-flower { position:relative }
+.hero-flower img { animation:whole .56s ease-out }
+.hero-flower i {
+  position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:url(assets/flower.svg) center/100% 100% no-repeat;
+  clip-path:polygon(50% 50%,16% 0,84% 0);
+  animation:petal .6s var(--beat) var(--settle);
+}
+.hero-flower i:nth-of-type(1) { --beat:0ms; rotate:0deg }
+.hero-flower i:nth-of-type(2) { --beat:42ms; rotate:60deg }
+.hero-flower i:nth-of-type(3) { --beat:84ms; rotate:120deg }
+.hero-flower i:nth-of-type(4) { --beat:126ms; rotate:180deg }
+.hero-flower i:nth-of-type(5) { --beat:168ms; rotate:240deg }
+.hero-flower i:nth-of-type(6) { --beat:210ms; rotate:300deg }
+@keyframes whole { 0%,72% { opacity:0 } }
+@keyframes petal {
+  0% { opacity:0; transform:rotate(-40deg) scale(.8) translateY(18%) }
+  60% { opacity:1; transform:rotate(3deg) scale(1.05) }
+  94% { opacity:1; transform:none }
+}
+@keyframes rise { from { opacity:0; translate:0 16px } }
+@keyframes type-in {
+  from { opacity:0; translate:0 24%; clip-path:inset(-10% -10% 27%) }
+  to { opacity:1; translate:0 0; clip-path:inset(-10%) }
+}
+@keyframes stamp {
+  from { opacity:0; scale:.91; rotate:-12deg }
+  65% { opacity:1; scale:1.04; rotate:2deg }
+}
+.intro .wordmark > span:first-child { animation:type-in .55s var(--settle) backwards }
+.intro .name { animation:type-in .59s .095s var(--settle) backwards }
+.intro .date { animation:stamp .48s .18s var(--settle) backwards }
+.intro > p { animation:rise .48s .19s var(--settle) backwards }
+.intro .pill { animation:rise .46s .25s var(--settle) backwards }
+
+/* Scroll entrances apply only after observation. All content is visible without JS. */
+.arrived { animation:rise .48s var(--settle) backwards }
+.arrived:is(.grid article,.brands div):nth-child(2) { animation-delay:65ms }
+.arrived:is(.grid article,.brands div):nth-child(3) { animation-delay:130ms }
+.brands div.arrived:nth-child(4) { animation-delay:180ms }
+@keyframes bloom-in {
+  from { opacity:0; rotate:-48deg; scale:.82 }
+  60% { opacity:1; rotate:6deg; scale:1.06 }
+}
+.arrived:is(.heading,#about h2,.invite-copy,.wordmark) img {
+  animation:bloom-in .64s .065s var(--settle) backwards;
+}
+#people article.arrived img { animation:stamp .54s var(--settle) backwards }
+#people article:nth-child(2) img { animation-delay:80ms }
+#people article:nth-child(3) img { animation-delay:145ms }
+.blossom.arrived { animation:none }
+.blossom.arrived .bloom-head::before,.blossom.arrived img {
+  animation:stamp .52s var(--wait,0s) var(--settle) backwards;
+}
+.bloom:nth-child(3n+1) { --wait:90ms }
+.bloom:nth-child(3n+2) { --wait:40ms }
+.meadow.arrived { animation:none }
+.meadow.arrived i {
+  animation:sprout .68s var(--settle) backwards;
+}
+.meadow.arrived i:nth-of-type(2) { animation-delay:65ms }
+.meadow.arrived i:nth-of-type(3) { animation-delay:130ms }
+.meadow.arrived i:nth-of-type(4) { animation-delay:195ms }
+.meadow.arrived i:nth-of-type(5) { animation-delay:260ms }
+@keyframes sprout {
+  from { opacity:.1; translate:0 75%; rotate:-17deg }
+  60% { opacity:1; translate:0 -4%; rotate:5deg }
+}
+
+/* Follow the blue trail from the entrance through the meeting point to the stage.
+   Coordinates use the map's original 1920 × 1980 artboard. */
+.route { display:block; position:absolute; inset:0; width:100%; pointer-events:none; opacity:0 }
+.route.arrived { animation:trail-fade 2.45s ease }
+.route.arrived g { animation:walk 2.45s linear }
+.route.arrived image { animation:roll 2.45s linear }
+.map:has(.zone[aria-expanded=true]) .route { visibility:hidden }
+@keyframes trail-fade { 0%,100% { opacity:0 } 8%,92% { opacity:1 } }
+@keyframes roll { to { transform:rotate(-240deg) } }
+@keyframes walk {
+  0% { transform:translate(1470px,900px) }
+  24% { transform:translate(1213px,796px) }
+  38% { transform:translate(1060px,730px) }
+  48%,55% { transform:translate(974px,670px) }
+  66% { transform:translate(885px,585px) }
+  82% { transform:translate(764px,504px) }
+  100% { transform:translate(597px,441px) }
+}
+@media(max-width:600px) {
+  .route g > * { scale:1.32 }
+}
+
+/* Short transitions for a change of state. */
+@keyframes settle-in { from { opacity:.15; translate:0 6px } }
+@keyframes unfold { from { opacity:0; transform:scale(.965) } }
+@keyframes print-pass {
+  from { opacity:.6; translate:0 -8px; clip-path:inset(0 0 96% round 14px) }
+  to { opacity:1; translate:0; clip-path:inset(0 round 0) }
+}
+@keyframes shade { from { opacity:0 } }
+
+@keyframes flip-on { from { transform:translateY(-50%) rotate(-90deg) } }
+.switch button,.switch button span,.switch time,.download,.socials button,.close {
+  transition:background-color .18s,color .18s,border-color .18s,scale .14s;
+}
+:is(a.pill,.switch button,.socials button,.download,#menu,.map-zoom):active { scale:.97 }
+#menu,.map-zoom,.pill { transition:transform .19s,scale .14s,background-color .18s,color .18s }
+nav a,.footer-links a:not(.pill) { transition:color .16s }
+@media(max-width:900px) {
+  nav.open { transform-origin:top; animation:unfold .2s var(--settle) }
+  #menu { position:relative }
+  #menu::before,#menu::after,#menu[aria-expanded=true]::before {
+    content:""; position:absolute; inset:0; margin:auto; width:2rem; height:2px;
+    background:currentColor; border:none; transform:translateY(-.3rem);
+    transition:transform .23s var(--settle);
+  }
+  #menu::after { transform:translateY(.3rem) }
+  #menu[aria-expanded=true]::before { transform:rotate(45deg) }
+  #menu[aria-expanded=true]::after { transform:rotate(-45deg) }
+}
+/* Let the old photo stay behind the new one until the dissolve finishes. */
+@supports (transition-behavior:allow-discrete) {
+  .gallery::after { z-index:2 }
+  .gallery img[hidden] { transition:display .32s allow-discrete }
+  .gallery img:not([hidden]) { z-index:1; transition:opacity .32s ease-out }
+  @starting-style {
+    .gallery img:not([hidden]) { opacity:0 }
+  }
+}
+#schedule ul:not([hidden]) { animation:settle-in .24s var(--settle) }
+details[open] > :is(.answer,.event-info) { animation:settle-in .22s var(--settle) }
+details[open] .answer svg { animation:stamp .32s var(--settle) }
+details[open] summary::after { animation:flip-on .22s var(--settle) }
+@supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+  .questions:not(:has(:focus-visible)) details::details-content {
+    interpolate-size:allow-keywords; overflow:clip; height:0;
+    transition:height .25s var(--settle),content-visibility .25s allow-discrete;
+  }
+  .questions:not(:has(:focus-visible)) details[open]::details-content { height:auto }
+}
+.map-tip { transform-origin:50% 0; animation:unfold .16s var(--settle) }
+.map-tip.above { transform-origin:50% 100% }
+.guest-info:popover-open { animation:unfold .18s var(--settle) }
+dialog::backdrop,.guest-info::backdrop { animation:shade .18s ease-out }
+.step:not([hidden]),.proposal-result:not([hidden]) { animation:settle-in .23s var(--settle) }
+.success:not([hidden]) .pass { animation:print-pass .48s var(--settle) }
+.success:not([hidden]) .farewell { animation:settle-in .22s .14s backwards }
+.packing-card progress::-webkit-progress-value { transition:width .24s var(--settle) }
+.packing-card progress::-moz-progress-bar { transition:width .24s var(--settle) }
+@media(hover:hover) and (pointer:fine) {
+  .hero-flower,footer .wordmark img,.all-events::before,#speakers .pill::before,.faq-mark img {
+    transition:transform .64s cubic-bezier(.22,.85,.32,1.15);
+  }
+  .wordmark:hover .hero-flower,footer .wordmark:hover img,
+  .all-events:hover::before,#speakers .pill:hover::before,.faq-mark:hover img {
+    transform:rotate(120deg);
+  }
+  .socials button:hover { scale:1.07 }
+  .close:hover { background:var(--sun) }
+  .download svg { transition:translate .18s }
+  .download:hover svg { translate:0 2px }
+}
+
+/* Navigation and selections made with a keyboard take effect immediately. */
+:root:has(:focus-visible) :is(nav.open, .guest-info, .map-tip, .event-info, .answer, .answer svg,
+  .step, .pass, .farewell, dialog, #schedule ul, .poster-inner, .gallery img, #camp-items),
+details:has(summary:focus-visible) summary::after,
+#menu:focus-visible::before,#menu:focus-visible::after {
+  transition:none !important;
+  animation:none !important;
+}

@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/flower.svg">
   <link rel="preload" as="image" href="assets/meadow.webp">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css" media="(prefers-reduced-motion: no-preference)">
   <script defer src="script.js"></script>
 </head>
 <body id="top">
@@ -33,7 +34,10 @@
       <div class="intro wrap">
         <div class="hero-brand">
           <p class="date"><span>25–27 июля 2025</span> <img src="assets/green.svg" alt=""> <span>Таруса</span></p>
-          <h1 class="wordmark" aria-label="IT Поляна"><span>IT</span><img src="assets/flower.svg" alt=""><span class="name">Поляна</span></h1>
+          <h1 class="wordmark" aria-label="IT Поляна"><span>IT</span><span class="hero-flower" aria-hidden="true">
+            <img src="assets/flower.svg" alt="">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </span><span class="name">Поляна</span></h1>
         </div>
         <p>Фестиваль технологий и музыки на берегу Оки</p>
         <a class="pill yellow" href="#schedule">Смотреть программу</a>
@@ -654,6 +658,12 @@
       <div class="map-window" id="map-window">
         <div class="map" role="group" aria-label="Зоны фестиваля">
           <img loading="lazy" src="assets/map.webp" width="1920" height="1980" alt="Карта IT Поляны с маршрутами, сервисами, кемпингом и фудкортом">
+          <svg class="route" viewBox="0 0 1920 1980" aria-hidden="true">
+            <g>
+              <circle r="42" fill="var(--ink)"/>
+              <image href="assets/flower.svg" x="-26" y="-28" width="52" height="56"/>
+            </g>
+          </svg>
           <div class="point" style="--x:86.72%; --y:47.42%; --w:16.41%">
             <button type="button" class="zone" aria-label="Вход" aria-describedby="zone0" aria-expanded="false" aria-controls="zone0"></button>
             <div class="map-tip" id="zone0" hidden>

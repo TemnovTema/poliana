@@ -1,0 +1,222 @@
+(() => {
+  const panel = document.querySelector('#my-meadow');
+  const openers = document.querySelectorAll('.open-plan');
+  const field = panel.querySelector('.garden-flowers');
+  const caption = panel.querySelector('.garden-caption');
+  const days = panel.querySelector('.plan-days');
+  const undo = panel.querySelector('.plan-undo');
+  const status = document.querySelector('.plan-status');
+  const storageKey = 'it-polyana:2025:events';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const events = [];
+  let undoTimer, noticeTimer;
+
+  const types = {
+    talk: ['#ffe100', 'Выступление'],
+    workshop: ['#fffff4', 'Практика'],
+    music: ['#c5adff', 'Музыка и шоу'],
+    social: ['#ffaacb', 'Отдых и общение']
+  };
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  // Read the same titles, times, locations and order as the festival programme.
+  for (const day of document.querySelectorAll('#schedule ul')) {
+    const date = day.getAttribute('aria-label');
+    const weekday = document.querySelector('[aria-controls="' + day.id + '"] span').textContent;
+    const group = element('section', 'plan-day');
+    group.append(element('h3', '', date), element('span', 'plan-weekday', weekday));
+    const list = element('ul', '');
+    group.append(list);
+    days.append(group);
+
+    for (const event of day.querySelectorAll('details')) {
+      const id = event.id;
+      const title = event.querySelector('summary b').textContent;
+      const time = event.querySelector('time').textContent;
+      const place = event.querySelector('summary span').textContent;
+      const [color, type] = types[event.dataset.kind];
+      const pick = element('button', 'pick');
+      pick.type = 'button';
+      pick.onclick = () => toggle(item);
+      event.after(pick);
+
+      const row = element('li', 'plan-row');
+      row.style.setProperty('--petal', color);
+      const link = element('a', 'plan-link');
+      link.href = '#' + id;
+      const copy = element('span', 'plan-copy');
+      copy.append(element('strong', '', title), element('span', '', place));
+      const marker = element('span', 'plan-marker');
+      marker.title = type;
+      link.append(marker, element('time', '', time), copy);
+      const remove = element('button', 'remove-event');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Убрать «' + title + '» из моей поляны');
+      remove.onclick = () => toggle(item);
+      row.append(link, remove);
+      list.append(row);
+
+      const flower = element('button', 'garden-flower');
+      flower.type = 'button';
+      flower.style.setProperty('--petal', color);
+      const label = date + ' · ' + time + ' · ' + title;
+      flower.setAttribute('aria-label', type + '. ' + label);
+      function showName() {
+        caption.textContent = label;
+        caption.hidden = false;
+      }
+      flower.onpointermove = e => { if (e.pointerType === 'mouse' && caption.hidden) showName(); };
+      flower.onfocus = showName;
+      flower.onblur = flower.onpointerleave = () => { caption.hidden = true; };
+      flower.onclick = () => {
+        caption.hidden = true;
+        days.querySelector('.highlight')?.classList.remove('highlight');
+        row.classList.add('highlight');
+        link.focus({ preventScroll:true });
+        row.scrollIntoView({ block:'center', behavior:reduced.matches ? 'instant' : 'smooth' });
+      };
+      field.append(flower);
+      const item = { id, title, pick, row, flower };
+      events.push(item);
+    }
+  }
+
+  function readSaved() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(ids)) return new Set(ids);
+    } catch { /* Continue without storage in private browsing. */ }
+    return new Set();
+  }
+  let saved = readSaved();
+
+  // Short lists have their own compositions. Larger fields grow in staggered rows.
+  function plant(items) {
+    const n = items.length;
+    const layouts = [
+      [], [[50,39]], [[35,43],[66,39]],
+      [[23,46],[49,34],[73,52]],
+      [[19,46],[41,31],[59,54],[81,40]],
+      [[16,49],[35,29],[49,57],[65,34],[83,52]],
+      [[14,45],[31,28],[39,61],[56,39],[70,64],[84,34]],
+      [[14,43],[30,25],[33,62],[48,45],[62,29],[68,64],[84,45]]
+    ];
+    const rows = n < 8 ? 0 : Math.ceil(n / (n > 20 ? 6 : 5));
+    field.parentElement.style.setProperty('--rows', rows);
+    let i = 0;
+    for (let r = 0; r < (rows || 1); r++) {
+      const cols = rows ? Math.ceil((n - i) / (rows - r)) : n;
+      for (let c = 0; c < cols; c++, i++) {
+        const [x,y] = layouts[n]?.[i] || [
+          50 + (c - (cols - 1) / 2) * ((r === 0 || r === rows - 1 ? 76 : 85) / cols) + (r % 2 ? 1 : -1),
+          12 + (r + .5) * 70 / rows + (c % 2 ? -2 : 2)
+        ];
+        const style = items[i].flower.style;
+        style.left = x + '%';
+        style.top = y + '%';
+        const size = rows ? 66 / cols : [0,24,21,17,14,13,12,11][n];
+        const width = size * [1,.88,1.08,.94][i%4] + 'cqw';
+        // Leave headroom for the stem above each successive row.
+        const limit = [0,0,45,34,30,28][rows];
+        style.setProperty('--size', rows ? 'min(' + width + ', ' + limit + 'px)' : width);
+        style.setProperty('--tilt', [-12,9,-5,15,4][i%5] + 'deg');
+        style.setProperty('--delay', (-i * .71) + 's');
+      }
+    }
+  }
+
+  const plurals = new Intl.PluralRules('ru');
+  function count(n, forms) {
+    return n + ' ' + forms[plurals.select(n)];
+  }
+
+  function render() {
+    const selected = events.filter(item => saved.has(item.id));
+    const n = selected.length;
+    const total = count(n, {one:'событие', few:'события', many:'событий'});
+    for (const opener of openers) {
+      opener.querySelector('.plan-count').textContent = n;
+      opener.setAttribute('aria-label', 'Моя поляна, ' + total);
+    }
+    for (const { id, title, pick, row, flower } of events) {
+      const on = saved.has(id);
+      pick.setAttribute('aria-pressed', String(on));
+      pick.setAttribute('aria-label', 'Моя поляна · ' + title);
+      pick.title = on ? 'Убрать из моей поляны' : 'Добавить в мою поляну';
+      row.hidden = flower.hidden = !on;
+    }
+    let dayCount = 0;
+    for (const group of days.children) {
+      group.hidden = !group.querySelector('li:not([hidden])');
+      if (!group.hidden) dayCount++;
+    }
+    caption.hidden = true;
+    panel.querySelector('.plan-empty').hidden = n > 0;
+    panel.querySelector('.seedling').toggleAttribute('hidden', n > 0);
+    panel.querySelector('.plan-stats').textContent = n ? total + ' · ' + count(dayCount, {one:'день',few:'дня',many:'дней'}) : '';
+    panel.querySelector('.plan-bottom a').textContent = n ? 'Вернуться к программе' : 'Смотреть программу';
+    plant(selected);
+  }
+
+  function toggle(item) {
+    const removing = saved.has(item.id);
+    const visible = events.filter(entry => !entry.row.hidden);
+    if (removing) saved.delete(item.id);
+    else saved.add(item.id);
+    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch { /* Session only. */ }
+    render();
+
+    clearTimeout(undoTimer);
+    undo.hidden = true;
+    if (panel.open) {
+      if (removing) {
+        const index = visible.indexOf(item);
+        const nearby = visible[index + 1] || visible[index - 1];
+        undo.hidden = false;
+        undo.querySelector('button').onclick = () => {
+          toggle(item);
+          item.row.querySelector('a').focus();
+        };
+        undoTimer = setTimeout(() => {
+          if (!undo.matches(':focus-within')) undo.hidden = true;
+        }, 5000);
+        const target = nearby?.row.querySelector('button') || panel.querySelector('.plan-bottom a');
+        target.focus({preventScroll:true});
+        if (nearby) target.scrollIntoView({block:'nearest', behavior:'instant'});
+      }
+    } else {
+      if (!reduced.matches) {
+        for (const badge of document.querySelectorAll('.plan-count')) {
+          badge.animate([{transform:'scale(1)'}, {transform:'scale(1.35)'}, {transform:'scale(1)'}], 340);
+        }
+      }
+      clearTimeout(noticeTimer);
+      status.textContent = removing ? 'Убрано из моей поляны' : 'Добавлено в мою поляну';
+      noticeTimer = setTimeout(() => { status.textContent = ''; }, 1700);
+    }
+  }
+
+  for (const opener of openers) {
+    opener.onclick = () => {
+      status.textContent = '';
+      undo.hidden = true;
+      caption.hidden = true;
+      days.querySelector('.highlight')?.classList.remove('highlight');
+      panel.showModal();
+      panel.querySelector('.plan-scroll').scrollTop = 0;
+    };
+  }
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey && event.key !== null) return;
+    saved = readSaved();
+    undo.hidden = true;
+    render();
+  });
+  render();
+})();

@@ -32,8 +32,10 @@
   <link rel="icon" href="assets/flower.svg">
   <link rel="preload" as="image" href="assets/meadow.webp">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="planner.css">
   <link rel="stylesheet" href="motion.css" media="(prefers-reduced-motion: no-preference)">
   <script defer src="script.js"></script>
+  <script defer src="planner.js"></script>
 </head>
 <body id="top">
   <header>
@@ -47,7 +49,9 @@
         <a href="#speakers">Спикеры</a>
         <a href="#map">Карта</a>
         <a href="#faq">Вопросы</a>
+        <button type="button" class="open-plan" aria-haspopup="dialog" aria-controls="my-meadow"><img src="assets/flower.svg" alt="" width="24"><span>Моя поляна</span><span class="plan-count">0</span></button>
       </nav>
+      <button type="button" class="open-plan" aria-haspopup="dialog" aria-controls="my-meadow"><img src="assets/flower.svg" alt="" width="24"><span>Моя поляна</span><span class="plan-count">0</span></button>
       <a class="pill" href="#tickets">К билетам</a>
       <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню"></button>
     </div>
@@ -55,7 +59,8 @@
   <div class="quick-links" role="navigation" aria-label="Быстрый доступ">
     <a href="#schedule">Программа</a>
     <a href="#map">Карта</a>
-    <a href="#tickets"><img src="assets/green.svg" width="17" alt="">Билеты</a>
+    <button type="button" class="open-plan" aria-haspopup="dialog" aria-controls="my-meadow"><img src="assets/flower.svg" alt="" width="24"><span>Моя поляна</span><span class="plan-count">0</span></button>
+    <a href="#tickets">Билеты</a>
   </div>
   <main>
     <div class="hero">
@@ -210,7 +215,11 @@
     </section>
     <section id="schedule" class="dark">
       <div class="wrap">
-        <div class="heading"><h2>Программа</h2><img src="assets/flower.svg" alt=""></div>
+        <div class="heading">
+          <h2>Программа</h2>
+          <p>Отмечай цветком любимые события</p>
+          <button type="button" class="open-plan" aria-haspopup="dialog" aria-controls="my-meadow"><img src="assets/flower.svg" alt="" width="24"><span>Моя поляна</span><span class="plan-count">0</span></button>
+        </div>
         <div class="switch" role="group" aria-label="Дни фестиваля">
           <button aria-controls="day0" aria-pressed="true">25 июля <span>Пятница</span></button>
           <button aria-controls="day1" aria-pressed="false">26 июля <span>Суббота</span></button>
@@ -218,7 +227,7 @@
         </div>
         <ul id="day0" aria-label="25 июля">
           <li>
-            <details id="coffee" name="events-25">
+            <details id="coffee" data-kind="social" name="events-25">
               <summary><time>10:00</time><b>Кофе и знакомства</b><span>У входа</span></summary>
               <div class="event-info">
                 <p class="terms">30 мин · Без записи</p>
@@ -228,7 +237,7 @@
             </details>
           </li>
           <li>
-            <details id="opening" name="events-25">
+            <details id="opening" data-kind="talk" name="events-25">
               <summary><time>10:30</time><b>Открытие фестиваля</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">20 мин · Без записи</p>
@@ -238,7 +247,7 @@
             </details>
           </li>
           <li>
-            <details id="ai" name="events-25">
+            <details id="ai" data-kind="talk" name="events-25">
               <summary><time>11:00</time><b>Вайбкодинг вживую</b><span>Лекторий</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -249,7 +258,7 @@
             </details>
           </li>
           <li>
-            <details id="coworking" name="events-25">
+            <details id="coworking" data-kind="workshop" name="events-25">
               <summary><time>12:30</time><b>Коворкинг под соснами</b><span>Рабочая поляна</span></summary>
               <div class="event-info">
                 <p class="terms">90 мин · Без записи</p>
@@ -259,7 +268,7 @@
             </details>
           </li>
           <li>
-            <details id="prototype" name="events-25">
+            <details id="prototype" data-kind="workshop" name="events-25">
               <summary><time>14:00</time><b>Прототип за час</b><span>Мастерская</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Запись в мастерской с 13:30</p>
@@ -270,7 +279,7 @@
             </details>
           </li>
           <li>
-            <details id="portfolio" name="events-25">
+            <details id="portfolio" data-kind="workshop" name="events-25">
               <summary><time>16:00</time><b>Разбор портфолио</b><span>Нетворкинг</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · На разбор запишись у входа с 10:00. Слушателям запись не нужна</p>
@@ -280,7 +289,7 @@
             </details>
           </li>
           <li>
-            <details id="live" name="events-25">
+            <details id="live" data-kind="music" name="events-25">
               <summary><time>18:00</time><b>Живой сет на закате</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">75 мин · Без записи</p>
@@ -290,7 +299,7 @@
             </details>
           </li>
           <li>
-            <details id="dinner" name="events-25">
+            <details id="dinner" data-kind="social" name="events-25">
               <summary><time>19:30</time><b>Общий ужин за длинным столом</b><span>Фудкорт</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -300,7 +309,7 @@
             </details>
           </li>
           <li>
-            <details id="fire" name="events-25">
+            <details id="fire" data-kind="music" name="events-25">
               <summary><time>21:00</time><b>Песни у костра</b><span>Кемпинг</span></summary>
               <div class="event-info">
                 <p class="terms">90 мин · Без записи</p>
@@ -312,7 +321,7 @@
         </ul>
         <ul id="day1" aria-label="26 июля" hidden>
           <li>
-            <details id="yoga" name="events-26">
+            <details id="yoga" data-kind="social" name="events-26">
               <summary><time>09:00</time><b>Утренняя йога на траве</b><span>Нетворкинг</span></summary>
               <div class="event-info">
                 <p class="terms">45 мин · Без записи</p>
@@ -322,7 +331,7 @@
             </details>
           </li>
           <li>
-            <details id="breakfast" name="events-26">
+            <details id="breakfast" data-kind="social" name="events-26">
               <summary><time>10:30</time><b>Завтрак с соседями</b><span>Фудкорт</span></summary>
               <div class="event-info">
                 <p class="terms">45 мин · Без записи</p>
@@ -332,7 +341,7 @@
             </details>
           </li>
           <li>
-            <details id="sounds" name="events-26">
+            <details id="sounds" data-kind="talk" name="events-26">
               <summary><time>11:30</time><b>Как нейросеть узнаёт птиц по голосу</b><span>Лекторий</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -342,7 +351,7 @@
             </details>
           </li>
           <li>
-            <details id="dj" name="events-26">
+            <details id="dj" data-kind="music" name="events-26">
               <summary><time>13:00</time><b>DJ-сет на обед</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -352,7 +361,7 @@
             </details>
           </li>
           <li>
-            <details id="recording" name="events-26">
+            <details id="recording" data-kind="workshop" name="events-26">
               <summary><time>14:30</time><b>Прогулка с диктофоном</b><span>У цветка</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -362,7 +371,7 @@
             </details>
           </li>
           <li>
-            <details id="beat" name="events-26">
+            <details id="beat" data-kind="workshop" name="events-26">
               <summary><time>16:00</time><b>Драм-машина в браузере</b><span>Мастерская</span></summary>
               <div class="event-info">
                 <p class="terms">75 мин · Запись в мастерской с 15:30</p>
@@ -372,7 +381,7 @@
             </details>
           </li>
           <li>
-            <details id="frisbee" name="events-26">
+            <details id="frisbee" data-kind="social" name="events-26">
               <summary><time>17:30</time><b>Турнир по фрисби</b><span>Нетворкинг</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -382,7 +391,7 @@
             </details>
           </li>
           <li>
-            <details id="jam" name="events-26">
+            <details id="jam" data-kind="music" name="events-26">
               <summary><time>19:00</time><b>Джем на поляне</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">90 мин · Без записи</p>
@@ -392,7 +401,7 @@
             </details>
           </li>
           <li>
-            <details id="light" name="events-26">
+            <details id="light" data-kind="music" name="events-26">
               <summary><time>21:30</time><b>Световое шоу под соснами</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">30 мин · Без записи</p>
@@ -404,7 +413,7 @@
         </ul>
         <ul id="day2" aria-label="27 июля" hidden>
           <li>
-            <details id="meditation" name="events-27">
+            <details id="meditation" data-kind="social" name="events-27">
               <summary><time>09:00</time><b>Медитация под соснами</b><span>Рабочая поляна</span></summary>
               <div class="event-info">
                 <p class="terms">30 мин · Без записи</p>
@@ -414,7 +423,7 @@
             </details>
           </li>
           <li>
-            <details id="books" name="events-27">
+            <details id="books" data-kind="social" name="events-27">
               <summary><time>10:00</time><b>Кофе и обмен книгами</b><span>Фудкорт</span></summary>
               <div class="event-info">
                 <p class="terms">45 мин · Без записи</p>
@@ -424,7 +433,7 @@
             </details>
           </li>
           <li>
-            <details id="photo" name="events-27">
+            <details id="photo" data-kind="workshop" name="events-27">
               <summary><time>11:00</time><b>Фотопрогулка над Окой</b><span>У цветка</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Без записи</p>
@@ -434,7 +443,7 @@
             </details>
           </li>
           <li>
-            <details id="projects" name="events-27">
+            <details id="projects" data-kind="talk" name="events-27">
               <summary><time>12:30</time><b>Как выпускать пет-проекты</b><span>Лекторий</span></summary>
               <div class="event-info">
                 <p class="terms">45 мин · Без записи</p>
@@ -444,7 +453,7 @@
             </details>
           </li>
           <li>
-            <details id="picnic" name="events-27">
+            <details id="picnic" data-kind="social" name="events-27">
               <summary><time>13:30</time><b>Пикник на траве</b><span>Нетворкинг</span></summary>
               <div class="event-info">
                 <p class="terms">45 мин · Без записи</p>
@@ -454,7 +463,7 @@
             </details>
           </li>
           <li>
-            <details id="postcards" name="events-27">
+            <details id="postcards" data-kind="workshop" name="events-27">
               <summary><time>14:30</time><b>Открытки с поляны</b><span>Мастерская</span></summary>
               <div class="event-info">
                 <p class="terms">60 мин · Запись в мастерской с 14:00</p>
@@ -464,7 +473,7 @@
             </details>
           </li>
           <li>
-            <details id="showcase" name="events-27">
+            <details id="showcase" data-kind="talk" name="events-27">
               <summary><time>16:00</time><b>Показываем проекты выходных</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">50 мин · Для выступления запишись у сцены до 15:30. Зрителям запись не нужна</p>
@@ -475,7 +484,7 @@
             </details>
           </li>
           <li>
-            <details id="acoustic" name="events-27">
+            <details id="acoustic" data-kind="music" name="events-27">
               <summary><time>17:00</time><b>Акустический сет</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">45 мин · Без записи</p>
@@ -485,7 +494,7 @@
             </details>
           </li>
           <li>
-            <details id="closing" name="events-27">
+            <details id="closing" data-kind="talk" name="events-27">
               <summary><time>18:00</time><b>Закрытие фестиваля</b><span>Главная сцена</span></summary>
               <div class="event-info">
                 <p class="terms">30 мин · Без записи</p>
@@ -1222,6 +1231,45 @@
       </div>
     </section>
   </main>
+
+  <dialog id="my-meadow" aria-labelledby="meadow-title">
+    <div class="plan-top">
+      <h2 id="meadow-title">Моя поляна</h2>
+      <button type="button" class="close" aria-label="Закрыть мою поляну" autofocus></button>
+    </div>
+    <div class="plan-scroll">
+      <div class="garden" role="group" aria-label="Цветы выбранных событий">
+        <svg class="lawn" viewBox="0 0 480 222" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#327620" d="M7 95C23 37 104 3 173 9S268 31 338 13S476 38 475 112 411 221 326 207 233 196 161 213  -15 174 7 95Z"/>
+          <path fill="none" stroke="#255f20" stroke-width="4" d="M24 94Q52 36 129 28M28 119Q35 162 89 184M365 29Q437 22 455 89M448 147Q424 196 357 191" stroke-linecap="round"/>
+          <defs><g id="tuft" fill="#204f18"><path d="M0 0q-13-3-12-11Q-2-9 0 0m3-2q-3-13 6-15Q10-6 3-2m4 2q6-10 14-7Q17 0 7 0"/></g></defs>
+          <use href="#tuft" x="85" y="130"/><use href="#tuft" x="167" y="62"/>
+          <use href="#tuft" x="305" y="159"/><use href="#tuft" x="380" y="85"/>
+          <use href="#tuft" x="201" y="175"/>
+          <path stroke="#74a539" stroke-width="6" stroke-linecap="round" d="M64 88h1M124 169h1M230 60h1M336 43h1M400 156h1M270 132h1M436 109h1"/>
+        </svg>
+        <svg class="seedling" viewBox="0 0 160 160" aria-hidden="true">
+          <ellipse cx="80" cy="142" rx="38" ry="7" fill="#23551e"/>
+          <path d="M80 142Q89 92 75 54" fill="none" stroke="#c4ee9c" stroke-width="6"/>
+          <path d="M82 124Q24 118 21 78Q68 77 82 124M83 106Q94 61 139 66Q127 102 83 106" fill="#c4ee9c"/>
+          <path d="M76 65C43 60 39 21 46 21L60 30Q65 15 73 9Q85 17 89 30L101 18C110 42 100 59 76 65" fill="#ffe100"/>
+        </svg>
+        <div class="garden-flowers"></div>
+        <span class="garden-caption" aria-hidden="true" hidden></span>
+      </div>
+      <div class="plan-empty">
+        <h3>Здесь пока ничего<br>не растёт</h3>
+        <p>Отмечай цветком события в программе. Каждое из них расцветёт на твоей поляне.</p>
+      </div>
+      <p class="plan-stats" aria-live="polite"></p>
+      <div class="plan-days"></div>
+    </div>
+    <div class="plan-bottom">
+      <div class="plan-undo" role="status" hidden>Событие убрано <button type="button">Вернуть</button></div>
+      <a class="pill dark" href="#schedule">Смотреть программу</a>
+    </div>
+  </dialog>
+  <div class="plan-status" role="status"></div>
 
   <dialog id="telegram" aria-labelledby="tg-title">
     <div class="checkout-bar">

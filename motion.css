@@ -151,30 +151,30 @@ nav a,.footer-links a:not(.pill) { transition:color .16s }
 #schedule .switch.arrived button { animation:rise .38s var(--settle) backwards }
 #schedule .switch.arrived button:nth-child(2) { animation-delay:55ms }
 #schedule .switch.arrived button:nth-child(3) { animation-delay:110ms }
-#schedule button {
+#schedule .switch button {
   position:relative; isolation:isolate;
   transition:color .16s,border-color .2s,scale .14s;
 }
-#schedule button[aria-pressed=true] { background:transparent; box-shadow:none }
-#schedule button::before {
+#schedule .switch button[aria-pressed=true] { background:transparent; box-shadow:none }
+#schedule .switch button::before {
   content:""; position:absolute; inset:-1px; border-radius:inherit; z-index:-1;
   background:var(--sun); opacity:0;
   transition:opacity .15s,transform .33s var(--settle);
   transform:scaleX(.72);
 }
-#schedule button[aria-pressed=true]::before { opacity:1; transform:none }
+#schedule .switch button[aria-pressed=true]::before { opacity:1; transform:none }
 #schedule .heading img { transition:transform .56s var(--settle) }
 #schedule:has([aria-controls="day1"][aria-pressed=true]) .heading img { transform:rotate(120deg) }
 #schedule:has([aria-controls="day2"][aria-pressed=true]) .heading img { transform:rotate(240deg) }
 @media(min-width:901px) {
-  #schedule button span { order:1 }
-  #schedule button::after {
+  #schedule .switch button span { order:1 }
+  #schedule .switch button::after {
     content:"";
     width:1.75rem; aspect-ratio:1; background:url(assets/green.svg) center/contain no-repeat;
     transform:rotate(-90deg) scale(.8); opacity:0;
     transition:transform .35s var(--settle),opacity .12s;
   }
-  #schedule button[aria-pressed=true]::after {
+  #schedule .switch button[aria-pressed=true]::after {
     opacity:1; transform:none; transition-delay:70ms;
   }
 }
@@ -237,7 +237,7 @@ dialog::backdrop,.guest-info::backdrop { animation:shade .18s ease-out }
 :root:has(:focus-visible) :is(nav.open, .guest-info, .map-tip, .event-info, .answer, .answer svg,
   .step, .pass, .farewell, dialog, #schedule .heading img, .poster-inner, .gallery > *, #camp-items),
 details:has(summary:focus-visible) summary::after,
-#schedule button:focus-visible::before,#schedule button:focus-visible::after,
+#schedule .switch button:focus-visible::before,#schedule .switch button:focus-visible::after,
 #menu:focus-visible::before,#menu:focus-visible::after {
   transition:none !important;
   animation:none !important;

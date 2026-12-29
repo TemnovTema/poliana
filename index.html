@@ -853,35 +853,97 @@
         <p class="note">Демо-покупка. Деньги не списываются.</p>
       </div>
     </section>
-    <section id="faq" class="wrap guide">
-      <div>
-        <h2>Вопросы и ответы</h2>
-      </div>
-      <div>
-        <details id="included" name="questions">
-          <summary>Что входит в билет?</summary>
-          <p>В дни действия билета доступны все лекции, мастерские, прогулки и концерты, а также коворкинг, питьевая вода, парковка и трансфер от автостанции Тарусы и обратно. Питание, дорога до Тарусы и жильё в городе — за свой счёт. Место для палатки есть только в тарифе «С кемпингом».</p>
-        </details>
-        <details name="questions">
-          <summary>Нужно ли записываться заранее?</summary>
-          <p>На большинство событий можно просто прийти. В мастерских и на разборах места ограничены. Открой интересующую строку в <a href="#schedule">программе</a> — там указано, когда и где записаться на месте. Доплаты нет.</p>
-        </details>
-        <details name="questions">
-          <summary>Можно приехать одному и без опыта?</summary>
-          <p>Да. Начни с кофе у входа или загляни в зону нетворкинга. На воркшопе поможем найти пару, а на открытых лекциях можно задавать любые вопросы.</p>
-        </details>
-        <details name="questions">
-          <summary>Как работает билет на компанию?</summary>
-          <p>Один билет на четверых стоит 18 000 ₽ за три дня. При первом входе приходите вместе, чтобы получить четыре браслета. Дальше можно ходить по отдельности. Ночёвка в кемпинге в этот тариф не входит.</p>
-        </details>
-        <details name="questions">
-          <summary>Что взять с собой?</summary>
-          <p>Бутылку для воды, удобную обувь, дождевик и тёплый слой на вечер. Ноутбук пригодится на отдельных воркшопах. Если остаёшься с палаткой, загляни в раздел <a href="#stay">«Где ночевать»</a>.</p>
-        </details>
-        <details name="questions">
-          <summary>А если пойдёт дождь?</summary>
-          <p>Лекции и мастерские проходят под тентами. Время прогулок и выступлений на открытом воздухе может измениться. Обновления смотри на стенде у входа.</p>
-        </details>
+    <section id="faq" class="dark" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="faq-title">Вопросы и ответы</h2>
+          <span class="faq-mark" aria-hidden="true">&lt;<img src="assets/flower.svg" alt="">&gt;</span>
+        </div>
+        <div class="questions">
+          <details id="included" name="questions">
+            <summary>Что входит в <span>билет</span>?</summary>
+            <div class="answer">
+              <p>В дни действия билета доступны все лекции, мастерские, прогулки и концерты, а также коворкинг, питьевая вода, парковка и трансфер от автостанции Тарусы и обратно. Питание, дорога до Тарусы и жильё в городе — за свой счёт. Место для палатки есть только в тарифе «С кемпингом».</p>
+              <svg viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <g transform="rotate(-12 90 60)">
+                  <path fill="var(--sun)" d="M27 21H153Q162 21 162 30V48a12 12 0 0 0 0 24V90Q162 99 153 99H27Q18 99 18 90V72a12 12 0 0 0 0-24V30Q18 21 27 21Z"/>
+                  <path d="M116 22V98" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 6"/>
+                  <path d="M129 38V82M136 38V82M145 38V82" stroke="var(--ink)" stroke-width="4"/>
+                  <image href="assets/green.svg" x="43" y="30" width="56" height="60"/>
+                </g>
+              </svg>
+            </div>
+          </details>
+          <details name="questions" open>
+            <summary>Нужно ли <span>записываться</span> заранее?</summary>
+            <div class="answer">
+              <p>На большинство событий можно просто прийти. В мастерских и на разборах места ограничены. Открой интересующую строку в <a href="#schedule">программе</a> — там указано, когда и где записаться на месте. Доплаты нет.</p>
+              <svg viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <g transform="rotate(9 90 60)">
+                  <rect x="34" y="16" width="112" height="94" rx="14" fill="var(--sun)"/>
+                  <path d="M34 44V30Q34 16 48 16H132Q146 16 146 30V44Z" fill="var(--grass)"/>
+                  <path d="M60 10V27M120 10V27" stroke="var(--ink)" stroke-linecap="round" stroke-width="10"/>
+                  <image href="assets/green.svg" x="65" y="50" width="50" height="54"/>
+                </g>
+              </svg>
+            </div>
+          </details>
+          <details name="questions">
+            <summary>Можно приехать <span>одному</span> и без опыта?</summary>
+            <div class="answer">
+              <p>Да. Начни с кофе у входа или загляни в зону нетворкинга. На воркшопе поможем найти пару, а на открытых лекциях можно задавать любые вопросы.</p>
+              <svg viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <image href="assets/flower.svg" x="35" y="0" width="110" height="120" transform="rotate(-14 90 60)"/>
+                <circle cx="90" cy="60" r="30" fill="var(--ink)"/>
+                <g transform="rotate(-14 90 60)" stroke="var(--paper)" stroke-linecap="round" stroke-width="5">
+                  <path d="M81 49V55M99 49V55M76 66Q90 84 104 66"/>
+                </g>
+              </svg>
+            </div>
+          </details>
+          <details name="questions">
+            <summary>Как работает билет <span>на компанию</span>?</summary>
+            <div class="answer">
+              <p>Один билет на четверых стоит 18 000 ₽ за три дня. При первом входе приходите вместе, чтобы получить четыре браслета. Дальше можно ходить по отдельности. Ночёвка в кемпинге в этот тариф не входит.</p>
+              <svg viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <image href="assets/green.svg" x="8" y="14" width="57" height="62" transform="rotate(-15 36 45)"/>
+                <image href="assets/flower.svg" x="69" y="2" width="49" height="53" transform="rotate(8 93 29)"/>
+                <image href="assets/flower.svg" x="47" y="58" width="53" height="58" transform="rotate(19 73 87)"/>
+                <image href="assets/green.svg" x="108" y="38" width="64" height="70" transform="rotate(-10 140 73)"/>
+              </svg>
+            </div>
+          </details>
+          <details name="questions">
+            <summary>Что <span>взять</span> с собой?</summary>
+            <div class="answer">
+              <p>Бутылку для воды, удобную обувь, дождевик и тёплый слой на вечер. Ноутбук пригодится на отдельных воркшопах. Если остаёшься с палаткой, загляни в раздел <a href="#stay">«Где ночевать»</a>.</p>
+              <svg viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <g transform="rotate(-10 90 60)">
+                  <rect x="76" y="7" width="28" height="25" rx="12" stroke="var(--ink)" stroke-width="7"/>
+                  <rect x="35" y="63" width="110" height="41" rx="10" fill="var(--ink)"/>
+                  <path fill="var(--grass)" d="M46 96V57Q46 18 90 18Q134 18 134 57V96Q134 112 118 112H62Q46 112 46 96"/>
+                  <rect x="58" y="69" width="64" height="34" rx="9" fill="var(--sun)"/>
+                  <path d="M64 80H116M106 80V88" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+                  <image href="assets/flower.svg" x="74" y="28" width="32" height="34"/>
+                </g>
+              </svg>
+            </div>
+          </details>
+          <details name="questions">
+            <summary>А если пойдёт <span>дождь</span>?</summary>
+            <div class="answer">
+              <p>Лекции и мастерские проходят под тентами. Время прогулок и выступлений на открытом воздухе может измениться. Обновления смотри на стенде у входа.</p>
+              <svg viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <g transform="rotate(13 90 60)">
+                  <path d="M90 10V98a12 12 0 0 1-24 0" stroke="var(--ink)" stroke-linecap="round" stroke-width="7"/>
+                  <path fill="var(--grass)" d="M21 71Q30 19 90 19Q150 19 159 71Q137 55 113 71Q90 55 67 71Q43 55 21 71"/>
+                  <path fill="var(--sun)" d="M67 71Q68 34 90 19Q112 34 113 71Q90 55 67 71"/>
+                </g>
+                <path d="M20 20L14 32M41 8L35 20M151 22L145 34M166 48L160 60M32 79L26 91" stroke="var(--grass)" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </main>

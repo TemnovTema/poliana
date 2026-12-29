@@ -1,26 +1,97 @@
-<svg width="500" height="300" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .tall { display:none }
+    @media (orientation:portrait) {
+      .wide { display:none }
+      .tall { display:inline }
+    }
+  </style>
   <defs>
     <g id="grass" fill="#204f18">
       <path d="M12 18Q0 14 0 3Q10 6 12 18M14 18Q12 4 22 0Q24 9 14 18M18 18Q24 10 30 12Q26 18 18 18"/>
     </g>
     <path id="star" d="M-2-2Q-8-15 0-15Q8-15 2-2Q11-13 13-6Q17 1 4 0Q17 0 13 7Q9 13 2 3Q7 15 0 15Q-7 15-2 3Q-11 13-13 7Q-17 0-4 0Q-16 0-13-7Q-9-13-2-2"/>
   </defs>
-  <g opacity=".6">
-    <use href="#grass" transform="translate(39 16) rotate(12)"/>
-    <use href="#grass" transform="translate(206 52) scale(.8) rotate(-23)"/>
-    <use href="#grass" transform="translate(144 192) rotate(20)"/>
-    <use href="#grass" transform="translate(350 169) rotate(-12)"/>
-    <use href="#grass" transform="translate(270 279) scale(.65)"/>
-    <use href="#grass" transform="translate(476 64) rotate(35) scale(.75)"/>
-    <use href="#grass" transform="translate(41 253) rotate(-18)"/>
-  </g>
-  <use href="#star" fill="#fffff4" transform="translate(70 182) scale(.6) rotate(15)"/>
-  <use href="#star" fill="#ffe100" transform="translate(291 199) scale(.83) rotate(-12)"/>
-  <use href="#star" fill="#c4ee9c" transform="translate(414 44) rotate(10) scale(.64)"/>
-  <use href="#star" fill="#ffe100" transform="translate(18 106) rotate(18) scale(.38)"/>
-  <g fill="#c4ee9c" opacity=".58">
-    <circle cx="221" cy="133" r="3"/><circle cx="233" cy="126" r="2"/>
-    <circle cx="428" cy="222" r="3.5"/><circle cx="156" cy="272" r="2.8"/>
-    <circle cx="160" cy="31" r="3"/><circle cx="492" cy="192" r="2"/>
-  </g>
+  <svg class="wide" viewBox="0 0 1000 550">
+    <g opacity=".6">
+      <use href="#grass" transform="translate(31 21) rotate(18) scale(0.75)"/>
+      <use href="#grass" transform="translate(200 180) rotate(-14) scale(1)"/>
+      <use href="#grass" transform="translate(395 58) rotate(19) scale(0.78)"/>
+      <use href="#grass" transform="translate(581 32) rotate(-13) scale(0.69)"/>
+      <use href="#grass" transform="translate(810 116) rotate(8) scale(0.95)"/>
+      <use href="#grass" transform="translate(964 61) rotate(23) scale(0.63)"/>
+      <use href="#grass" transform="translate(24 335) rotate(-22) scale(0.85)"/>
+      <use href="#grass" transform="translate(248 383) rotate(12) scale(0.69)"/>
+      <use href="#grass" transform="translate(419 312) rotate(-9) scale(0.83)"/>
+      <use href="#grass" transform="translate(590 214) rotate(21) scale(0.58)"/>
+      <use href="#grass" transform="translate(762 344) rotate(-14) scale(0.6)"/>
+      <use href="#grass" transform="translate(938 315) rotate(14) scale(0.83)"/>
+      <use href="#grass" transform="translate(640 468) rotate(-17) scale(1.1)"/>
+      <use href="#grass" transform="translate(495 503) rotate(15) scale(0.71)"/>
+      <use href="#grass" transform="translate(185 495) rotate(-10) scale(0.9)"/>
+    </g>
+    <use href="#star" fill="#c4ee9c" transform="translate(187 47) rotate(18) scale(0.64)"/>
+    <use href="#star" fill="#ffe100" transform="translate(74 262) rotate(-16) scale(0.84)"/>
+    <use href="#star" fill="#fffff4" transform="translate(247 223) rotate(13) scale(0.44)"/>
+    <use href="#star" fill="#fffff4" transform="translate(458 256) rotate(-12) scale(0.66)"/>
+    <use href="#star" fill="#ffe100" transform="translate(625 128) rotate(22) scale(0.58)"/>
+    <use href="#star" fill="#fffff4" transform="translate(890 43) rotate(9) scale(0.86)"/>
+    <use href="#star" fill="#c4ee9c" transform="translate(805 253) rotate(21) scale(0.68)"/>
+    <use href="#star" fill="#ffe100" transform="translate(672 395) rotate(-11) scale(0.82)"/>
+    <use href="#star" fill="#c4ee9c" transform="translate(227 445) rotate(3) scale(0.6)"/>
+    <use href="#star" fill="#fffff4" transform="translate(530 452) rotate(23) scale(0.48)"/>
+    <use href="#star" fill="#ffe100" transform="translate(964 492) rotate(9) scale(0.47)"/>
+    <g fill="#c4ee9c" opacity=".58">
+      <circle cx="280" cy="151" r="3"/>
+      <circle cx="287" cy="158" r="2"/>
+      <circle cx="23" cy="214" r="2.4"/>
+      <circle cx="265" cy="330" r="3.8"/>
+      <circle cx="481" cy="391" r="2.8"/>
+      <circle cx="498" cy="260" r="2"/>
+      <circle cx="671" cy="181" r="3.2"/>
+      <circle cx="830" cy="195" r="2.9"/>
+      <circle cx="590" cy="513" r="2.4"/>
+      <circle cx="32" cy="520" r="3.3"/>
+      <circle cx="702" cy="485" r="3.5"/>
+      <circle cx="710" cy="480" r="2"/>
+    </g>
+  </svg>
+  <svg class="tall" viewBox="0 0 360 710">
+    <g opacity=".6">
+      <use href="#grass" transform="translate(16 17) rotate(-20) scale(0.58)"/>
+      <use href="#grass" transform="translate(122 112) rotate(12) scale(0.65)"/>
+      <use href="#grass" transform="translate(286 61) rotate(7) scale(0.55)"/>
+      <use href="#grass" transform="translate(51 170) rotate(-12) scale(0.75)"/>
+      <use href="#grass" transform="translate(328 247) rotate(20) scale(0.62)"/>
+      <use href="#grass" transform="translate(116 289) rotate(-15) scale(0.62)"/>
+      <use href="#grass" transform="translate(37 405) rotate(17) scale(0.75)"/>
+      <use href="#grass" transform="translate(211 445) rotate(13) scale(0.48)"/>
+      <use href="#grass" transform="translate(169 474) rotate(-24) scale(0.54)"/>
+      <use href="#grass" transform="translate(308 540) rotate(12) scale(0.6)"/>
+      <use href="#grass" transform="translate(28 619) rotate(-28) scale(0.71)"/>
+      <use href="#grass" transform="translate(218 660) rotate(17) scale(0.64)"/>
+    </g>
+    <use href="#star" fill="#c4ee9c" transform="translate(133 38) rotate(10) scale(0.48)"/>
+    <use href="#star" fill="#ffe100" transform="translate(217 152) rotate(-12) scale(0.55)"/>
+    <use href="#star" fill="#fffff4" transform="translate(20 227) rotate(11) scale(0.42)"/>
+    <use href="#star" fill="#c4ee9c" transform="translate(337 334) rotate(17) scale(0.56)"/>
+    <use href="#star" fill="#fffff4" transform="translate(140 327) rotate(8) scale(0.4)"/>
+    <use href="#star" fill="#fffff4" transform="translate(243 394) rotate(6) scale(0.47)"/>
+    <use href="#star" fill="#ffe100" transform="translate(80 454) rotate(16) scale(0.5)"/>
+    <use href="#star" fill="#c4ee9c" transform="translate(128 536) rotate(7) scale(0.44)"/>
+    <use href="#star" fill="#ffe100" transform="translate(229 602) rotate(25) scale(0.5)"/>
+    <use href="#star" fill="#fffff4" transform="translate(49 685) rotate(-17) scale(0.45)"/>
+    <g fill="#c4ee9c" opacity=".58">
+      <circle cx="256" cy="99" r="2.4"/>
+      <circle cx="104" cy="214" r="1.65"/>
+      <circle cx="301" cy="21" r="2.2"/>
+      <circle cx="152" cy="261" r="1.9"/>
+      <circle cx="21" cy="366" r="1.7"/>
+      <circle cx="28" cy="370" r="1.4"/>
+      <circle cx="224" cy="417" r="2"/>
+      <circle cx="343" cy="503" r="2.1"/>
+      <circle cx="272" cy="553" r="1.5"/>
+      <circle cx="304" cy="696" r="2.65"/>
+    </g>
+  </svg>
 </svg>

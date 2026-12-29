@@ -250,7 +250,7 @@ details { scroll-margin-top:var(--compact-bar) }
 }
 .lineup {
   grid-column:1/-1; position:relative; isolation:isolate; margin-top:3rem;
-  aspect-ratio:1000/550; background:url(assets/sprigs.svg) center/50% auto repeat;
+  aspect-ratio:1000/550; background:url(assets/sprigs.svg) center/100% 100% no-repeat;
 }
 .bloom {
   position:absolute; left:var(--x); top:var(--y); width:var(--size);
@@ -260,7 +260,11 @@ details { scroll-margin-top:var(--compact-bar) }
   width:100%; height:100%; display:grid; place-items:center;
   border-radius:50%; -webkit-tap-highlight-color:transparent;
 }
-.blossom::before {
+.bloom-head {
+  position:absolute; inset:0; display:grid; place-items:center;
+  transform-origin:50% 91%; pointer-events:none;
+}
+.bloom-head::before {
   content:""; position:absolute; inset:0; transform:rotate(var(--turn));
   mask:url(assets/flower.svg) center/contain no-repeat; background:var(--petal);
 }
@@ -277,9 +281,28 @@ details { scroll-margin-top:var(--compact-bar) }
 .blossom:focus-visible { outline-color:var(--paper) }
 .bloom:has(:popover-open) .blossom strong { background:var(--paper); color:var(--ink) }
 @media(prefers-reduced-motion:no-preference) {
-  .blossom::before { transition:transform .38s cubic-bezier(.22,.74,.28,1.28) }
+  /* The portrait and petals move as one, with a fixed name and hit area. */
+  @keyframes breeze {
+    0%,100% { transform:rotate(-1.6deg) }
+    24% { transform:rotate(3deg) }
+    49% { transform:rotate(-2.2deg) }
+    69% { transform:rotate(1.2deg) }
+    83% { transform:rotate(.4deg) }
+  }
+  .bloom-head { animation:breeze var(--period,8s) ease-in-out var(--phase,-1s) infinite }
+  .bloom:nth-child(3n+1) { --period:9s }
+  .bloom:nth-child(3n+2) { --period:7.3s }
+  .bloom:nth-child(4n+2) { --phase:-3.2s }
+  .bloom:nth-child(4n+3) { --phase:-6.6s }
+  .bloom:nth-child(4n) { --phase:-4.7s }
+  .bloom:has(:popover-open) .bloom-head,
+  .blossom:focus-visible .bloom-head { animation-play-state:paused }
+  @media(hover:hover) {
+    .blossom:hover .bloom-head { animation-play-state:paused }
+  }
+  .bloom-head::before { transition:transform .38s cubic-bezier(.22,.74,.28,1.28) }
   .blossom img,.blossom strong { transition:transform .25s ease }
-  .bloom:has(:popover-open) .blossom::before { transform:rotate(calc(var(--turn) + 32deg)) scale(1.09) }
+  .bloom:has(:popover-open) .bloom-head::before { transform:rotate(calc(var(--turn) + 32deg)) scale(1.09) }
   .bloom:has(:popover-open) .blossom img { transform:scale(1.08) }
   .bloom:has(:popover-open) .blossom strong { transform:rotate(0) }
 }
@@ -314,7 +337,7 @@ details { scroll-margin-top:var(--compact-bar) }
   .blossom strong { font-size:clamp(12px,1.85vw,16px) }
 }
 @media(max-width:699px) {
-  .lineup { aspect-ratio:360/710; background-size:85% auto }
+  .lineup { aspect-ratio:360/710 }
   .bloom { left:var(--mx); top:var(--my); width:var(--ms) }
   .blossom strong { font-size:clamp(12px,3.25vw,18px); padding:.38em .6em }
   #speakers .pill { width:100% }

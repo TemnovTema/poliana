@@ -357,20 +357,59 @@ details { scroll-margin-top:var(--compact-bar) }
 .gallery { display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); overflow:hidden }
 .gallery > img { background-size:cover; background-position:center }
 .gallery > * { min-width:0; grid-area:1/1; min-height:0; width:100%; aspect-ratio:1332/732; border-radius:2.2rem; object-fit:cover }
-#promo { object-fit:contain; background:var(--ink) }
+#promo { position:relative; overflow:hidden; background:var(--ink); container-type:inline-size }
+#promo video, .film-cover { position:absolute; inset:0; width:100%; height:100% }
+#promo video { object-fit:contain }
+.film-cover {
+  background:linear-gradient(20deg,#071c12b3,transparent 46%),url(assets/oka-dancing.webp) center/cover;
+  color:var(--sun); text-align:left; -webkit-tap-highlight-color:transparent;
+}
+.film-cover:focus-visible, #promo video:focus-visible { outline-offset:-5px; outline-color:var(--sun) }
+.film-title {
+  position:absolute; bottom:6%; left:4%; transform:rotate(-5deg);
+  font:900 9.1cqw/1 var(--display); letter-spacing:-.033em;
+}
+.film-title span {
+  display:block; width:fit-content; padding:.46em 1em; margin:.05em auto 0;
+  background:var(--lime); color:var(--ink); border-radius:2em;
+  font:900 2.45cqw/1 var(--display); letter-spacing:-.03em;
+}
+.film-flowers { position:absolute; inset:0 }
+.film-flowers i {
+  position:absolute; width:11%; aspect-ratio:167/183;
+  background:url(assets/flower.svg) center/contain no-repeat;
+}
+.film-flowers i:nth-child(1) { left:-6%; top:34%; rotate:5deg; background-image:url(assets/green.svg) }
+.film-flowers i:nth-child(2) { left:-2%; top:21%; rotate:18deg }
+.film-flowers i:nth-child(3) { left:3%; top:8%; rotate:38deg; filter:brightness(0) invert(94%) sepia(22%) saturate(640%) hue-rotate(35deg) }
+.film-flowers i:nth-child(4) { left:9%; top:-3%; rotate:8deg; background-image:url(assets/green.svg) }
+.film-flowers i:nth-child(5) { left:16%; top:-12%; rotate:20deg }
+.film-play {
+  position:absolute; top:54%; left:41%; transform:translate(-50%,-50%);
+  display:grid; place-items:center; width:clamp(48px,11cqw,150px); aspect-ratio:1;
+  background:var(--sun); border-radius:50%;
+}
+.film-duration {
+  position:absolute; bottom:5%; right:3%; background:var(--ink); color:var(--paper);
+  padding:.42em .8em; border-radius:2em; font:500 max(12px,1.9cqw)/1 Inter,sans-serif;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .film-play { transition:transform .28s cubic-bezier(.2,1.6,.4,1) }
+  .film-cover:hover .film-play { transform:translate(-50%,-50%) scale(1.09) }
+}
 #venue .video-thumb { display:grid; place-items:center; background:var(--sun) }
-#venue .video-thumb::before {
+.film-play::before, #venue .video-thumb::before {
   content:""; width:30%; aspect-ratio:1; background:var(--ink);
   clip-path:polygon(15% 0,100% 50%,15% 100%);
 }
 #venue .switch { margin-top:1.5rem; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.65rem }
-#venue button {
+#venue .switch button {
   display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.4rem .4rem .75rem; border-radius:1.4rem;
   font-size:1.08rem;
 }
-#venue button img, #venue .video-thumb { width:100%; height:5.1rem; object-fit:cover; border-radius:1rem }
-#venue button[aria-controls="photo1"] img { object-position:85% }
-#venue button[aria-pressed=true] { background:var(--ink); color:var(--paper) }
+#venue .switch button img, #venue .video-thumb { width:100%; height:5.1rem; object-fit:cover; border-radius:1rem }
+#venue .switch button[aria-controls="photo1"] img { object-position:85% }
+#venue .switch button[aria-pressed=true] { background:var(--ink); color:var(--paper) }
 .guide { padding-block:5rem }
 .guide .heading { margin-bottom:1.5rem }
 .guide-intro p { font-size:clamp(16px,1.74vw,26px); line-height:1.35; text-wrap:pretty }
@@ -984,12 +1023,12 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
     display:flex; margin-top:1.6rem; overflow-x:auto; scrollbar-width:none;
     overscroll-behavior-x:contain; padding:4px; margin-inline:-4px;
   }
-  #venue button {
+  #venue .switch button {
     position:relative; flex:0 0 clamp(64px,19vw,108px); padding:0; border-radius:1rem; height:clamp(48px,14vw,74px);
     border:2px solid #fffff499; overflow:hidden;
   }
-  #venue button[aria-pressed=true] { border-color:var(--sun) }
-  #venue button img, #venue .video-thumb { width:100%; height:100%; border-radius:0 }
+  #venue .switch button[aria-pressed=true] { border-color:var(--sun) }
+  #venue .switch button img, #venue .video-thumb { width:100%; height:100%; border-radius:0 }
   #photo0 { object-position:40% }
   #photo1 { object-position:85% }
   .gallery:has(#promo:not([hidden])) {
@@ -1130,8 +1169,8 @@ footer .pill { margin-left:auto; background:var(--lime); height:4rem; padding-in
   #venue { min-height:clamp(350px,96vw,510px); padding-block:2.6rem 2rem }
   #venue h2 { font-size:7.35vw }
   #venue .switch { gap:8px }
-  #venue button[aria-pressed=true] { outline:2px solid var(--sun); outline-offset:1px; border-color:var(--ink) }
-  #venue button:focus-visible { outline:3px solid var(--paper) }
+  #venue .switch button[aria-pressed=true] { outline:2px solid var(--sun); outline-offset:1px; border-color:var(--ink) }
+  #venue .switch button:focus-visible { outline:3px solid var(--paper) }
   .scene { font-size:1.9rem }
   #poster-list article { flex-basis:min(74vw,340px) }
   #schedule summary { row-gap:5px }

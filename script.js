@@ -101,13 +101,12 @@ for (const group of document.querySelectorAll('.switch')) {
       }
       if (scene) {
         updateShortcuts();
-        if (promo.hidden) {
+        if (film.hidden) {
           promo.pause();
+          showCover();
         } else if (event.isTrusted) {
           // A swipe only reveals the poster. A direct tap starts playback.
-          if (promo.getBoundingClientRect().top < 0) promo.scrollIntoView({ block:'center' });
-          if (event.detail === 0) promo.focus({ preventScroll:true });
-          promo.play().catch(() => { /* Native controls remain available if playback is blocked. */ });
+          playFilm(event);
         }
       }
     };
@@ -116,11 +115,30 @@ for (const group of document.querySelectorAll('.switch')) {
 
 // The venue's thumbnails and horizontal swipes share the same selection.
 const venue = document.querySelector('#venue');
-const promo = venue.querySelector('#promo');
+const film = venue.querySelector('#promo');
+const promo = film.querySelector('video');
+const cover = film.querySelector('.film-cover');
+
+function showCover() {
+  promo.hidden = true;
+  cover.hidden = false;
+}
+
+function playFilm(event) {
+  cover.hidden = true;
+  promo.hidden = false;
+  if (film.getBoundingClientRect().top < 0) film.scrollIntoView({ block:'center' });
+  if (event.detail === 0) promo.focus({ preventScroll:true });
+  promo.play().catch(() => { /* Keep native controls available if playback is blocked. */ });
+}
+
+showCover();
+cover.addEventListener('click', playFilm);
+promo.addEventListener('ended', showCover);
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(entries => {
     if (!entries[entries.length - 1].isIntersecting) promo.pause();
-  }).observe(promo);
+  }).observe(film);
 }
 const photos = [...venue.querySelectorAll('.switch button')];
 let touchStart;

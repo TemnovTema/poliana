@@ -108,12 +108,20 @@
     <section id="venue" class="wrap">
       <div class="heading"><h2>На берегу Оки</h2><img src="assets/green.svg" alt=""></div>
       <div class="gallery">
-        <img id="photo0" loading="lazy" width="1456" height="816" src="assets/oka-panorama.webp" alt="Поляна фестиваля среди леса у изгиба Оки">
-        <video id="promo" aria-label="IT Поляна 2026 — как это было" controls playsinline preload="none" poster="assets/oka-2026.webp" hidden>
-          <source src="assets/oka-2026-720.mp4" media="(max-width: 900px)" type="video/mp4">
-          <source src="assets/oka-2026.mp4" type="video/mp4">
-          <a href="assets/oka-2026.mp4">Смотреть видео «IT Поляна 2026 — как это было»</a>
-        </video>
+        <div id="promo">
+          <video aria-label="IT Поляна 2026 — как это было" controls playsinline preload="none" poster="assets/oka-dancing.webp">
+            <source src="assets/oka-2026-720.mp4" media="(max-width: 900px)" type="video/mp4">
+            <source src="assets/oka-2026.mp4" type="video/mp4">
+            <a href="assets/oka-2026.mp4">Смотреть видео «IT Поляна 2026 — как это было»</a>
+          </video>
+          <button type="button" class="film-cover" aria-label="Смотреть видео «IT Поляна 2026 — как это было», 1 минута 10 секунд" hidden>
+            <span class="film-flowers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="film-title">2026<span>Как это было</span></span>
+            <span class="film-play" aria-hidden="true"></span>
+            <span class="film-duration">1:10</span>
+          </button>
+        </div>
+        <img id="photo0" loading="lazy" width="1456" height="816" data-src="assets/oka-panorama.webp" alt="Поляна фестиваля среди леса у изгиба Оки" hidden>
         <img id="photo1" loading="lazy" width="1801" height="873" data-src="assets/oka-gate.webp" alt="Гости с рюкзаками у жёлтой арки IT Поляны" hidden>
         <img id="photo2" loading="lazy" width="1456" height="816" data-src="assets/oka-meadow.webp" alt="Сцена и шатры у берега реки" hidden>
         <img id="photo3" loading="lazy" width="1456" height="816" data-src="assets/oka-work.webp" alt="Участники за ноутбуками в тени сосен" hidden>
@@ -123,12 +131,12 @@
         <img id="photo7" loading="lazy" width="1456" height="816" data-src="assets/oka-crowd.webp" alt="Улыбающиеся друзья в толпе перед сценой" hidden>
         <img id="photo8" loading="lazy" width="1456" height="816" data-src="assets/oka-fire.webp" alt="Гости с гитарами вокруг костра в ночном лесу" hidden>
       </div>
-      <p class="scene" aria-live="polite">С высоты</p>
+      <p class="scene" aria-live="polite">Видео · 1:10</p>
       <div class="switch" role="group" aria-label="Галерея площадки">
-        <button aria-controls="photo0" aria-pressed="true"><img loading="lazy" src="assets/thumbs/oka-panorama.webp" alt=""><span class="scene-name">С высоты</span></button>
-        <button type="button" aria-controls="promo" aria-pressed="false" aria-label="Смотреть видео «IT Поляна 2026 — как это было», 1 минута 10 секунд">
+        <button type="button" aria-controls="promo" aria-pressed="true" aria-label="Смотреть видео «IT Поляна 2026 — как это было», 1 минута 10 секунд">
           <span class="video-thumb" aria-hidden="true"></span><span class="scene-name">Видео · 1:10</span>
         </button>
+        <button aria-controls="photo0" aria-pressed="false"><img loading="lazy" src="assets/thumbs/oka-panorama.webp" alt=""><span class="scene-name">С высоты</span></button>
         <button aria-controls="photo1" aria-pressed="false"><img loading="lazy" src="assets/thumbs/oka-gate.webp" alt=""><span class="scene-name">Вход</span></button>
         <button aria-controls="photo2" aria-pressed="false"><img loading="lazy" src="assets/thumbs/oka-meadow.webp" alt=""><span class="scene-name">У реки</span></button>
         <button aria-controls="photo3" aria-pressed="false"><img loading="lazy" src="assets/thumbs/oka-work.webp" alt=""><span class="scene-name">Коворкинг</span></button>

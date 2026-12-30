@@ -6,7 +6,7 @@ const mobile = matchMedia('(max-width:900px)');
 const quickLinks = document.querySelector('.quick-links');
 const about = document.querySelector('#about');
 const tickets = document.querySelector('#tickets');
-const clearAreas = document.querySelectorAll('#venue .switch, #posters .all-events, #speakers, #map');
+const clearAreas = document.querySelectorAll('#venue .switch, #promo, #posters .all-events, #speakers, #map');
 
 function updateShortcuts() {
   if (!mobile.matches) return;
@@ -99,16 +99,33 @@ for (const group of document.querySelectorAll('.switch')) {
         }
         panel.hidden = tab !== button;
       }
+      if (scene) {
+        updateShortcuts();
+        if (promo.hidden) {
+          promo.pause();
+        } else if (event.isTrusted) {
+          // A swipe only reveals the poster. A direct tap starts playback.
+          if (promo.getBoundingClientRect().top < 0) promo.scrollIntoView({ block:'center' });
+          if (event.detail === 0) promo.focus({ preventScroll:true });
+          promo.play().catch(() => { /* Native controls remain available if playback is blocked. */ });
+        }
+      }
     };
   }
 }
 
 // The venue's thumbnails and horizontal swipes share the same selection.
 const venue = document.querySelector('#venue');
+const promo = venue.querySelector('#promo');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    if (!entries[entries.length - 1].isIntersecting) promo.pause();
+  }).observe(promo);
+}
 const photos = [...venue.querySelectorAll('.switch button')];
 let touchStart;
 venue.addEventListener('touchstart', event => {
-  touchStart = !event.target.closest('.switch') && event.touches.length === 1 ? event.touches[0] : null;
+  touchStart = !event.target.closest('.switch, video') && event.touches.length === 1 ? event.touches[0] : null;
 }, { passive: true });
 venue.addEventListener('touchend', event => {
   if (!touchStart) return;
@@ -242,7 +259,7 @@ const overnight = document.querySelector('.overnight input');
 const packing = document.querySelector('#packing');
 const meter = packing.querySelector('progress');
 const campingItems = packing.querySelector('#camp-items');
-const packingKey = 'it-polyana:2025:packing';
+const packingKey = 'it-polyana:2027:packing';
 const packingInputs = [...packing.querySelectorAll('input')];
 try {
   const saved = JSON.parse(localStorage.getItem(packingKey));
@@ -283,7 +300,7 @@ let step;
 function showStep(index) {
   step = index;
   const done = index === steps.length;
-  const date = order.day ? form.elements.visit.value : '25–27 июля';
+  const date = order.day ? form.elements.visit.value : '23–25 июля';
   const dateLabel = order.day ? date : order.period;
   const summary = [order.fare, ...dateLabel.split(' · '), order.price]
     .map(part => part.replaceAll(' ', '\u00a0')).join('\u00a0· ');
@@ -433,7 +450,7 @@ function drawPass(order, date, name) {
   ctx.fillRect(0, 482, 1200, 278);
   ctx.drawImage(document.querySelector('.test-card img'), 862, -72, 405, 444);
   line('IT Поляна', 60, 137, '900 105px Unbounded', '#fffff4', 770);
-  line(date + ' 2025  ·  Таруса', 60, 222, '500 52px Inter', '#c4ee9c', 775);
+  line(date + ' 2027  ·  Таруса', 60, 222, '500 52px Inter', '#c4ee9c', 775);
   line(order.fare, 60, 405, '900 74px Unbounded', sun, 810);
   ctx.fillStyle = ink;
   for (let x = 70; x < 1140; x += 38) ctx.fillRect(x, 482, 21, 6);

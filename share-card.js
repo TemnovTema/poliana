@@ -13,7 +13,7 @@ export async function drawCard(items, url, format) {
   const [flower] = await Promise.all([
     mark ||= loadMark().catch(error => { mark = null; throw error; }),
     document.fonts.load('900 100px Unbounded', 'IT Поляна'),
-    document.fonts.load('500 40px Inter', 'Таруса 2025')
+    document.fonts.load('500 40px Inter', 'Таруса 2027')
   ]);
   const story = format === 'story';
   const canvas = document.createElement('canvas');
@@ -88,7 +88,7 @@ export async function drawCard(items, url, format) {
   }
 
   const top = story ? 185 : 0;
-  text('25–27 июля 2025', 64, top + 92, 40, lime);
+  text('23–25 июля 2027', 64, top + 92, 40, lime);
   text('Таруса', 1016, top + 92, 40, lime, false, 'right');
   text('IT', 53, top + 268, 167, sun, true, 'left', 144);
   bloom(280, top + 207, 116, sun);

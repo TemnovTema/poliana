@@ -6,7 +6,7 @@
   const days = panel.querySelector('.plan-days');
   const undo = panel.querySelector('.plan-undo');
   const status = document.querySelector('.plan-status');
-  const storageKey = 'it-polyana:2025:events';
+  const storageKey = 'it-polyana:2027:events';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const events = [];
   let undoTimer, noticeTimer;
@@ -136,7 +136,7 @@
     return n + ' ' + forms[plurals.select(n)];
   }
 
-  // Permanent positions for the 2025 edition. Reordering the schedule must not break old links.
+  // Permanent positions for the 2027 edition. Reordering the schedule must not break old links.
   const linkIds = [
     'coffee','opening','ai','coworking','prototype','portfolio','live','dinner','fire',
     'yoga','breakfast','sounds','dj','recording','beat','frisbee','jam','light',
